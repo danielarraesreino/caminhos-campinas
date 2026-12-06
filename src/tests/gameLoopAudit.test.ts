@@ -11,6 +11,10 @@ import {
 	getDilemmaConsequenceAudioUrl,
 } from "@/features/game-loop/narrationHelpers";
 import {
+	PATH_OBSTACLES,
+	rollPathObstacle,
+} from "@/features/game-loop/pathObstacles";
+import {
 	ACTION_OPTION_AUDIO_SCRIPTS,
 	ACTION_OUTCOME_AUDIO_SCRIPTS,
 	getDailyMission,
@@ -701,5 +705,106 @@ describe("Robô Simulador 72h — Auditoria Integral de Áudio (Opções, Interm
 
 		expect(missingAudioPaths).toEqual([]);
 		expect(audioAudited).toBeGreaterThanOrEqual(20);
+	});
+
+	it("cobre 100% dos 4 percalços do trajeto (15 áudios MP3, opções e 4 micro-vídeos MP4) e dispara dinamicamente sob chuva/estigma/Bom Prato", () => {
+		const missing: string[] = [];
+
+		for (const obs of PATH_OBSTACLES) {
+			const script = buildDilemmaVoiceScript(obs);
+			expect(script).toContain(obs.title);
+			expect(script).toContain(obs.description);
+			for (let idx = 0; idx < obs.options.length; idx++) {
+				const opt = obs.options[idx];
+				expect(script).toContain(`Opção ${idx + 1}: ${opt.label}`);
+
+				const okPath = toDiskPath(
+					getDilemmaConsequenceAudioUrl(obs, idx, "success"),
+				);
+				if (!fs.existsSync(okPath) || fs.statSync(okPath).size <= 1000) {
+					missing.push(okPath);
+				}
+				if (opt.consequence_failure) {
+					const failPath = toDiskPath(
+						getDilemmaConsequenceAudioUrl(obs, idx, "failure"),
+					);
+					if (!fs.existsSync(failPath) || fs.statSync(failPath).size <= 1000) {
+						missing.push(failPath);
+					}
+				}
+			}
+
+			const obsAudio = toDiskPath(getDilemmaAudioUrl(obs.id));
+			if (!fs.existsSync(obsAudio) || fs.statSync(obsAudio).size <= 2000) {
+				missing.push(obsAudio);
+			}
+
+			expect(obs.videoCutsceneUrl).toBeTruthy();
+			const videoPath = toDiskPath(obs.videoCutsceneUrl || "");
+			if (!fs.existsSync(videoPath) || fs.statSync(videoPath).size <= 20000) {
+				missing.push(videoPath);
+			}
+		}
+
+		expect(missing).toEqual([]);
+
+		const actions = getTurnActions({
+			time: 12,
+			money: 15,
+			weather: { condition: "CLEAR", temperature: 25, durationHours: 1 },
+			isAtShelter: false,
+			workTool: {
+				type: null,
+				condition: 100,
+				capacity: 0,
+				riskFactor: 0,
+				isConfiscated: false,
+			},
+			energy: 80,
+		});
+		const bomPrato = actions[0];
+		expect(bomPrato.variant).toBe("bom_prato");
+
+		// Não dispara quando rng está acima da chance máxima
+		expect(
+			rollPathObstacle(
+				bomPrato,
+				{
+					weather: { condition: "RAIN", temperature: 16, durationHours: 2 },
+					socialStigma: 80,
+					time: 12,
+				},
+				[],
+				() => 0.99,
+			),
+		).toBeNull();
+
+		// Sob chuva, prioriza percalço climático no caminho do Bom Prato
+		const rainObs = rollPathObstacle(
+			bomPrato,
+			{
+				weather: { condition: "RAIN", temperature: 16, durationHours: 2 },
+				socialStigma: 20,
+				time: 12,
+			},
+			[],
+			() => 0.05,
+		);
+		expect(rainObs?.id).toBe("percalco_trajeto_chuva");
+		expect(rainObs?.description).toContain(bomPrato.label);
+
+		// Sob estigma alto sem chuva, puxa percalço social/territorial e evita último ID recente
+		const stigmaObs = rollPathObstacle(
+			actions[1],
+			{
+				weather: { condition: "CLEAR", temperature: 24, durationHours: 1 },
+				socialStigma: 75,
+				time: 14,
+			},
+			["percalco_trajeto_patrulha"],
+			() => 0.1,
+		);
+		expect(stigmaObs).not.toBeNull();
+		expect(stigmaObs?.id).not.toBe("percalco_trajeto_patrulha");
 	});
 });

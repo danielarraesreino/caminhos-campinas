@@ -1,0 +1,79 @@
+{
+  "module_number": "05",
+  "module_slug": "reducao-de-danos-na-pratica",
+  "notebook_id": "f6c83288-f94a-4bc1-8783-d5b9f595d837",
+  "notebook_title": "Caminhos Brasil - Modulo 05 - Principios e Pratica da Reducao de Danos",
+  "profile": "saidaepicurista",
+  "executed_at": "2026-12-06T17:55:47.823139+00:00",
+  "sources_added": [
+    {
+      "title": "Portaria MS nº 1.028/2005 — Redução de Danos no SUS e Padrões OMS / UNODC / ISSUP",
+      "type": "file",
+      "source_id": "b064a5bf-b673-4409-8acd-16791010fff9",
+      "ok": true,
+      "wait_ok": true,
+      "output": "{\n  \"source\": {\n    \"id\": \"b064a5bf-b673-4409-8acd-16791010fff9\",\n    \"title\": \"Portaria MS nº 1.028/2005 — Redução de Danos no SUS e Padrões OMS / UNODC / ISSUP\",\n    \"type\": \"unknown\",\n    \"url\": null\n  }\n}",
+      "wait_output": "{\n  \"source_id\": \"b064a5bf-b673-4409-8acd-16791010fff9\",\n  \"title\": \"Portaria MS nº 1.028/2005 — Redução de Danos no SUS e Padrões OMS / UNODC / ISSUP\",\n  \"status\": \"ready\",\n  \"status_code\": 2\n}"
+    },
+    {
+      "title": "Dados Oficiais Auditáveis — Campinas/SP (IBGE 3509502, CAPS AD e RAPS CNES/MS)",
+      "type": "file",
+      "source_id": "a675cb20-6f83-45e9-b800-4acebc342d3a",
+      "ok": true,
+      "wait_ok": true,
+      "output": "{\n  \"source\": {\n    \"id\": \"a675cb20-6f83-45e9-b800-4acebc342d3a\",\n    \"title\": \"Dados Oficiais Auditáveis — Campinas/SP (IBGE 3509502, CAPS AD e RAPS CNES/MS)\",\n    \"type\": \"unknown\",\n    \"url\": null\n  }\n}",
+      "wait_output": "{\n  \"source_id\": \"a675cb20-6f83-45e9-b800-4acebc342d3a\",\n  \"title\": \"dados_oficiais_campinas_3509502.md\",\n  \"status\": \"ready\",\n  \"status_code\": 2\n}"
+    },
+    {
+      "title": "Roteiro Autoral Caminhos Brasil — Módulo 05 (Redução de Danos na Prática)",
+      "type": "file",
+      "source_id": "a754d967-c7a3-4028-82cd-e3d53e4ba70a",
+      "ok": true,
+      "wait_ok": true,
+      "output": "{\n  \"source\": {\n    \"id\": \"a754d967-c7a3-4028-82cd-e3d53e4ba70a\",\n    \"title\": \"Roteiro Autoral Caminhos Brasil — Módulo 05 (Redução de Danos na Prática)\",\n    \"type\": \"unknown\",\n    \"url\": null\n  }\n}",
+      "wait_output": "{\n  \"source_id\": \"a754d967-c7a3-4028-82cd-e3d53e4ba70a\",\n  \"title\": \"roteiro_autoral_mod05.md\",\n  \"status\": \"ready\",\n  \"status_code\": 2\n}"
+    }
+  ],
+  "artifacts": {
+    "audio": {
+      "ok": false,
+      "artifact_id": null,
+      "output": "{\n  \"error\": true,\n  \"code\": \"RATE_LIMITED\",\n  \"message\": \"Error: Rate limited.\",\n  \"recovery_action\": \"none\",\n  \"commit_state\": \"rejected\",\n  \"operation\": \"artifacts.generate\"\n}"
+    },
+    "video": {
+      "ok": false,
+      "artifact_id": null,
+      "output": "{\n  \"error\": true,\n  \"code\": \"RATE_LIMITED\",\n  \"message\": \"Error: Rate limited.\",\n  \"recovery_action\": \"none\",\n  \"commit_state\": \"rejected\",\n  \"operation\": \"artifacts.generate\"\n}"
+    },
+    "slide-deck": {
+      "ok": false,
+      "artifact_id": null,
+      "output": "{\n  \"error\": true,\n  \"code\": \"RATE_LIMITED\",\n  \"message\": \"Error: Rate limited.\",\n  \"recovery_action\": \"none\",\n  \"commit_state\": \"rejected\",\n  \"operation\": \"artifacts.generate\"\n}"
+    },
+    "infographic": {
+      "ok": true,
+      "artifact_id": "2316459a-1d4e-419f-a9fb-5037db63c99c",
+      "output": "{\n  \"task_id\": \"2316459a-1d4e-419f-a9fb-5037db63c99c\",\n  \"status\": \"pending\"\n}"
+    },
+    "mind-map": {
+      "ok": true,
+      "artifact_id": null,
+      "output": "{\n  \"mind_map\": {\n    \"name\": \"Módulo 5: Princípios e Prática da Redução de Danos\",\n    \"children\": [\n      {\n        \"name\": \"Preservação da Vida vs Abstinência Obrigatória\",\n        \"children\": [\n          {\n            \"name\": \"Pragmatismo Sanitário: Reduzir danos sem exigir abstinência prévia\"\n          },\n          {\n            \"name\": \"Portaria MS nº 1.028/2005: Regulamentação das ações de redução de danos no SUS\"\n          },\n          {\n            \"name\": \"Abstinência como Possibilidade: Vínculo aberto para mudanças no ritmo da pessoa\"\n          }\n        ]\n      },\n      {\n        \"name\": \"Cuidados Práticos de Campo\",\n        \"children\": [\n          {\n            \"name\": \"Hidratação e Nutrição: Água limpa e alimentação regular\"\n          },\n          {\n            \"name\": \"Prevenção de Infecções: Evitar compartilhamento de cachimbos ou piteiras\"\n          },\n          {\n            \"name\": \"Proteção Labial: Prevenir queimaduras, rachaduras e sangramentos\"\n          }\n        ]\n      },\n      {\n        \"name\": \"Emergência na Abstinência Alcoólica Grave\",\n        \"children\": [\n          {\n            \"name\": \"Riscos da Interrupção Abrupta: Potencialmente fatal sem suporte médico\"\n          },\n          {\n            \"name\": \"Sinais de Alerta: Tremores intensos, confusão mental e sudorese profusa\"\n          },\n          {\n            \"name\": \"Delirium Tremens: Alucinações ou convulsões exigindo SAMU 192 ou UPA\"\n          }\n        ]\n      },\n      {\n        \"name\": \"Limites Éticos do Educador Social\",\n        \"children\": [\n          {\n            \"name\": \"Proibições de Atuação: Não prescrever, não diagnosticar e não apreender pertences\"\n          },\n          {\n            \"name\": \"Postura Profissional: Evitar julgamentos morais e falsas promessas de vagas\"\n          },\n          {\n            \"name\": \"Encaminhamento Clínico: Acompanhamento até UBS, Consultório na Rua ou CAPS AD\"\n          }\n        ]\n      }\n    ]\n  },\n  \"note_id\": \"8a628045-1c70-406e-b178-7ceb8b6a7069\",\n  \"kind\": \"interactive\"\n}"
+    },
+    "flashcards": {
+      "ok": true,
+      "artifact_id": "45c3eba4-9a13-428d-975c-b3a47ce7dbf9",
+      "output": "{\n  \"task_id\": \"45c3eba4-9a13-428d-975c-b3a47ce7dbf9\",\n  \"status\": \"pending\"\n}"
+    },
+    "quiz": {
+      "ok": true,
+      "artifact_id": "f719c3e6-2a7a-4da3-a746-f51747ab8514",
+      "output": "{\n  \"task_id\": \"f719c3e6-2a7a-4da3-a746-f51747ab8514\",\n  \"status\": \"pending\"\n}"
+    }
+  },
+  "download_summary": null,
+  "next_steps": [
+    "Baixar e auditar quando prontos: python3 scripts/fabrica_formacao/rodar_modulo_piloto.py --manifest scripts/fabrica_formacao/mod05_reducao_de_danos_na_pratica/sources_manifest.json --download-only f6c83288-f94a-4bc1-8783-d5b9f595d837",
+    "Fazer revisão humana das peças antes de alterar statusMidia no formacaoCatalog.ts"
+  ]
+}

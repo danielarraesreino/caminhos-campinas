@@ -17,6 +17,8 @@ import {
 import { useEffect, useRef, useState } from "react";
 import { useGameContext } from "@/contexts/GameContext";
 import { useNarration } from "@/contexts/NarrationContext";
+import type { Dilemma } from "@/features/game-loop/dilemma-types";
+import { rollPathObstacle } from "@/features/game-loop/pathObstacles";
 import {
 	getDailyMission,
 	getDayPeriod,
@@ -45,7 +47,11 @@ const ACTION_ICON: Record<TurnActionId, typeof Utensils> = {
 	descanso: Moon,
 };
 
-export function ActionDeck() {
+export function ActionDeck({
+	onTriggerPathObstacle,
+}: {
+	onTriggerPathObstacle?: (obstacle: Dilemma) => void;
+}) {
 	const state = useGameContext();
 	const {
 		day,
@@ -55,6 +61,7 @@ export function ActionDeck() {
 		dignity,
 		health,
 		energy,
+		socialStigma,
 		weather,
 		isAtShelter,
 		workTool,
@@ -70,6 +77,7 @@ export function ActionDeck() {
 
 	const [feedback, setFeedback] = useState<ActionFeedbackBanner | null>(null);
 	const feedbackTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+	const recentObstaclesRef = useRef<string[]>([]);
 
 	useEffect(() => {
 		return () => {
@@ -123,11 +131,26 @@ export function ActionDeck() {
 		}
 		advanceTime(resolution.hoursAdvance, { force: true });
 
-		playSfx(resolution.success ? "positive" : "negative");
-		playAudioFile(resolution.audioUrl, [resolution.summary], {
-			speaker: `Narrador • ${action.label}`,
-			caption: resolution.summary,
-		});
+		const obstacle = rollPathObstacle(
+			action,
+			{ weather, socialStigma, time },
+			recentObstaclesRef.current,
+		);
+
+		if (obstacle && onTriggerPathObstacle) {
+			recentObstaclesRef.current = [
+				obstacle.id,
+				...recentObstaclesRef.current,
+			].slice(0, 2);
+			playSfx("radio");
+			onTriggerPathObstacle(obstacle);
+		} else {
+			playSfx(resolution.success ? "positive" : "negative");
+			playAudioFile(resolution.audioUrl, [resolution.summary], {
+				speaker: `Narrador • ${action.label}`,
+				caption: resolution.summary,
+			});
+		}
 
 		const chips: FeedbackChip[] = [];
 		if (resolution.moneyDelta !== 0) {

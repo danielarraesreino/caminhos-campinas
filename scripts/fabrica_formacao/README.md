@@ -2,16 +2,16 @@
 
 Fluxo oficial para gerar peças multimídia (podcast, vídeo, slides, infográfico, mapa mental, flashcards e quiz) **com 100% de IP limpa e fontes oficiais**, usando a conta Pro autenticada `--profile saidaepicurista` (`saidaepicurista@gmail.com`) no `~/venvs/content/bin/notebooklm` (mantendo `--profile default` / `coletivoaruatemvoz@gmail.com` apenas para consulta de pesquisa).
 
-## Pacotes Prontos por Módulo (`mod01` a `mod08`)
+## Status Real dos Módulos (`mod01` a `mod08` — conferido em 06/12/2026)
 
-- `mod01_o_estar_na_rua/` — Módulo 01 (Piloto gerado, preservado original sem alteração)
-- `mod02_retrato_real_brasil/` — Módulo 02 (**Gerado em 06/12/2026**, sem selo NotebookLM, otimizado e entregue em `OUTPUTS_VIDEOS_CENTRAL/caminhos_brasil/mod02_retrato_real_brasil/`)
-- `mod03_politicas_publicas_suas_sus/` — Módulo 03 (Manifesto + fontes oficiais validados)
-- `mod04_saude_mental_e_substancias/` — Módulo 04 (Manifesto + fontes oficiais validados)
-- `mod05_reducao_de_danos_na_pratica/` — Módulo 05 (Manifesto + fontes oficiais validados)
-- `mod06_estigma_direitos_interseccionalidade/` — Módulo 06 (Manifesto + fontes oficiais validados)
-- `mod07_abordagem_vinculo_escuta/` — Módulo 07 (Manifesto + fontes oficiais validados)
-- `mod08_plano_autonomia_e_jogo/` — Módulo 08 (Manifesto + fontes oficiais validados)
+- `mod01_o_estar_na_rua/` — Módulo 01 (**Piloto 7/7**, arquivos originais preservados sem alteração em `OUTPUTS_VIDEOS_CENTRAL/caminhos_brasil/mod01_o_estar_na_rua/`).
+- `mod02_retrato_real_brasil/` — Módulo 02 (**7/7 completo**, sem selo NotebookLM verificado, otimizado, `video_mod02.mp4` `6,9M` entregue).
+- `mod03_politicas_publicas_suas_sus/` — Módulo 03 (**7/7 completo**, vídeo `8,7M` / `509s`, sem selo verificado em vídeo e infográfico, otimizado e entregue).
+- `mod04_saude_mental_e_substancias/` — Módulo 04 (**7/7 completo**, vídeo `7,8M` / `445s`, limpeza automática aplicada, otimizado e entregue).
+- `mod05_reducao_de_danos_na_pratica/` — Módulo 05 (**5/7 pronto**: `podcast.m4a` `7,6M`, `infografico_mod05.png` `4,9M`, `mapa_mental`, `flashcards`, `quiz`); `video` e `slide-deck` atingiram cota diária `RATE_LIMITED` do NotebookLM (retomar no mesmo caderno `f6c83288-f94a-4bc1-8783-d5b9f595d837`).
+- `mod06_estigma_direitos_interseccionalidade/` — Módulo 06 (**1/7 pronto**: `podcast.m4a` `8,3M`); 6/7 aguardando reset de cota diária no caderno `11276d41-d940-414b-8763-8ea5d193c624`.
+- `mod07_abordagem_vinculo_escuta/` — Módulo 07 (**1/7 pronto**: `infografico_mod07.png` `4,7M`); 6/7 aguardando reset de cota diária no caderno `27f57cbd-d9ab-41df-8fdb-622b8e56a803`.
+- `mod08_plano_autonomia_e_jogo/` — Módulo 08 (**0/7 artefatos**: caderno `2798c297-2fa5-48d9-9dc8-8e47f0cbde7a` já criado com as 3 fontes oficiais indexadas; aguardando reset diário).
 
 ## Passo a passo para qualquer módulo (`M2`–`M8`)
 
@@ -38,7 +38,8 @@ Fluxo oficial para gerar peças multimídia (podcast, vídeo, slides, infográfi
      --media-dir public/formacao-midias \
      --output scripts/fabrica_formacao/midias_manifest.json
    ```
-4. **Hospedagem oficial das mídias (Cloudflare R2 via `rclone`):**
-   - Mídias pesadas NÃO vão para o Git nem para a Vercel — sobem para o Cloudflare R2 via `python3 scripts/fabrica_formacao/publicar_r2.py --remote r2_caminhos:caminhos-brasil-midias`.
-   - Pendência atual: liberar escopos R2 (`workers-r2.read`/`workers-r2.write`) no plugin Cloudflare ou configurar remote S3 `r2_caminhos` no `rclone`, criar o bucket `caminhos-brasil-midias` e apontar `NEXT_PUBLIC_R2_MEDIA_URL` na Vercel (`resolveFormacaoMediaUrl` já ativo em `ModuloPlayer.tsx`).
+4. **Hospedagem oficial das mídias (Cloudflare R2 via `rclone`) e micro-vídeos do jogo:**
+   - Mídias pesadas dos módulos NÃO vão para o Git nem para a Vercel — sobem para o Cloudflare R2 via `python3 scripts/fabrica_formacao/publicar_r2.py --remote r2_caminhos:caminhos-brasil-midias`.
+   - `publicar_r2.py` já suporta `--check-setup` (conferência do remote e dos arquivos) e `--include-game-videos` (sincroniza também `public/videos/percalcos/*.mp4` dos percalços dinâmicos, permitindo substituir pelos renders cinematográficos de `scripts/fabrica_formacao/GUIA_GOOGLE_FLOW_MICROVIDEOS.md`).
+   - Pendência atual: liberar escopos R2 (`workers-r2.read`/`workers-r2.write`) no plugin Cloudflare ou configurar remote S3 `r2_caminhos` no `rclone`, criar o bucket `caminhos-brasil-midias` e apontar `NEXT_PUBLIC_R2_MEDIA_URL` (e opcionalmente `NEXT_PUBLIC_R2_GAME_VIDEO_URL`) na Vercel (`resolveFormacaoMediaUrl` e `resolveGameVideoUrl` já ativos).
 5. Somente após revisão humana do coordenador, atualizar `midias` em `src/data/formacaoCatalog.ts` com `statusMidia: "disponivel"`.

@@ -27,6 +27,7 @@ import { useAudioSystem } from "@/hooks/useAudioSystem";
 import { useHaptics } from "@/hooks/useHaptics";
 import { useImpactLogger } from "@/hooks/useImpactLogger";
 import { useODSTracker } from "@/hooks/useODSTracker";
+import { resolveGameVideoUrl } from "@/lib/formacaoMediaUrl";
 import { getWikipediaUrl } from "@/services/WikiAdapter";
 
 interface DilemmaModalProps {
@@ -111,6 +112,7 @@ export function DilemmaModal({
 
 	// A11y States
 	const [zoomLevel, setZoomLevel] = useState(1);
+	const [videoError, setVideoError] = useState(false);
 
 	const currentOption = dilemma
 		? selectedOption !== null
@@ -181,6 +183,7 @@ export function DilemmaModal({
 			setSelectedOption(null);
 			setOutcome(null);
 			setIsRollingRisk(false);
+			setVideoError(false);
 			if (riskTimerRef.current) {
 				clearTimeout(riskTimerRef.current);
 				riskTimerRef.current = null;
@@ -563,6 +566,21 @@ export function DilemmaModal({
 									</div>
 								) : (
 									<div className="space-y-4">
+										{dilemma.videoCutsceneUrl && !videoError && (
+											<div className="overflow-hidden rounded-xl border border-slate-800 bg-slate-900">
+												<video
+													autoPlay
+													loop
+													muted
+													playsInline
+													preload="metadata"
+													aria-label={`Cena do percalço: ${dilemma.title}`}
+													src={resolveGameVideoUrl(dilemma.videoCutsceneUrl)}
+													onError={() => setVideoError(true)}
+													className="w-full h-36 sm:h-44 object-cover"
+												/>
+											</div>
+										)}
 										<InteractiveText text={dilemma.description} />
 									</div>
 								)}

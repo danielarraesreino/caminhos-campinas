@@ -1,6 +1,35 @@
 {
   "base_public_url": "/formacao-midias",
   "modules": {
+    "abordagem-vinculo-escuta": {
+      "statusMidia": "disponivel",
+      "files": [
+        {
+          "filename": "infografico_mod07.png",
+          "size_bytes": 4922497,
+          "sha256": "996950c5cf275dd166d9fe3e49cff429636d51dd80976366c331353421de87b3",
+          "valid": true
+        }
+      ],
+      "infograficoUrl": "/formacao-midias/abordagem-vinculo-escuta/infografico_mod07.png"
+    },
+    "estigma-direitos-interseccionalidade": {
+      "statusMidia": "disponivel",
+      "files": [
+        {
+          "filename": "podcast.m4a",
+          "size_bytes": 8605965,
+          "sha256": "71e39e55a0b7174e09f642b6547e7c7f3f2f165d2dc57572a84dbd6d8bc2a037",
+          "ffprobe_checked": true,
+          "valid": true,
+          "duration_seconds": 1368.38,
+          "codecs": [
+            "aac"
+          ]
+        }
+      ],
+      "audioUrl": "/formacao-midias/estigma-direitos-interseccionalidade/podcast.m4a"
+    },
     "o-estar-na-rua": {
       "statusMidia": "disponivel",
       "files": [
@@ -63,6 +92,114 @@
       "slidesUrl": "/formacao-midias/o-estar-na-rua/slides_mod01.pdf",
       "videoUrl": "/formacao-midias/o-estar-na-rua/video_mod01.mp4"
     },
+    "plano-autonomia-e-jogo": {
+      "statusMidia": "em_producao",
+      "files": []
+    },
+    "politicas-publicas-suas-sus": {
+      "statusMidia": "disponivel",
+      "files": [
+        {
+          "filename": "flashcards_mod03.json",
+          "size_bytes": 26326,
+          "sha256": "e62ebafb8bfb9e5e7ea43cfe57969638278385da95acf6422445c080a9f619aa",
+          "valid": false
+        },
+        {
+          "filename": "infografico_mod03.png",
+          "size_bytes": 4164323,
+          "sha256": "47932853a00817e0e5715b86999b443aee0609bff1a7459d67e9f3250654c015",
+          "valid": true
+        },
+        {
+          "filename": "mapa_mental_mod03.json",
+          "size_bytes": 4723,
+          "sha256": "8d0cf2791c8e88fc534734a483145cb98c5bd9e2e859ce3a5376c1d4110248d9",
+          "valid": false
+        },
+        {
+          "filename": "podcast.m4a",
+          "size_bytes": 7825496,
+          "sha256": "5ba94825abfc3ff44a0d84ede6cff1131920d914aa425d8c2fe1a9514742c267",
+          "ffprobe_checked": true,
+          "valid": true,
+          "duration_seconds": 1244.45,
+          "codecs": [
+            "aac"
+          ]
+        },
+        {
+          "filename": "quiz_mod03.json",
+          "size_bytes": 9590,
+          "sha256": "c9489a4545ccc8facae1e90715a79e68f3b7518c350edc4065094d9038f60bd9",
+          "valid": false
+        },
+        {
+          "filename": "slides_mod03.pdf",
+          "size_bytes": 3486828,
+          "sha256": "f3b69e1509353ab88cd71eefa09e9342ed16e2f9a21d07f94ba6cb701506c19a",
+          "valid": true
+        },
+        {
+          "filename": "video_mod03.mp4",
+          "size_bytes": 9076706,
+          "sha256": "8ec5e20fc37b5cc373a829f3d9c7b0406f5d98e3db99219a109af328ad209c94",
+          "ffprobe_checked": true,
+          "valid": true,
+          "duration_seconds": 509.25,
+          "codecs": [
+            "h264",
+            "aac"
+          ]
+        }
+      ],
+      "infograficoUrl": "/formacao-midias/politicas-publicas-suas-sus/infografico_mod03.png",
+      "audioUrl": "/formacao-midias/politicas-publicas-suas-sus/podcast.m4a",
+      "slidesUrl": "/formacao-midias/politicas-publicas-suas-sus/slides_mod03.pdf",
+      "videoUrl": "/formacao-midias/politicas-publicas-suas-sus/video_mod03.mp4"
+    },
+    "reducao-de-danos-na-pratica": {
+      "statusMidia": "disponivel",
+      "files": [
+        {
+          "filename": "flashcards_mod05.json",
+          "size_bytes": 1217,
+          "sha256": "f87a7ce13cf51f6c38e2195577d6583846fcb4f53ba00738be23bb677f13ad44",
+          "valid": false
+        },
+        {
+          "filename": "infografico_mod05.png",
+          "size_bytes": 5091287,
+          "sha256": "85ffe5d320abcc001df732190955fb7fe297accf71cd74ed91bdb21d82d3e0b7",
+          "valid": true
+        },
+        {
+          "filename": "mapa_mental_mod05.json",
+          "size_bytes": 1881,
+          "sha256": "a4818fd4dda2416e385a6027045480ff185ad1ab0621ff3cec470181d6c58ae5",
+          "valid": false
+        },
+        {
+          "filename": "podcast.m4a",
+          "size_bytes": 7903025,
+          "sha256": "56f5220442f303a7e8ddccd73b5b09328036d338ede83a7db8f7c174697b0e83",
+          "ffprobe_checked": true,
+          "valid": true,
+          "duration_seconds": 1255.18,
+          "codecs": [
+            "aac"
+          ]
+        },
+        {
+          "filename": "quiz_mod05.json",
+          "size_bytes": 18256,
+          "sha256": "14bc5dba72c03ebf5d9d6f534ab6dab542b62552d2ce202a703c054781ccc052",
+          "valid": false
+        }
+      ],
+      "infograficoUrl": "/formacao-midias/reducao-de-danos-na-pratica/infografico_mod05.png",
+      "audioUrl": "/formacao-midias/reducao-de-danos-na-pratica/podcast.m4a"
+    },
     "retrato-real-brasil": {
       "statusMidia": "disponivel",
       "files": [
@@ -124,6 +261,68 @@
       "audioUrl": "/formacao-midias/retrato-real-brasil/podcast.m4a",
       "slidesUrl": "/formacao-midias/retrato-real-brasil/slides_mod02.pdf",
       "videoUrl": "/formacao-midias/retrato-real-brasil/video_mod02.mp4"
+    },
+    "saude-mental-e-substancias": {
+      "statusMidia": "disponivel",
+      "files": [
+        {
+          "filename": "flashcards_mod04.json",
+          "size_bytes": 24937,
+          "sha256": "50047de0ac3e4bf3f173d8a3487d2521157b184853f6ed263046ae0498feb8af",
+          "valid": false
+        },
+        {
+          "filename": "infografico_mod04.png",
+          "size_bytes": 4480936,
+          "sha256": "5d51136ac9aa41778f5fff3a6c752f95a7a18db17d69d4c01300590576cab89d",
+          "valid": true
+        },
+        {
+          "filename": "mapa_mental_mod04.json",
+          "size_bytes": 2150,
+          "sha256": "1878495a73c86f050b2d6dc64b438133673aa3f3ecc06b83a57b5cf51d4bc301",
+          "valid": false
+        },
+        {
+          "filename": "podcast.m4a",
+          "size_bytes": 9551467,
+          "sha256": "790e59831a657768d7a191e5d25b1b658b53fbbe54f3a2ca840dbde5c2062ca4",
+          "ffprobe_checked": true,
+          "valid": true,
+          "duration_seconds": 1518.05,
+          "codecs": [
+            "aac"
+          ]
+        },
+        {
+          "filename": "quiz_mod04.json",
+          "size_bytes": 17637,
+          "sha256": "e010279fab21aa17bf8c20e7993584bb75dd706cd194fb6d7ff3d832074f2802",
+          "valid": false
+        },
+        {
+          "filename": "slides_mod04.pdf",
+          "size_bytes": 2971990,
+          "sha256": "bf76ea09fd64b3ca595fbe3458b17eb8c61948738236f3a7dfa18835244bb25a",
+          "valid": true
+        },
+        {
+          "filename": "video_mod04.mp4",
+          "size_bytes": 8095840,
+          "sha256": "0315b348b1b7fad926be805319f5e2781bc5847b926d14c20c03f706081b26ec",
+          "ffprobe_checked": true,
+          "valid": true,
+          "duration_seconds": 445.25,
+          "codecs": [
+            "h264",
+            "aac"
+          ]
+        }
+      ],
+      "infograficoUrl": "/formacao-midias/saude-mental-e-substancias/infografico_mod04.png",
+      "audioUrl": "/formacao-midias/saude-mental-e-substancias/podcast.m4a",
+      "slidesUrl": "/formacao-midias/saude-mental-e-substancias/slides_mod04.pdf",
+      "videoUrl": "/formacao-midias/saude-mental-e-substancias/video_mod04.mp4"
     }
   }
 }

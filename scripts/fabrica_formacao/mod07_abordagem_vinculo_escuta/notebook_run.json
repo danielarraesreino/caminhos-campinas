@@ -1,0 +1,152 @@
+{
+  "module_number": "07",
+  "module_slug": "abordagem-vinculo-escuta",
+  "notebook_id": "27f57cbd-d9ab-41df-8fdb-622b8e56a803",
+  "notebook_title": "Caminhos Brasil - Modulo 07 - Abordagem Vinculo e Escuta Qualificada",
+  "profile": "saidaepicurista",
+  "executed_at": "2026-12-06T18:27:55.061120+00:00",
+  "sources_added": [
+    {
+      "title": "CBO 5153-05 (MTE) — Educador Social e Caderno SEAS (MDS)",
+      "type": "file",
+      "source_id": "e95e68bd-9345-494d-b4c5-e6346603b06f",
+      "ok": true,
+      "wait_ok": true,
+      "output": "{\n  \"source\": {\n    \"id\": \"e95e68bd-9345-494d-b4c5-e6346603b06f\",\n    \"title\": \"CBO 5153-05 (MTE) — Educador Social e Caderno SEAS (MDS)\",\n    \"type\": \"unknown\",\n    \"url\": null\n  }\n}",
+      "wait_output": "{\n  \"source_id\": \"e95e68bd-9345-494d-b4c5-e6346603b06f\",\n  \"title\": \"cbo_5153_05_mte_caderno_seas_mds.md\",\n  \"status\": \"ready\",\n  \"status_code\": 2\n}"
+    },
+    {
+      "title": "Decreto Federal nº 7.053/2009 — Diretrizes Pop Rua (Câmara / Senado)",
+      "type": "file",
+      "source_id": "17d589bc-685b-43c9-8811-1c1866b99f02",
+      "ok": true,
+      "wait_ok": true,
+      "output": "{\n  \"source\": {\n    \"id\": \"17d589bc-685b-43c9-8811-1c1866b99f02\",\n    \"title\": \"Decreto Federal nº 7.053/2009 — Diretrizes Pop Rua (Câmara / Senado)\",\n    \"type\": \"unknown\",\n    \"url\": null\n  }\n}",
+      "wait_output": "{\n  \"source_id\": \"17d589bc-685b-43c9-8811-1c1866b99f02\",\n  \"title\": \"decreto_7053_2009_camara_senado.md\",\n  \"status\": \"ready\",\n  \"status_code\": 2\n}"
+    },
+    {
+      "title": "Roteiro Autoral Caminhos Brasil — Módulo 07 (Abordagem, Vínculo e Escuta)",
+      "type": "file",
+      "source_id": "8424b2a9-ffbc-4ab3-a455-f74859cc3390",
+      "ok": true,
+      "wait_ok": true,
+      "output": "{\n  \"source\": {\n    \"id\": \"8424b2a9-ffbc-4ab3-a455-f74859cc3390\",\n    \"title\": \"Roteiro Autoral Caminhos Brasil — Módulo 07 (Abordagem, Vínculo e Escuta)\",\n    \"type\": \"unknown\",\n    \"url\": null\n  }\n}",
+      "wait_output": "{\n  \"source_id\": \"8424b2a9-ffbc-4ab3-a455-f74859cc3390\",\n  \"title\": \"Roteiro Autoral Caminhos Brasil — Módulo 07 (Abordagem, Vínculo e Escuta)\",\n  \"status\": \"ready\",\n  \"status_code\": 2\n}"
+    }
+  ],
+  "artifacts": {
+    "audio": {
+      "ok": false,
+      "artifact_id": null,
+      "output": "{\n  \"error\": true,\n  \"code\": \"RATE_LIMITED\",\n  \"message\": \"Error: Rate limited.\",\n  \"recovery_action\": \"none\",\n  \"commit_state\": \"rejected\",\n  \"operation\": \"artifacts.generate\"\n}"
+    },
+    "video": {
+      "ok": false,
+      "artifact_id": null,
+      "output": "{\n  \"error\": true,\n  \"code\": \"RATE_LIMITED\",\n  \"message\": \"Error: Rate limited.\",\n  \"recovery_action\": \"none\",\n  \"commit_state\": \"rejected\",\n  \"operation\": \"artifacts.generate\"\n}"
+    },
+    "slide-deck": {
+      "ok": false,
+      "artifact_id": null,
+      "output": "{\n  \"error\": true,\n  \"code\": \"RATE_LIMITED\",\n  \"message\": \"Error: Rate limited.\",\n  \"recovery_action\": \"none\",\n  \"commit_state\": \"rejected\",\n  \"operation\": \"artifacts.generate\"\n}"
+    },
+    "infographic": {
+      "ok": true,
+      "artifact_id": "8df8dda8-46d5-4923-9085-31e6b528f424",
+      "output": "{\n  \"task_id\": \"8df8dda8-46d5-4923-9085-31e6b528f424\",\n  \"status\": \"pending\"\n}"
+    },
+    "mind-map": {
+      "ok": false,
+      "artifact_id": null,
+      "output": "{\n  \"error\": true,\n  \"code\": \"RATE_LIMITED\",\n  \"message\": \"Error: Rate limited.\",\n  \"recovery_action\": \"none\",\n  \"commit_state\": \"rejected\",\n  \"operation\": \"create_artifact\"\n}"
+    },
+    "flashcards": {
+      "ok": false,
+      "artifact_id": null,
+      "output": "{\n  \"error\": true,\n  \"code\": \"RATE_LIMITED\",\n  \"message\": \"Error: Rate limited.\",\n  \"recovery_action\": \"none\",\n  \"commit_state\": \"rejected\",\n  \"operation\": \"artifacts.generate\"\n}"
+    },
+    "quiz": {
+      "ok": false,
+      "artifact_id": null,
+      "output": "{\n  \"error\": true,\n  \"code\": \"RATE_LIMITED\",\n  \"message\": \"Error: Rate limited.\",\n  \"recovery_action\": \"none\",\n  \"commit_state\": \"rejected\",\n  \"operation\": \"artifacts.generate\"\n}"
+    }
+  },
+  "download_summary": {
+    "waited": [
+      {
+        "artifact_id": "8df8dda8-46d5-4923-9085-31e6b528f424",
+        "ok": true,
+        "output": "{\n  \"artifact_id\": \"8df8dda8-46d5-4923-9085-31e6b528f424\",\n  \"status\": \"completed\",\n  \"url\": \"https://lh3.googleusercontent.com/notebooklm/ABzcPv3im5eRLVvxzzgI_EsOl-1AP8tByTr_reUjEDE8N4mlBsq5-u0t1dRVwtDRRbPgQSlhpjV1dgZQnkXSlrKJbChldmuJveKr_pHyY87jlkZDOsKj6ljPO4YxSFXSHQK21ZxJG1sWxZw-YIP6T6dfjTr58dTQrPk=w2752-d-h1536-mp2\",\n  \"error\": null\n}"
+      }
+    ],
+    "downloads": {
+      "audio": {
+        "ok": false,
+        "path": null,
+        "output": "{\n  \"error\": \"No completed audio artifacts found\",\n  \"suggestion\": \"Generate one with: notebooklm generate audio\"\n}"
+      },
+      "video": {
+        "ok": false,
+        "path": null,
+        "output": "{\n  \"error\": \"No completed video artifacts found\",\n  \"suggestion\": \"Generate one with: notebooklm generate video\"\n}"
+      },
+      "slide-deck": {
+        "ok": false,
+        "path": null,
+        "output": "{\n  \"error\": \"No completed slide-deck artifacts found\",\n  \"suggestion\": \"Generate one with: notebooklm generate slide-deck\"\n}"
+      },
+      "infographic": {
+        "ok": true,
+        "path": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/abordagem-vinculo-escuta/infografico_mod07.png",
+        "output": "{\n  \"operation\": \"download_single\",\n  \"artifact\": {\n    \"id\": \"8df8dda8-46d5-4923-9085-31e6b528f424\",\n    \"title\": \"Guia de Abordagem Social Respeitosa\",\n    \"selection_reason\": \"only artifact\"\n  },\n  \"output_path\": \"/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/abordagem-vinculo-escuta/infografico_mod07.png\",\n  \"status\": \"downloaded\"\n}"
+      },
+      "mind-map": {
+        "ok": false,
+        "path": null,
+        "output": "{\n  \"error\": \"No completed mind-map artifacts found\",\n  \"suggestion\": \"Generate one with: notebooklm generate mind-map\"\n}"
+      },
+      "flashcards": {
+        "ok": false,
+        "path": null,
+        "output": "{\n  \"error\": \"No completed flashcards artifacts found\",\n  \"suggestion\": \"Generate one with: notebooklm generate flashcards\"\n}"
+      },
+      "quiz": {
+        "ok": false,
+        "path": null,
+        "output": "{\n  \"error\": \"No completed quiz artifacts found\",\n  \"suggestion\": \"Generate one with: notebooklm generate quiz\"\n}"
+      }
+    },
+    "logo_cleanup": {
+      "skipped": false,
+      "media_dir": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/abordagem-vinculo-escuta",
+      "processed": [
+        {
+          "path": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/abordagem-vinculo-escuta/infografico_mod07.png",
+          "kind": "image",
+          "preset": "infographic",
+          "mode": "RGBA",
+          "width": 2752,
+          "height": 1536,
+          "box": [
+            2454,
+            1471,
+            2746,
+            1532
+          ],
+          "ok": true
+        }
+      ]
+    },
+    "media_optimization": {
+      "skipped": false,
+      "media_dir": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/abordagem-vinculo-escuta",
+      "processed": []
+    },
+    "media_manifest": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/scripts/fabrica_formacao/midias_manifest.json",
+    "copied_videos": []
+  },
+  "next_steps": [
+    "Baixar e auditar quando prontos: python3 scripts/fabrica_formacao/rodar_modulo_piloto.py --manifest scripts/fabrica_formacao/mod07_abordagem_vinculo_escuta/sources_manifest.json --download-only 27f57cbd-d9ab-41df-8fdb-622b8e56a803",
+    "Fazer revisão humana das peças antes de alterar statusMidia no formacaoCatalog.ts"
+  ]
+}

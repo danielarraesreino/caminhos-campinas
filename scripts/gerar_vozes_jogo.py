@@ -47,6 +47,72 @@ ACTION_OUTCOME_AUDIO_SCRIPTS: dict[str, str] = {
 	"descanso_ok": "Descanso recuperou parte da energia e trouxe alívio à mente.",
 }
 
+PATH_OBSTACLES_DATA: list[dict[str, Any]] = [
+	{
+		"id": "percalco_trajeto_patrulha",
+		"title": "Abordagem no Trajeto",
+		"description": "Na altura da Avenida Senador Saraiva, uma patrulha aborda você na calçada e questiona para onde está indo.",
+		"options": [
+			{
+				"label": "Explicar o destino e mostrar documentos com calma",
+				"consequence": "Você mantém a serenidade, confirma seu trajeto até o equipamento público e segue sem retenção, perdendo apenas um pouco do horário.",
+			},
+			{
+				"label": "Desviar por rua paralela para evitar abordagem",
+				"consequence": "O desvio por ruas mais longas consome mais energia, mas evita desgaste direto no caminho.",
+				"consequence_failure": "Na volta mais longa você quase perde o horário e atrai olhares hostis no trecho comercial.",
+			},
+		],
+	},
+	{
+		"id": "percalco_trajeto_desafeto",
+		"title": "Atrito na Passagem",
+		"description": "Perto de uma esquina movimentada, um conhecido com quem houve desentendimento antigo fecha o passeio e exige explicações.",
+		"options": [
+			{
+				"label": "Manter distância e negociar passagem sem confronto",
+				"consequence": "Você respira fundo, recua um passo e contorna o atrito antes que vire agressão.",
+			},
+			{
+				"label": "Enfrentar a intimidação para defender sua rota",
+				"consequence": "Você sustenta sua presença com firmeza e o desafeto recua, preservando seu respeito na calçada.",
+				"consequence_failure": "A discussão escala para empurrões no meio do trajeto; você sai machucado e exausto antes de chegar ao destino.",
+			},
+		],
+	},
+	{
+		"id": "percalco_trajeto_chuva",
+		"title": "Pancada de Chuva no Caminho",
+		"description": "O céu fecha de repente no centro de Campinas e a chuva forte aperta no meio do trajeto sem abrigo completo.",
+		"options": [
+			{
+				"label": "Abrigar-se sob a marquise e proteger documentos",
+				"consequence": "Você envolve papéis e pertences em plástico sob uma marquise até a água baixar, preservando sua higiene.",
+			},
+			{
+				"label": "Seguir na chuva para não perder o horário",
+				"consequence": "Você atravessa a enxurrada rapidamente e consegue chegar no horário, embora com a roupa úmida.",
+				"consequence_failure": "Você escorrega na calçada encharcada, encharca os sapatos e sente o frio bater forte na saúde.",
+			},
+		],
+	},
+	{
+		"id": "percalco_trajeto_solidariedade",
+		"title": "Apoio Solidário na Esquina",
+		"description": "No caminho, um coletivo e colegas de calçada reconhecem você, avisam sobre a fila do dia e estendem uma garrafa de água limpa.",
+		"options": [
+			{
+				"label": "Aceitar água e dica sobre a fila do dia",
+				"consequence": "Você se hidrata, descobre o melhor horário da fila e ganha ânimo para completar a jornada.",
+			},
+			{
+				"label": "Agradecer rápido e manter o passo",
+				"consequence": "Um aceno respeitoso já alivia o peso do isolamento sem atrasar sua rota.",
+			},
+		],
+	},
+]
+
 PILOT_DILEMMA_IDS = [
 	"intro_acordar_praca",
 	"enquadro_gcm_centro",
@@ -258,6 +324,11 @@ def main() -> int:
 		help="Gera MP3s de opções e resultados das ações de turno em public/audio/acoes/",
 	)
 	parser.add_argument(
+		"--include-obstacles",
+		action="store_true",
+		help="Gera MP3s dos 4 percalços dinâmicos de trajeto e seus desfechos em public/audio/dilemas/",
+	)
+	parser.add_argument(
 		"--workers",
 		type=int,
 		default=6,
@@ -342,6 +413,33 @@ def main() -> int:
 					args.skip_existing,
 				)
 			)
+
+	if args.include_obstacles:
+		conseq_dir = out_dir / "desfechos"
+		for obs in PATH_OBSTACLES_DATA:
+			oid = str(obs["id"])
+			jobs.append((oid, build_dilemma_voice_text(obs), out_dir / f"{oid}.mp3", args.skip_existing))
+			for opt_idx, opt in enumerate(obs.get("options") or []):
+				ok_text = str(opt.get("consequence") or "").strip()
+				if ok_text:
+					jobs.append(
+						(
+							f"{oid}__opt{opt_idx}_ok",
+							ok_text,
+							conseq_dir / f"{oid}__opt{opt_idx}_ok.mp3",
+							args.skip_existing,
+						)
+					)
+				fail_text = str(opt.get("consequence_failure") or "").strip()
+				if fail_text:
+					jobs.append(
+						(
+							f"{oid}__opt{opt_idx}_fail",
+							fail_text,
+							conseq_dir / f"{oid}__opt{opt_idx}_fail.mp3",
+							args.skip_existing,
+						)
+					)
 
 	results: list[dict[str, Any]] = []
 	errors: list[dict[str, str]] = []

@@ -1,0 +1,130 @@
+{
+  "module_number": "08",
+  "module_slug": "plano-autonomia-e-jogo",
+  "notebook_id": "2798c297-2fa5-48d9-9dc8-8e47f0cbde7a",
+  "notebook_title": "Caminhos Brasil - Modulo 08 - Plano de Autonomia CadUnico e Jogo",
+  "profile": "saidaepicurista",
+  "executed_at": "2026-12-06T18:29:41.754556+00:00",
+  "sources_added": [
+    {
+      "title": "Documentação Gratuita (Lei 13.484), CadÚnico MDS sem Endereço Fixo e BPC/LOAS",
+      "type": "file",
+      "source_id": "ede2ebe1-b7dd-4755-846e-433a986b020e",
+      "ok": true,
+      "wait_ok": true,
+      "output": "{\n  \"source\": {\n    \"id\": \"ede2ebe1-b7dd-4755-846e-433a986b020e\",\n    \"title\": \"Documentação Gratuita (Lei 13.484), CadÚnico MDS sem Endereço Fixo e BPC/LOAS\",\n    \"type\": \"unknown\",\n    \"url\": null\n  }\n}",
+      "wait_output": "{\n  \"source_id\": \"ede2ebe1-b7dd-4755-846e-433a986b020e\",\n  \"title\": \"Documentação Gratuita (Lei 13.484), CadÚnico MDS sem Endereço Fixo e BPC/LOAS\",\n  \"status\": \"ready\",\n  \"status_code\": 2\n}"
+    },
+    {
+      "title": "Decreto Federal nº 7.053/2009 — Política Nacional Pop Rua (Câmara / Senado)",
+      "type": "file",
+      "source_id": "aaa27d29-d516-4942-b51d-99edd4737af7",
+      "ok": true,
+      "wait_ok": true,
+      "output": "{\n  \"source\": {\n    \"id\": \"aaa27d29-d516-4942-b51d-99edd4737af7\",\n    \"title\": \"Decreto Federal nº 7.053/2009 — Política Nacional Pop Rua (Câmara / Senado)\",\n    \"type\": \"unknown\",\n    \"url\": null\n  }\n}",
+      "wait_output": "{\n  \"source_id\": \"aaa27d29-d516-4942-b51d-99edd4737af7\",\n  \"title\": \"decreto_7053_2009_camara_senado.md\",\n  \"status\": \"ready\",\n  \"status_code\": 2\n}"
+    },
+    {
+      "title": "Roteiro Autoral Caminhos Brasil — Módulo 08 (Autonomia, CadÚnico e Jogo)",
+      "type": "file",
+      "source_id": "51380b75-933a-4631-b8cf-700358723159",
+      "ok": true,
+      "wait_ok": true,
+      "output": "{\n  \"source\": {\n    \"id\": \"51380b75-933a-4631-b8cf-700358723159\",\n    \"title\": \"Roteiro Autoral Caminhos Brasil — Módulo 08 (Autonomia, CadÚnico e Jogo)\",\n    \"type\": \"unknown\",\n    \"url\": null\n  }\n}",
+      "wait_output": "{\n  \"source_id\": \"51380b75-933a-4631-b8cf-700358723159\",\n  \"title\": \"roteiro_autoral_mod08.md\",\n  \"status\": \"ready\",\n  \"status_code\": 2\n}"
+    }
+  ],
+  "artifacts": {
+    "audio": {
+      "ok": false,
+      "artifact_id": null,
+      "output": "{\n  \"error\": true,\n  \"code\": \"RATE_LIMITED\",\n  \"message\": \"Error: Rate limited.\",\n  \"recovery_action\": \"none\",\n  \"commit_state\": \"rejected\",\n  \"operation\": \"artifacts.generate\"\n}"
+    },
+    "video": {
+      "ok": false,
+      "artifact_id": null,
+      "output": "{\n  \"error\": true,\n  \"code\": \"RATE_LIMITED\",\n  \"message\": \"Error: Rate limited.\",\n  \"recovery_action\": \"none\",\n  \"commit_state\": \"rejected\",\n  \"operation\": \"artifacts.generate\"\n}"
+    },
+    "slide-deck": {
+      "ok": false,
+      "artifact_id": null,
+      "output": "{\n  \"error\": true,\n  \"code\": \"RATE_LIMITED\",\n  \"message\": \"Error: Rate limited.\",\n  \"recovery_action\": \"none\",\n  \"commit_state\": \"rejected\",\n  \"operation\": \"artifacts.generate\"\n}"
+    },
+    "infographic": {
+      "ok": false,
+      "artifact_id": null,
+      "output": "{\n  \"error\": true,\n  \"code\": \"RATE_LIMITED\",\n  \"message\": \"Error: Rate limited.\",\n  \"recovery_action\": \"none\",\n  \"commit_state\": \"rejected\",\n  \"operation\": \"artifacts.generate\"\n}"
+    },
+    "mind-map": {
+      "ok": false,
+      "artifact_id": null,
+      "output": "{\n  \"error\": true,\n  \"code\": \"RATE_LIMITED\",\n  \"message\": \"Error: Rate limited.\",\n  \"recovery_action\": \"none\",\n  \"commit_state\": \"rejected\",\n  \"operation\": \"create_artifact\"\n}"
+    },
+    "flashcards": {
+      "ok": false,
+      "artifact_id": null,
+      "output": "{\n  \"error\": true,\n  \"code\": \"RATE_LIMITED\",\n  \"message\": \"Error: Rate limited.\",\n  \"recovery_action\": \"none\",\n  \"commit_state\": \"rejected\",\n  \"operation\": \"artifacts.generate\"\n}"
+    },
+    "quiz": {
+      "ok": false,
+      "artifact_id": null,
+      "output": "{\n  \"error\": true,\n  \"code\": \"RATE_LIMITED\",\n  \"message\": \"Error: Rate limited.\",\n  \"recovery_action\": \"none\",\n  \"commit_state\": \"rejected\",\n  \"operation\": \"artifacts.generate\"\n}"
+    }
+  },
+  "download_summary": {
+    "waited": [],
+    "downloads": {
+      "audio": {
+        "ok": false,
+        "path": null,
+        "output": "{\n  \"error\": \"No completed audio artifacts found\",\n  \"suggestion\": \"Generate one with: notebooklm generate audio\"\n}"
+      },
+      "video": {
+        "ok": false,
+        "path": null,
+        "output": "{\n  \"error\": \"No completed video artifacts found\",\n  \"suggestion\": \"Generate one with: notebooklm generate video\"\n}"
+      },
+      "slide-deck": {
+        "ok": false,
+        "path": null,
+        "output": "{\n  \"error\": \"No completed slide-deck artifacts found\",\n  \"suggestion\": \"Generate one with: notebooklm generate slide-deck\"\n}"
+      },
+      "infographic": {
+        "ok": false,
+        "path": null,
+        "output": "{\n  \"error\": \"No completed infographic artifacts found\",\n  \"suggestion\": \"Generate one with: notebooklm generate infographic\"\n}"
+      },
+      "mind-map": {
+        "ok": false,
+        "path": null,
+        "output": "{\n  \"error\": \"No completed mind-map artifacts found\",\n  \"suggestion\": \"Generate one with: notebooklm generate mind-map\"\n}"
+      },
+      "flashcards": {
+        "ok": false,
+        "path": null,
+        "output": "{\n  \"error\": \"No completed flashcards artifacts found\",\n  \"suggestion\": \"Generate one with: notebooklm generate flashcards\"\n}"
+      },
+      "quiz": {
+        "ok": false,
+        "path": null,
+        "output": "{\n  \"error\": \"No completed quiz artifacts found\",\n  \"suggestion\": \"Generate one with: notebooklm generate quiz\"\n}"
+      }
+    },
+    "logo_cleanup": {
+      "skipped": false,
+      "media_dir": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/plano-autonomia-e-jogo",
+      "processed": []
+    },
+    "media_optimization": {
+      "skipped": false,
+      "media_dir": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/plano-autonomia-e-jogo",
+      "processed": []
+    },
+    "media_manifest": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/scripts/fabrica_formacao/midias_manifest.json",
+    "copied_videos": []
+  },
+  "next_steps": [
+    "Baixar e auditar quando prontos: python3 scripts/fabrica_formacao/rodar_modulo_piloto.py --manifest scripts/fabrica_formacao/mod08_plano_autonomia_e_jogo/sources_manifest.json --download-only 2798c297-2fa5-48d9-9dc8-8e47f0cbde7a",
+    "Fazer revisão humana das peças antes de alterar statusMidia no formacaoCatalog.ts"
+  ]
+}

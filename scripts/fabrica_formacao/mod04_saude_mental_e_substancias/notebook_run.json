@@ -1,0 +1,79 @@
+{
+  "module_number": "04",
+  "module_slug": "saude-mental-e-substancias",
+  "notebook_id": "8277fb3f-d89d-42c3-855d-38f06974dee7",
+  "notebook_title": "Caminhos Brasil - Modulo 04 - Saude Mental Trauma e Substancias",
+  "profile": "saidaepicurista",
+  "executed_at": "2026-12-06T17:53:56.922402+00:00",
+  "sources_added": [
+    {
+      "title": "Portaria MS nº 3.088/2011 (RAPS), Evidências LENAD/UNIFESP, Fiocruz e OPAS",
+      "type": "file",
+      "source_id": "59efe69d-a36d-4c36-869a-ade154ff4f39",
+      "ok": true,
+      "wait_ok": true,
+      "output": "{\n  \"source\": {\n    \"id\": \"59efe69d-a36d-4c36-869a-ade154ff4f39\",\n    \"title\": \"Portaria MS nº 3.088/2011 (RAPS), Evidências LENAD/UNIFESP, Fiocruz e OPAS\",\n    \"type\": \"unknown\",\n    \"url\": null\n  }\n}",
+      "wait_output": "{\n  \"source_id\": \"59efe69d-a36d-4c36-869a-ade154ff4f39\",\n  \"title\": \"Portaria MS nº 3.088/2011 (RAPS), Evidências LENAD/UNIFESP, Fiocruz e OPAS\",\n  \"status\": \"ready\",\n  \"status_code\": 2\n}"
+    },
+    {
+      "title": "Dados Oficiais Auditáveis — Campinas/SP (IBGE 3509502, 15 CAPS CNES/MS)",
+      "type": "file",
+      "source_id": "c9ead104-c75e-4cc9-8795-b8ba81ce35ad",
+      "ok": true,
+      "wait_ok": true,
+      "output": "{\n  \"source\": {\n    \"id\": \"c9ead104-c75e-4cc9-8795-b8ba81ce35ad\",\n    \"title\": \"Dados Oficiais Auditáveis — Campinas/SP (IBGE 3509502, 15 CAPS CNES/MS)\",\n    \"type\": \"unknown\",\n    \"url\": null\n  }\n}",
+      "wait_output": "{\n  \"source_id\": \"c9ead104-c75e-4cc9-8795-b8ba81ce35ad\",\n  \"title\": \"Dados Oficiais Auditáveis — Campinas/SP (IBGE 3509502, 15 CAPS CNES/MS)\",\n  \"status\": \"ready\",\n  \"status_code\": 2\n}"
+    },
+    {
+      "title": "Roteiro Autoral Caminhos Brasil — Módulo 04 (Saúde Mental e Substâncias)",
+      "type": "file",
+      "source_id": "26202248-5e70-427a-9c9e-f37dbf65ad1b",
+      "ok": true,
+      "wait_ok": true,
+      "output": "{\n  \"source\": {\n    \"id\": \"26202248-5e70-427a-9c9e-f37dbf65ad1b\",\n    \"title\": \"Roteiro Autoral Caminhos Brasil — Módulo 04 (Saúde Mental e Substâncias)\",\n    \"type\": \"unknown\",\n    \"url\": null\n  }\n}",
+      "wait_output": "{\n  \"source_id\": \"26202248-5e70-427a-9c9e-f37dbf65ad1b\",\n  \"title\": \"roteiro_autoral_mod04.md\",\n  \"status\": \"ready\",\n  \"status_code\": 2\n}"
+    }
+  ],
+  "artifacts": {
+    "audio": {
+      "ok": true,
+      "artifact_id": "42697206-7529-4035-8025-d6516464034c",
+      "output": "{\n  \"task_id\": \"42697206-7529-4035-8025-d6516464034c\",\n  \"status\": \"pending\"\n}"
+    },
+    "video": {
+      "ok": true,
+      "artifact_id": "9bbfafc7-99d2-479f-95d7-cca044a0bff3",
+      "output": "{\n  \"task_id\": \"9bbfafc7-99d2-479f-95d7-cca044a0bff3\",\n  \"status\": \"pending\"\n}"
+    },
+    "slide-deck": {
+      "ok": true,
+      "artifact_id": "c115c6e6-72a8-431a-ba22-29f6626f2bb1",
+      "output": "{\n  \"task_id\": \"c115c6e6-72a8-431a-ba22-29f6626f2bb1\",\n  \"status\": \"pending\"\n}"
+    },
+    "infographic": {
+      "ok": true,
+      "artifact_id": "2689fa29-2419-4d62-a809-7bd8bbf502a2",
+      "output": "{\n  \"task_id\": \"2689fa29-2419-4d62-a809-7bd8bbf502a2\",\n  \"status\": \"pending\"\n}"
+    },
+    "mind-map": {
+      "ok": true,
+      "artifact_id": null,
+      "output": "{\n  \"mind_map\": {\n    \"name\": \"Módulo 4: Saúde Mental e Substâncias na Rua\",\n    \"children\": [\n      {\n        \"name\": \"Hipervigilância e Privação de Sono\",\n        \"children\": [\n          {\n            \"name\": \"Exaustão extrema\"\n          },\n          {\n            \"name\": \"Risco de violência: Vigília constante contra agressões\"\n          },\n          {\n            \"name\": \"Confisco de pertences\"\n          },\n          {\n            \"name\": \"Agravamento de quadros psíquicos: Paranoia, depressão grave e estresse pós-traumático\"\n          }\n        ]\n      },\n      {\n        \"name\": \"Bidirecionalidade entre Rua e Substâncias\",\n        \"children\": [\n          {\n            \"name\": \"Fator prévio associado a rupturas\"\n          },\n          {\n            \"name\": \"Intensificação após a chegada à rua: Uso como estratégia de anestesia\"\n          },\n          {\n            \"name\": \"Sobrevivência noturna: Para permanecer acordado em alerta\"\n          }\n        ]\n      },\n      {\n        \"name\": \"Erro de Rotular Tudo como Vício\",\n        \"children\": [\n          {\n            \"name\": \"Estigma e reducionismo moral\"\n          },\n          {\n            \"name\": \"Atraso de diagnósticos clínicos e psiquiátricos\"\n          },\n          {\n            \"name\": \"Internações isoladas sem vínculo social\"\n          }\n        ]\n      },\n      {\n        \"name\": \"Fluxos na RAPS e Emergências\",\n        \"children\": [\n          {\n            \"name\": \"Cuidado Longitudinal (CAPS / CAPS AD)\",\n            \"children\": [\n              {\n                \"name\": \"Porta aberta no território\"\n              },\n              {\n                \"name\": \"Articulação com UBS e Consultório na Rua\"\n              },\n              {\n                \"name\": \"Unidades 24h: CAPS 3 e CAPS AD\"\n              }\n            ]\n          },\n          {\n            \"name\": \"Resposta a Emergências\",\n            \"children\": [\n              {\n                \"name\": \"Preservação da vida como prioridade absoluta\"\n              },\n              {\n                \"name\": \"Acionamento de urgência: SAMU 192 e UPAs\"\n              },\n              {\n                \"name\": \"Situações críticas: Overdose, surto com risco iminente ou abstinência grave\"\n              }\n            ]\n          }\n        ]\n      }\n    ]\n  },\n  \"note_id\": \"44933160-bcb2-4df5-a13d-50579c192d46\",\n  \"kind\": \"interactive\"\n}"
+    },
+    "flashcards": {
+      "ok": true,
+      "artifact_id": "3eafcd26-913d-49f9-9194-cb217f0d5aa8",
+      "output": "{\n  \"task_id\": \"3eafcd26-913d-49f9-9194-cb217f0d5aa8\",\n  \"status\": \"pending\"\n}"
+    },
+    "quiz": {
+      "ok": true,
+      "artifact_id": "6b2df492-10e5-4dcc-8369-8d408a356933",
+      "output": "{\n  \"task_id\": \"6b2df492-10e5-4dcc-8369-8d408a356933\",\n  \"status\": \"pending\"\n}"
+    }
+  },
+  "download_summary": null,
+  "next_steps": [
+    "Baixar e auditar quando prontos: python3 scripts/fabrica_formacao/rodar_modulo_piloto.py --manifest scripts/fabrica_formacao/mod04_saude_mental_e_substancias/sources_manifest.json --download-only 8277fb3f-d89d-42c3-855d-38f06974dee7",
+    "Fazer revisão humana das peças antes de alterar statusMidia no formacaoCatalog.ts"
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "module_number": "03",
+  "module_slug": "politicas-publicas-suas-sus",
+  "notebook_id": "045ee924-05bc-4934-8e1d-6dddd43caab0",
+  "notebook_title": "Caminhos Brasil - Modulo 03 - Politicas Publicas SUAS e SUS",
+  "profile": "saidaepicurista",
+  "executed_at": "2026-12-06T17:52:03.718881+00:00",
+  "sources_added": [
+    {
+      "title": "Decreto Federal nº 7.053/2009 — Política Nacional Pop Rua (Câmara / Senado)",
+      "type": "file",
+      "source_id": "d11d8122-9c4d-49b1-82e6-e92916e47ebd",
+      "ok": true,
+      "wait_ok": true,
+      "output": "{\n  \"source\": {\n    \"id\": \"d11d8122-9c4d-49b1-82e6-e92916e47ebd\",\n    \"title\": \"Decreto Federal nº 7.053/2009 — Política Nacional Pop Rua (Câmara / Senado)\",\n    \"type\": \"unknown\",\n    \"url\": null\n  }\n}",
+      "wait_output": "{\n  \"source_id\": \"d11d8122-9c4d-49b1-82e6-e92916e47ebd\",\n  \"title\": \"Decreto Federal nº 7.053/2009 — Política Nacional Pop Rua (Câmara / Senado)\",\n  \"status\": \"ready\",\n  \"status_code\": 2\n}"
+    },
+    {
+      "title": "Marco Normativo ADPF 976 (STF), Portaria MS nº 940/2011 e Fluxo SUAS/SUS",
+      "type": "file",
+      "source_id": "6431bc51-6e3e-449e-aa2c-68a69f7e1f93",
+      "ok": true,
+      "wait_ok": true,
+      "output": "{\n  \"source\": {\n    \"id\": \"6431bc51-6e3e-449e-aa2c-68a69f7e1f93\",\n    \"title\": \"Marco Normativo ADPF 976 (STF), Portaria MS nº 940/2011 e Fluxo SUAS/SUS\",\n    \"type\": \"unknown\",\n    \"url\": null\n  }\n}",
+      "wait_output": "{\n  \"source_id\": \"6431bc51-6e3e-449e-aa2c-68a69f7e1f93\",\n  \"title\": \"marco_adpf_976_portaria_ms_940_suas_sus.md\",\n  \"status\": \"ready\",\n  \"status_code\": 2\n}"
+    },
+    {
+      "title": "Roteiro Autoral Caminhos Brasil — Módulo 03 (SUAS e SUS na Prática)",
+      "type": "file",
+      "source_id": "ae0cc7e5-6875-46d3-8182-34b4cfc1b65e",
+      "ok": true,
+      "wait_ok": true,
+      "output": "{\n  \"source\": {\n    \"id\": \"ae0cc7e5-6875-46d3-8182-34b4cfc1b65e\",\n    \"title\": \"Roteiro Autoral Caminhos Brasil — Módulo 03 (SUAS e SUS na Prática)\",\n    \"type\": \"unknown\",\n    \"url\": null\n  }\n}",
+      "wait_output": "{\n  \"source_id\": \"ae0cc7e5-6875-46d3-8182-34b4cfc1b65e\",\n  \"title\": \"roteiro_autoral_mod03.md\",\n  \"status\": \"ready\",\n  \"status_code\": 2\n}"
+    }
+  ],
+  "artifacts": {
+    "audio": {
+      "ok": true,
+      "artifact_id": "f1f71ae0-8c99-419c-8571-8d91c5765d33",
+      "output": "{\n  \"task_id\": \"f1f71ae0-8c99-419c-8571-8d91c5765d33\",\n  \"status\": \"pending\"\n}"
+    },
+    "video": {
+      "ok": true,
+      "artifact_id": "2417a01c-d56b-4914-a661-8e56f07c3c2d",
+      "output": "{\n  \"task_id\": \"2417a01c-d56b-4914-a661-8e56f07c3c2d\",\n  \"status\": \"pending\"\n}"
+    },
+    "slide-deck": {
+      "ok": true,
+      "artifact_id": "1e3ba2af-6112-4f1c-8d0a-bee941215d3c",
+      "output": "{\n  \"task_id\": \"1e3ba2af-6112-4f1c-8d0a-bee941215d3c\",\n  \"status\": \"pending\"\n}"
+    },
+    "infographic": {
+      "ok": true,
+      "artifact_id": "84ffc1b7-30bc-4234-ab93-1d33ccd71d5c",
+      "output": "{\n  \"task_id\": \"84ffc1b7-30bc-4234-ab93-1d33ccd71d5c\",\n  \"status\": \"pending\"\n}"
+    },
+    "mind-map": {
+      "ok": true,
+      "artifact_id": null,
+      "output": "{\n  \"mind_map\": {\n    \"name\": \"Políticas Públicas para a População em Situação de Rua\",\n    \"children\": [\n      {\n        \"name\": \"Decreto Federal nº 7.053/2009\",\n        \"children\": [\n          {\n            \"name\": \"Conceito de População em Situação de Rua\",\n            \"children\": [\n              {\n                \"name\": \"Pobreza extrema\"\n              },\n              {\n                \"name\": \"Vínculos familiares interrompidos ou fragilizados\"\n              },\n              {\n                \"name\": \"Inexistência de moradia convencional regular\"\n              },\n              {\n                \"name\": \"Uso de logradouros públicos e áreas degradadas\"\n              }\n            ]\n          },\n          {\n            \"name\": \"Princípios\",\n            \"children\": [\n              {\n                \"name\": \"Respeito à dignidade da pessoa humana\"\n              },\n              {\n                \"name\": \"Direito à convivência familiar e comunitária\"\n              },\n              {\n                \"name\": \"Valorização e respeito à vida e à cidadania\"\n              },\n              {\n                \"name\": \"Atendimento humanizado e universalizado\"\n              }\n            ]\n          },\n          {\n            \"name\": \"Diretrizes\",\n            \"children\": [\n              {\n                \"name\": \"Promoção de direitos civis, sociais e ambientais\"\n              },\n              {\n                \"name\": \"Participação da sociedade civil e movimentos sociais\"\n              },\n              {\n                \"name\": \"Capacitação de servidores públicos\"\n              },\n              {\n                \"name\": \"Democratização do acesso aos espaços públicos\"\n              }\n            ]\n          },\n          {\n            \"name\": \"Objetivos\",\n            \"children\": [\n              {\n                \"name\": \"Acesso amplo aos serviços de saúde, educação e assistência\"\n              },\n              {\n                \"name\": \"Instituição da contagem oficial da população\"\n              },\n              {\n                \"name\": \"Implementação de centros de defesa dos direitos humanos\"\n              }\n            ]\n          }\n        ]\n      },\n      {\n        \"name\": \"ADPF 976 (STF)\",\n        \"children\": [\n          {\n            \"name\": \"Observância obrigatória do Decreto nº 7.053/2009\"\n          },\n          {\n            \"name\": \"Proibição de recolhimento compulsório\"\n          },\n          {\n            \"name\": \"Vedação de remoção forçada e confisco de bens\"\n          },\n          {\n            \"name\": \"Proibição absoluta de arquitetura hostil\"\n          },\n          {\n            \"name\": \"Zeladoria urbana com aviso prévio e transparência\"\n          }\n        ]\n      },\n      {\n        \"name\": \"Portaria MS nº 940/2011\",\n        \"children\": [\n          {\n            \"name\": \"Dispensa expressa de comprovante de residência\"\n          },\n          {\n            \"name\": \"Garantia de acesso universal no SUS\"\n          }\n        ]\n      },\n      {\n        \"name\": \"Rede SUAS\",\n        \"children\": [\n          {\n            \"name\": \"SEAS (Abordagem Social)\",\n            \"children\": [\n              {\n                \"name\": \"Busca ativa contínua em logradouros públicos\"\n              },\n              {\n                \"name\": \"Escuta inicial e vinculação à rede\"\n              }\n            ]\n          },\n          {\n            \"name\": \"Centro POP\",\n            \"children\": [\n              {\n                \"name\": \"Atendimento técnico diurno e convivência\"\n              },\n              {\n                \"name\": \"Higiene pessoal e guarda de pertences\"\n              },\n              {\n                \"name\": \"Endereço institucional para CadÚnico\"\n              }\n            ]\n          },\n          {\n            \"name\": \"Unidades de Acolhimento\",\n            \"children\": [\n              {\n                \"name\": \"Abrigos, casas de passagem e repúblicas\"\n              },\n              {\n                \"name\": \"Pernoite temporário e moradia provisória\"\n              }\n            ]\n          },\n          {\n            \"name\": \"CRAS e CREAS\",\n            \"children\": [\n              {\n                \"name\": \"Proteção social básica no território (CRAS)\"\n              },\n              {\n                \"name\": \"Proteção especial contra violações de direitos (CREAS)\"\n              }\n            ]\n          }\n        ]\n      },\n      {\n        \"name\": \"Rede SUS\",\n        \"children\": [\n          {\n            \"name\": \"Consultório na Rua (eCR)\",\n            \"children\": [\n              {\n                \"name\": \"Equipe multiprofissional itinerante\"\n              },\n              {\n                \"name\": \"Atenção primária nos territórios\"\n              }\n            ]\n          },\n          {\n            \"name\": \"UBS (Unidades Básicas de Saúde)\"\n          },\n          {\n            \"name\": \"CAPS (Atenção Psicossocial)\"\n          },\n          {\n            \"name\": \"UPA (Unidades de Pronto Atendimento)\"\n          }\n        ]\n      }\n    ]\n  },\n  \"note_id\": \"721ae7b0-f896-46f5-af2a-92402949bc4b\",\n  \"kind\": \"interactive\"\n}"
+    },
+    "flashcards": {
+      "ok": true,
+      "artifact_id": "b5ea8646-7b1d-4b8a-985f-51b1b67f8acd",
+      "output": "{\n  \"task_id\": \"b5ea8646-7b1d-4b8a-985f-51b1b67f8acd\",\n  \"status\": \"pending\"\n}"
+    },
+    "quiz": {
+      "ok": true,
+      "artifact_id": "4a7cafbc-49ed-4751-846e-e4e8f97efd4e",
+      "output": "{\n  \"task_id\": \"4a7cafbc-49ed-4751-846e-e4e8f97efd4e\",\n  \"status\": \"pending\"\n}"
+    }
+  },
+  "download_summary": null,
+  "next_steps": [
+    "Baixar e auditar quando prontos: python3 scripts/fabrica_formacao/rodar_modulo_piloto.py --manifest scripts/fabrica_formacao/mod03_politicas_publicas_suas_sus/sources_manifest.json --download-only 045ee924-05bc-4934-8e1d-6dddd43caab0",
+    "Fazer revisão humana das peças antes de alterar statusMidia no formacaoCatalog.ts"
+  ]
+}

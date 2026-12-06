@@ -249,7 +249,9 @@ Obrigado por jogar Caminhos.`,
 						!isChatOpen &&
 						!isLocationsOpen &&
 						!isVoiceOpen &&
-						!gameOverResult?.isGameOver && <ActionDeck />}
+						!gameOverResult?.isGameOver && (
+							<ActionDeck onTriggerPathObstacle={triggerDilemma} />
+						)}
 				</div>
 			</div>
 
