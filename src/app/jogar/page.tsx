@@ -1,7 +1,7 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useGameContext } from "@/contexts/GameContext";
 import { useModalQueue } from "@/contexts/ModalQueueContext";
 import { AudioDirector } from "@/features/audio/AudioDirector";
@@ -24,7 +24,7 @@ import { VoiceReporter } from "@/features/ui/VoiceReporter";
 import { useAudioDirector } from "@/hooks/useAudioDirector";
 import { useEventEngine } from "@/hooks/useEventEngine";
 
-export default function GamePage() {
+function GamePageContent() {
 	// [NEW] Capture arc parameter from URL
 	const searchParams = useSearchParams();
 	const arcParam = searchParams?.get("arc");
@@ -166,6 +166,14 @@ Obrigado por jogar Caminhos.`,
 		}, 100);
 	};
 
+	if (!gameState.hasHydrated) {
+		return (
+			<div className="flex h-screen w-full items-center justify-center bg-slate-950 text-white">
+				Carregando progresso local...
+			</div>
+		);
+	}
+
 	if (!gameState.avatar) {
 		return (
 			<div className="flex items-center justify-center min-h-screen bg-slate-900 p-4">
@@ -293,5 +301,19 @@ Obrigado por jogar Caminhos.`,
 				</div>
 			)}
 		</main>
+	);
+}
+
+export default function GamePage() {
+	return (
+		<Suspense
+			fallback={
+				<div className="flex h-screen w-full items-center justify-center bg-slate-950 text-white">
+					Carregando simulação...
+				</div>
+			}
+		>
+			<GamePageContent />
+		</Suspense>
 	);
 }

@@ -36,9 +36,12 @@ export function GlossaryTooltip({ term, children }: GlossaryTooltipProps) {
 	return (
 		<Tooltip delayDuration={300}>
 			<TooltipTrigger asChild>
-				<span className="cursor-help border-b border-dotted border-blue-400 decoration-blue-400/50 hover:bg-blue-100 dark:hover:bg-blue-900/30 transition-colors">
+				<button
+					type="button"
+					className="cursor-help border-b border-dotted border-blue-400 decoration-blue-400/50 hover:bg-blue-100 dark:hover:bg-blue-900/30 transition-colors bg-transparent p-0 m-0 inline-block"
+				>
 					{children}
-				</span>
+				</button>
 			</TooltipTrigger>
 			<TooltipContent className="max-w-xs bg-slate-900 text-white border-slate-700">
 				<p className="font-bold text-xs mb-1 text-emerald-400">{term}</p>

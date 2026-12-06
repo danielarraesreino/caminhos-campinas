@@ -12,12 +12,17 @@ import {
 } from "@/components/ui/card";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import dilemmas from "@/data/dilemmas-campinas.json";
+import { isAdminSession } from "@/lib/roles";
 
 export default async function ColaborarPage() {
 	const session = await auth();
 
 	if (!session) {
-		redirect("/api/auth/signin?callbackUrl=/colaborar");
+		redirect("/login?callbackUrl=/colaborar");
+	}
+
+	if (!isAdminSession(session)) {
+		redirect("/auditoria?erro=acesso-restrito");
 	}
 
 	return (

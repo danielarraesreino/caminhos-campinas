@@ -117,6 +117,7 @@ export interface GameState {
 		saude: number;
 	};
 	flags: Record<string, boolean>;
+	scheduledEvents: { dilemmaId: string; triggerDay: number }[];
 	activeBuffs: string[];
 	isAtShelter: boolean;
 	inventory: Item[];
@@ -140,6 +141,19 @@ export interface GameState {
 	activeArcId: string | null;
 	isProcessingGameOver: boolean; // [NEW] Prevent double-game-over during transitions
 	hasHydrated: boolean;
+	weather: {
+		condition: "CLEAR" | "RAIN" | "HEATWAVE" | "COLD_SNAP";
+		temperature: number;
+		durationHours: number;
+	};
+	factions: {
+		MUTUAL_AID: number;
+		INFORMAL_ECONOMY: number;
+		INSTITUTIONAL: number;
+		TERRITORIAL: number;
+	};
+	allostaticLoad: number; // 0-100
+	notoriety: number; // -50 to 50
 }
 
 export interface GameEvent {
@@ -177,7 +191,17 @@ export type GameAction =
 	| { type: "SET_FLAG"; payload: { key: string; value: boolean } }
 	| { type: "SET_ACTIVE_ARC"; payload: string | null }
 	| { type: "SET_PROCESSING_GAME_OVER"; payload: boolean }
-	| { type: "REGISTER_OCCURRENCE"; payload: string };
+	| { type: "REGISTER_OCCURRENCE"; payload: string }
+	| {
+			type: "SCHEDULE_EVENT";
+			payload: { dilemmaId: string; triggerDay: number };
+	  }
+	| { type: "REMOVE_SCHEDULED_EVENT"; payload: string }
+	| { type: "SET_WEATHER"; payload: GameState["weather"] }
+	| {
+			type: "MODIFY_FACTION";
+			payload: { faction: keyof GameState["factions"]; amount: number };
+	  };
 export interface RiskFactor {
 	id: string;
 	label: string;

@@ -2,8 +2,22 @@
 
 import { ArrowLeft, BookOpen, DollarSign, Target } from "lucide-react";
 import Link from "next/link";
+import FINANCIAL_DATA from "@/data/financial-goals.json";
+
+const formatarBRL = (valor: number) =>
+	new Intl.NumberFormat("pt-BR", {
+		style: "currency",
+		currency: "BRL",
+	}).format(valor);
 
 export default function ProjetoPilotoPage() {
+	// A tabela de orçamento e o TOTAL vêm do mesmo array e o total é somado aqui,
+	// nunca digitado. Era assim que o projeto acabou com duas metas diferentes:
+	// esta página listava os itens (R$ 15.970) enquanto /apoie e o JSON anunciavam
+	// R$ 13.970, esquecendo justamente o Bônus Formatura.
+	const orcamento = FINANCIAL_DATA.pilot_budget;
+	const totalOrcamento = orcamento.reduce((soma, item) => soma + item.value, 0);
+
 	return (
 		<div className="min-h-screen bg-slate-950 text-slate-100 font-sans pb-20">
 			{/* Header */}
@@ -121,61 +135,30 @@ export default function ProjetoPilotoPage() {
 								</tr>
 							</thead>
 							<tbody className="divide-y divide-slate-800 text-slate-300">
-								<tr className="hover:bg-slate-800/50 transition-colors">
-									<td className="px-6 py-4 font-medium text-white">
-										Bolsas (Diárias)
-									</td>
-									<td className="px-6 py-4">
-										20 alunos x R$ 50 x 8 dias (estimado c/ margem)
-									</td>
-									<td className="px-6 py-4 text-right font-mono text-green-400">
-										R$ 8.000,00
-									</td>
-								</tr>
-								<tr className="hover:bg-slate-800/50 transition-colors">
-									<td className="px-6 py-4 font-medium text-white">
-										Bônus Formatura
-									</td>
-									<td className="px-6 py-4">20 alunos x R$ 100</td>
-									<td className="px-6 py-4 text-right font-mono text-green-400">
-										R$ 2.000,00
-									</td>
-								</tr>
-								<tr className="hover:bg-slate-800/50 transition-colors">
-									<td className="px-6 py-4 font-medium text-white">
-										Alimentação
-									</td>
-									<td className="px-6 py-4">Café + Almoço + Lanche (6 dias)</td>
-									<td className="px-6 py-4 text-right font-mono text-slate-400">
-										R$ 3.600,00
-									</td>
-								</tr>
-								<tr className="hover:bg-slate-800/50 transition-colors">
-									<td className="px-6 py-4 font-medium text-white">
-										Materiais Didáticos
-									</td>
-									<td className="px-6 py-4">Camisetas, Apostilas, Crachás</td>
-									<td className="px-6 py-4 text-right font-mono text-slate-400">
-										R$ 1.400,00
-									</td>
-								</tr>
-								<tr className="hover:bg-slate-800/50 transition-colors">
-									<td className="px-6 py-4 font-medium text-white">
-										Festa de Encerramento
-									</td>
-									<td className="px-6 py-4">
-										Bolo, Refrigerante, Decoração (CAPS)
-									</td>
-									<td className="px-6 py-4 text-right font-mono text-slate-400">
-										R$ 970,00
-									</td>
-								</tr>
+								{orcamento.map((linha) => (
+									<tr
+										key={linha.item}
+										className="hover:bg-slate-800/50 transition-colors"
+									>
+										<td className="px-6 py-4 font-medium text-white">
+											{linha.item}
+										</td>
+										<td className="px-6 py-4">{linha.calculation}</td>
+										<td
+											className={`px-6 py-4 text-right font-mono ${
+												linha.highlight ? "text-green-400" : "text-slate-400"
+											}`}
+										>
+											{formatarBRL(linha.value)}
+										</td>
+									</tr>
+								))}
 								<tr className="bg-slate-950/50 font-bold text-white text-base">
 									<td className="px-6 py-4" colSpan={2}>
 										TOTAL GERAL
 									</td>
 									<td className="px-6 py-4 text-right text-green-500">
-										R$ 15.970,00
+										{formatarBRL(totalOrcamento)}
 									</td>
 								</tr>
 							</tbody>

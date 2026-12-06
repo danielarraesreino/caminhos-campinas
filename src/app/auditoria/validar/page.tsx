@@ -4,6 +4,7 @@ import { Check, ThumbsDown, ThumbsUp } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { useEffect, useState } from "react";
+import { isAdminSession } from "@/lib/roles";
 
 // Mocking data fetch for simplicity in this prototype phase
 const MOCK_DILEMMA = {
@@ -26,8 +27,10 @@ export default function ValidacaoAuditPage() {
 	useEffect(() => {
 		if (status === "unauthenticated") {
 			router.push("/login?callbackUrl=/auditoria/validar");
+		} else if (status === "authenticated" && !isAdminSession(session)) {
+			router.push("/auditoria?erro=acesso-restrito");
 		}
-	}, [status, router]);
+	}, [status, session, router]);
 
 	if (status === "loading") {
 		return (
@@ -37,7 +40,7 @@ export default function ValidacaoAuditPage() {
 		);
 	}
 
-	if (!session) {
+	if (!session || !isAdminSession(session)) {
 		return null; // Will redirect
 	}
 

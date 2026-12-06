@@ -8,8 +8,22 @@ import {
 	CardTitle,
 } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
+import FINANCIAL_DATA from "@/data/financial-goals.json";
+
+// Valores lidos de financial-goals.json em vez de digitados no JSX: esta página
+// mostrava "Meta Piloto: R$ 13.970,00" enquanto o orçamento item a item em
+// /transparencia/projeto-piloto somava R$ 15.970 (faltava o Bônus Formatura).
+// Agora /apoie, /transparencia e o JSON só podem discordar se alguém mexer na
+// tabela do orçamento sem refazer a soma.
+const formatarBRL = (valor: number) =>
+	new Intl.NumberFormat("pt-BR", {
+		style: "currency",
+		currency: "BRL",
+	}).format(valor);
 
 export default function ApoiePage() {
+	const { current, target } = FINANCIAL_DATA.fundraising;
+
 	return (
 		<main className="min-h-screen bg-black text-white font-sans relative overflow-hidden">
 			{/* Background Image */}
@@ -75,11 +89,11 @@ export default function ApoiePage() {
 
 						<div className="space-y-2">
 							<div className="flex justify-between text-xs font-bold uppercase text-slate-400">
-								<span>Arrecadado: R$ 0,00</span>
-								<span>Meta Piloto: R$ 13.970,00</span>
+								<span>Arrecadado: {formatarBRL(current)}</span>
+								<span>Meta Piloto: {formatarBRL(target)}</span>
 							</div>
 							<Progress
-								value={0}
+								value={target > 0 ? (current / target) * 100 : 0}
 								className="h-3 bg-slate-800"
 								indicatorClassName="bg-green-500"
 								aria-label="Progresso da meta de arrecadação"

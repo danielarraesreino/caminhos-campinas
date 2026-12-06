@@ -1,6 +1,7 @@
 import { GameMasterAgent } from "./GameMasterAgent";
 import { NarrativeAgent } from "./NarrativeAgent";
 import type { Agent, AgentContext, AgentResponse } from "./types";
+import { ValidationAgent } from "./ValidationAgent";
 
 export class AgentOrchestrator {
 	private static instance: AgentOrchestrator;
@@ -10,6 +11,7 @@ export class AgentOrchestrator {
 		this.agents = new Map();
 		this.registerAgent(new NarrativeAgent());
 		this.registerAgent(new GameMasterAgent());
+		this.registerAgent(new ValidationAgent());
 	}
 
 	public static getInstance(): AgentOrchestrator {
@@ -39,6 +41,8 @@ export class AgentOrchestrator {
 
 		if (mode === "mechanics" || mode === "system") {
 			targetAgentArg = "GameMasterAgent";
+		} else if (mode === "validation" || mode === "audit") {
+			targetAgentArg = "ValidationAgent";
 		}
 
 		const agent = this.agents.get(targetAgentArg);

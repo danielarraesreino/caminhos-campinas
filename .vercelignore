@@ -1,0 +1,15 @@
+node_modules
+.next
+out
+coverage
+playwright-report
+test-results
+scripts
+src/data/cities/*/open-data-snapshot.json
+public/formacao-midias
+*.odt
+*.log
+docs_estrategicos
+caminhoscampinas-*.json
+client_secret_*.json
+.env*

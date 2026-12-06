@@ -22,6 +22,7 @@ import {
 	type ServiceType,
 	useServices,
 } from "@/contexts/ServicesContext";
+import { CAMPINAS_OPEN_DATA_SUMMARY } from "@/data/cities";
 import { VoiceInput } from "@/features/ui/VoiceInput";
 
 function ServiceCard({ service }: { service: ServiceLocation }) {
@@ -97,13 +98,20 @@ function ServiceCard({ service }: { service: ServiceLocation }) {
 				</div>
 			)}
 
-			<div className="flex justify-between items-start mb-2 relative z-10">
-				<h3 className="font-bold text-xl text-white leading-tight">
-					{service.name}
-				</h3>
+			<div className="flex justify-between items-start gap-2 mb-2 relative z-10">
+				<div>
+					<h3 className="font-bold text-xl text-white leading-tight">
+						{service.name}
+					</h3>
+					{service.cnes_code && (
+						<span className="inline-block mt-1 px-2 py-0.5 rounded bg-emerald-950/70 border border-emerald-500/30 text-[10px] font-mono text-emerald-300">
+							CNES #{service.cnes_code} • SUS Verificado
+						</span>
+					)}
+				</div>
 				<span
 					className={`
-					px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-wider
+					shrink-0 px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-wider
 					${
 						service.type === "ALIMENTACAO"
 							? "bg-orange-900 text-orange-400"
@@ -111,13 +119,17 @@ function ServiceCard({ service }: { service: ServiceLocation }) {
 								? "bg-indigo-900 text-indigo-400"
 								: service.type === "SAUDE"
 									? "bg-red-900 text-red-400"
-									: service.type === "EDUCACAO"
-										? "bg-blue-900 text-blue-400"
-										: "bg-slate-800 text-slate-400"
+									: service.type === "HEALTH_MENTAL"
+										? "bg-purple-900 text-purple-300"
+										: service.type === "EDUCACAO"
+											? "bg-blue-900 text-blue-400"
+											: "bg-slate-800 text-slate-400"
 					}
 				`}
 				>
-					{service.type}
+					{service.type === "HEALTH_MENTAL"
+						? "CAPS / Saúde Mental"
+						: service.type}
 				</span>
 			</div>
 
@@ -363,7 +375,10 @@ export default function ResourcesPage() {
 				// Cross-category checks based on effects (parity with ServicesContext)
 				if (activeCategory === "ALIMENTACAO" && (s.effects?.hunger || 0) > 0)
 					return true;
-				if (activeCategory === "SAUDE" && (s.effects?.health || 0) > 0)
+				if (
+					activeCategory === "SAUDE" &&
+					(s.type === "HEALTH_MENTAL" || (s.effects?.health || 0) > 0)
+				)
 					return true;
 				if (
 					activeCategory === "ABRIGO" &&
@@ -469,6 +484,22 @@ export default function ResourcesPage() {
 					/>
 				</button>
 			</header>
+			<div className="mb-6 rounded-xl border border-emerald-500/20 bg-emerald-950/20 px-4 py-2.5 text-xs text-emerald-200 flex flex-wrap items-center justify-between gap-2">
+				<span>
+					<strong>
+						Rede Auditada {CAMPINAS_OPEN_DATA_SUMMARY.nome} (IBGE{" "}
+						{CAMPINAS_OPEN_DATA_SUMMARY.codigo_ibge}):
+					</strong>{" "}
+					{CAMPINAS_OPEN_DATA_SUMMARY.counts.caps} CAPS ·{" "}
+					{CAMPINAS_OPEN_DATA_SUMMARY.counts.ubs} UBS ·{" "}
+					{CAMPINAS_OPEN_DATA_SUMMARY.counts.upa} UPAs (CNES/MS) ·{" "}
+					{CAMPINAS_OPEN_DATA_SUMMARY.counts.oscs_ipea.toLocaleString("pt-BR")}{" "}
+					OSCs mapeadas (IPEA)
+				</span>
+				<span className="font-mono text-[10px] text-emerald-400">
+					SHA-256: {CAMPINAS_OPEN_DATA_SUMMARY.raw_snapshot_sha256.slice(0, 12)}
+				</span>
+			</div>
 			<div className="sticky top-20 z-30 -mx-4 px-4 py-4 bg-zinc-950/90 backdrop-blur-md border-b border-zinc-800 mb-6 shadow-xl">
 				{/* [NEW] Search Bar with Voice Input */}
 				<div className="flex gap-2 mb-4">
@@ -483,7 +514,7 @@ export default function ResourcesPage() {
 							aria-label="Buscar serviços por nome, endereço ou categoria"
 							value={searchQuery}
 							onChange={(e) => setSearchQuery(e.target.value)}
-							className="w-full bg-zinc-900 border border-zinc-800 rounded-lg pl-10 pr-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-yellow-500/50"
+							className="w-full bg-zinc-900 border border-zinc-800 rounded-lg pl-10 pr-4 py-3 text-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-yellow-500/50"
 						/>
 					</div>
 					<VoiceInput
@@ -642,7 +673,7 @@ export default function ResourcesPage() {
 						<h3 className="text-white font-bold group-hover:text-blue-400">
 							🏠 Início
 						</h3>
-						<p className="text-zinc-500 text-xs mt-1">
+						<p className="text-slate-300 text-xs mt-1">
 							Página inicial e apresentação do projeto
 						</p>
 					</a>
@@ -653,7 +684,7 @@ export default function ResourcesPage() {
 						<h3 className="text-white font-bold group-hover:text-blue-400">
 							🎮 Simulador
 						</h3>
-						<p className="text-zinc-500 text-xs mt-1">
+						<p className="text-slate-300 text-xs mt-1">
 							Jogue o simulador de sobrevivência
 						</p>
 					</a>
@@ -664,7 +695,7 @@ export default function ResourcesPage() {
 						<h3 className="text-white font-bold group-hover:text-blue-400">
 							📊 Dados de Impacto
 						</h3>
-						<p className="text-zinc-500 text-xs mt-1">
+						<p className="text-slate-300 text-xs mt-1">
 							Dashboard de dados abertos e telemetria
 						</p>
 					</a>
@@ -675,7 +706,7 @@ export default function ResourcesPage() {
 						<h3 className="text-white font-bold group-hover:text-blue-400">
 							ℹ️ Sobre
 						</h3>
-						<p className="text-zinc-500 text-xs mt-1">
+						<p className="text-slate-300 text-xs mt-1">
 							Conceito, equipe e metodologia
 						</p>
 					</a>
@@ -686,7 +717,7 @@ export default function ResourcesPage() {
 						<h3 className="text-blue-400 font-bold group-hover:text-blue-300">
 							🤝 Apoie
 						</h3>
-						<p className="text-zinc-500 text-xs mt-1">
+						<p className="text-slate-300 text-xs mt-1">
 							Saiba como contribuir com a causa
 						</p>
 					</a>

@@ -9,6 +9,13 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import {
+	COBERTURA_ACOLHIMENTO_PCT,
+	DEFICIT_ACOLHIMENTO,
+	FONTE_CENSO_2024,
+	POPULACAO_CENSO_2024,
+	VAGAS_ACOLHIMENTO,
+} from "@/data/census-reality";
 
 export default function ParceirosPage() {
 	return (
@@ -45,12 +52,12 @@ export default function ParceirosPage() {
 								Corporate
 							</span>
 						</div>
-						<a
-							href="mailto:contato@caminhoscampinas.org"
+						<Link
+							href="/parcerias#formularios"
 							className="text-sm font-semibold text-blue-400 hover:text-blue-300 hover:underline"
 						>
-							Fale com a Diretoria
-						</a>
+							Fale pelo Formulário
+						</Link>
 					</div>
 				</header>
 
@@ -73,7 +80,7 @@ export default function ParceirosPage() {
 							</p>
 							<div className="flex flex-col sm:flex-row gap-4 pt-4">
 								<Link
-									href="mailto:contato@caminhoscampinas.org"
+									href="/parcerias#formularios"
 									className="w-full sm:w-auto"
 								>
 									<button
@@ -115,18 +122,32 @@ export default function ParceirosPage() {
 										Cidades Sustentáveis
 									</div>
 								</div>
+								{/* Aqui havia um card de "ROI Social Estimado +400% / R$ 45.000
+								    por mês / economia gerada para o setor público". Números
+								    fixos no código, sem fonte, sem cálculo e sem metodologia —
+								    exatamente o tipo de afirmação que uma due diligence derruba
+								    em cinco minutos, levando junto a credibilidade dos dados que
+								    estão corretos. Foi substituído pelo déficit habitacional,
+								    que é aritmética verificável sobre o Censo Pop Rua 2024
+								    (FEAC): demanda medida menos vagas da rede. A fonte fica
+								    escrita ao lado do número, no próprio card. */}
 								<div className="col-span-2 bg-gradient-to-br from-slate-900 to-black text-white p-6 rounded-xl shadow-lg border border-slate-800">
 									<div className="flex items-center justify-between mb-2">
 										<div className="text-sm font-medium text-slate-400">
-											ROI Social Estimado
+											Déficit Habitacional
 										</div>
-										<span className="text-emerald-400 font-bold">+400%</span>
+										<span className="text-emerald-400 font-bold">
+											{COBERTURA_ACOLHIMENTO_PCT}% de cobertura
+										</span>
 									</div>
 									<div className="text-2xl font-bold text-white">
-										R$ 45.000 / mês
+										{DEFICIT_ACOLHIMENTO} pessoas sem vaga
 									</div>
 									<div className="text-xs text-slate-500 mt-1">
-										Economia gerada para o setor público
+										{POPULACAO_CENSO_2024} pessoas em situação de rua para{" "}
+										{VAGAS_ACOLHIMENTO} vagas de acolhimento.
+										<br />
+										Fonte: {FONTE_CENSO_2024}.
 									</div>
 								</div>
 							</div>
@@ -146,11 +167,11 @@ export default function ParceirosPage() {
 								},
 								{
 									title: "Brand Safety & Purpose",
-									desc: "Associe sua marca a uma solução tecnológica premiada, não apenas a assistencialismo pontual.",
+									desc: "Associe sua marca a uma tecnologia cívica de código aberto baseada em dados públicos auditáveis, não apenas a assistencialismo pontual.",
 								},
 								{
-									title: "Dedução Fiscal",
-									desc: "Projetos enquadrados nas leis de incentivo à cultura e inovação social.",
+									title: "Transparência & Editais",
+									desc: "Apoio direto, parcerias institucionais e projetos estruturados para editais públicos (PNAB/MROSC) com prestação de contas aberta. Não emitimos recibo de dedução fiscal.",
 								},
 							].map((feature, i) => (
 								<div
@@ -203,12 +224,15 @@ export default function ParceirosPage() {
 											<span>Relatório Mensal Simplificado</span>
 										</li>
 									</ul>
-									<button
-										type="button"
-										className="w-full bg-slate-700 text-white font-bold py-3 rounded-lg hover:bg-slate-600 transition-colors border border-slate-600"
+									{/* Era um <button> sem handler: a empresa interessada clicava e
+									    nada acontecia. Leva ao formulário de /parcerias, que grava
+									    de verdade — e a opção da cota já existe no select de lá. */}
+									<Link
+										href="/parcerias#formularios"
+										className="block text-center w-full bg-slate-700 text-white font-bold py-3 rounded-lg hover:bg-slate-600 transition-colors border border-slate-600"
 									>
 										Selecionar
-									</button>
+									</Link>
 								</div>
 
 								<div className="bg-gradient-to-br from-blue-900/80 to-indigo-900/80 border border-blue-500/30 p-8 rounded-2xl transform md:-translate-y-4 shadow-2xl shadow-blue-900/20">
@@ -234,12 +258,12 @@ export default function ParceirosPage() {
 											<span>Workshop de Impacto Social</span>
 										</li>
 									</ul>
-									<button
-										type="button"
-										className="w-full bg-emerald-500 text-black font-bold py-3 rounded-lg hover:bg-emerald-400 transition-colors"
+									<Link
+										href="/parcerias#formularios"
+										className="block text-center w-full bg-emerald-500 text-black font-bold py-3 rounded-lg hover:bg-emerald-400 transition-colors"
 									>
 										Falar com Consultor
-									</button>
+									</Link>
 								</div>
 							</div>
 						</div>

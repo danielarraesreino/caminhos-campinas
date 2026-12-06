@@ -4,7 +4,7 @@ import { NextResponse } from "next/server";
 export function proxy(request: NextRequest) {
 	// PWA whitelist to prevent 401 on static assets if auth is enabled
 	const publicPaths = [
-		"/manifest.json",
+		"/manifest.webmanifest",
 		"/sw.js",
 		"/icons",
 		"/images",

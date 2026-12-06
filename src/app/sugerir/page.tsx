@@ -2,25 +2,42 @@
 
 import { ArrowLeft, Save } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useSession } from "next-auth/react";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 
 export default function SugerirPage() {
+	const { status } = useSession();
+	const router = useRouter();
 	const [text, setText] = useState("");
 	const [saveStatus, setSaveStatus] = useState<"idle" | "success" | "error">(
 		"idle",
 	);
 	const [mounted, setMounted] = useState(false);
+	const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
 	useEffect(() => {
 		setMounted(true);
-	}, []);
+		if (status === "unauthenticated") {
+			router.push("/login?callbackUrl=/sugerir");
+		}
+	}, [status, router]);
+
+	if (status === "loading") {
+		return (
+			<div className="min-h-screen flex items-center justify-center bg-slate-950 text-white">
+				Verificando...
+			</div>
+		);
+	}
 
 	const handleSubmit = async (e: React.FormEvent) => {
 		e.preventDefault();
 		if (!text.trim()) return;
 
 		setSaveStatus("idle");
+		setErrorMsg(null);
 		try {
 			const response = await fetch("/api/stories", {
 				method: "POST",
@@ -28,15 +45,29 @@ export default function SugerirPage() {
 				body: JSON.stringify({ content: text }),
 			});
 
-			if (!response.ok) throw new Error("Falha ao salvar história");
+			const data = await response.json();
+
+			if (!response.ok) {
+				if (data.details && Array.isArray(data.details)) {
+					const messages = data.details
+						.map((issue: any) => issue.message)
+						.join(", ");
+					throw new Error(messages);
+				}
+				throw new Error(data.error || "Falha ao salvar história");
+			}
 
 			setSaveStatus("success");
 			setText("");
 
-			setTimeout(() => setSaveStatus("idle"), 3000);
-		} catch (err) {
-			console.error(err);
+			setTimeout(() => {
+				setSaveStatus("idle");
+				setErrorMsg(null);
+			}, 3000);
+		} catch (err: any) {
+			console.error("Submission error:", err);
 			setSaveStatus("error");
+			setErrorMsg(err.message);
 		}
 	};
 
@@ -101,11 +132,20 @@ export default function SugerirPage() {
 					</Button>
 				</form>
 
+				{saveStatus === "error" && errorMsg && (
+					<div className="mt-6 p-4 bg-red-500/10 border border-red-500/20 rounded-lg text-red-400 text-center animate-in fade-in slide-in-from-bottom-2">
+						<p className="font-bold">Erro ao salvar</p>
+						<p className="text-sm opacity-80 mt-1">{errorMsg}</p>
+					</div>
+				)}
+
 				{saveStatus === "success" && (
 					<div className="mt-6 p-4 bg-green-500/10 border border-green-500/20 rounded-lg text-green-400 text-center animate-in fade-in slide-in-from-bottom-2">
-						<p className="font-bold">História salva no dispositivo!</p>
+						{/* O texto vai direto para o Postgres via /api/stories, não fica no
+						    aparelho: prometer "salvo no dispositivo" enganava quem escreve. */}
+						<p className="font-bold">História enviada!</p>
 						<p className="text-sm opacity-80 mt-1">
-							Ela será exportada junto com a telemetria.
+							Ela está aguardando moderação antes de ser publicada.
 						</p>
 					</div>
 				)}

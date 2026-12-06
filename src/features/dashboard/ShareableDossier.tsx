@@ -4,6 +4,7 @@ import { toPng } from "html-to-image";
 import { Receipt, Share2 } from "lucide-react";
 import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { SITE_HOST } from "@/lib/siteConfig";
 
 interface ShareableDossierProps {
 	stats: {
@@ -53,8 +54,8 @@ export function ShareableDossier({
 			// Native Share
 			if (navigator.canShare?.({ files: [file] })) {
 				await navigator.share({
-					title: "Auditoria de Cidadania - Caminhos Campinas",
-					text: `Tentei sobreviver em Campinas como ${avatarName || "Cidadão"}. ${deathReason || ""}. Enfrentei ${stats.violations} violações de direitos em caminhos-campinas.vercel.app`,
+					title: "Auditoria de Cidadania - Caminhos Brasil",
+					text: `Tentei sobreviver em Campinas como ${avatarName || "Cidadão"}. ${deathReason || ""}. Enfrentei ${stats.violations} violações de direitos em ${SITE_HOST}`,
 					files: [file],
 				});
 			} else {
@@ -89,7 +90,7 @@ export function ShareableDossier({
 						AUDITORIA DE CIDADANIA
 					</h2>
 					<p className="text-[10px] text-slate-500 uppercase">
-						CAMPINAS/SP • 2025 • PROJETO TRANS-SABERES
+						CAMPINAS/SP • {new Date().getFullYear()} • PROJETO TRANS-SABERES
 					</p>
 				</div>
 
@@ -189,12 +190,9 @@ export function ShareableDossier({
 						Tente sobreviver à burocracia em:
 					</p>
 					<p className="text-[14px] font-bold text-white mb-1 tracking-wider">
-						caminhos-campinas.vercel.app
+						{SITE_HOST}
 					</p>
 				</div>
-
-				{/* Scanline Overlay */}
-				<div className="absolute inset-0 bg-[url('/scanline.png')] opacity-10 pointer-events-none mix-blend-overlay"></div>
 			</div>
 
 			<Button

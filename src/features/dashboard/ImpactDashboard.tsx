@@ -24,7 +24,7 @@ import {
 	YAxis,
 } from "recharts";
 import { CENSUS_REALITY } from "@/data/census-reality";
-import { type TelemetryEvent, telemetryService } from "@/services/telemetry";
+import { supabase } from "@/lib/supabaseClient";
 import { InequalityChart } from "./InequalityChart";
 import { MaslowComparison } from "./MaslowComparison";
 
@@ -79,15 +79,25 @@ const FUNNEL_DATA = [
 ];
 
 export function ImpactDashboard() {
-	const [realData, setRealData] = useState<TelemetryEvent[]>([]);
+	// biome-ignore lint/suspicious/noExplicitAny: using any for supabase dynamic data
+	const [realData, setRealData] = useState<any[]>([]);
 	const [loading, setLoading] = useState(true);
 	const [showAnonInfo, setShowAnonInfo] = useState(false);
 
 	useEffect(() => {
 		async function loadData() {
 			try {
-				const events = await telemetryService.getAllEvents();
-				setRealData(events);
+				// Fetch live data from Supabase telemetry_ods table
+				const { data, error } = await supabase
+					.from("telemetry_ods")
+					.select("*")
+					.order("created_at", { ascending: false });
+
+				if (error) {
+					console.error("Failed to load Supabase dashboard data", error);
+				} else {
+					setRealData(data || []);
+				}
 			} catch (e) {
 				console.error("Failed to load dashboard data", e);
 			} finally {
@@ -108,29 +118,21 @@ export function ImpactDashboard() {
 			total_decisions: 0,
 		};
 
-		// Mapeamento de ODS (Simples)
+		// Mapeamento de ODS via Supabase tracking
 		realData.forEach((event) => {
-			if (event.action_type === "DECISION_MADE" && event.ods_category) {
-				counts.total_decisions++;
-				if (event.ods_category.includes("ODS_2")) counts.ODS_2++;
-				if (event.ods_category.includes("ODS_11")) counts.ODS_11++;
-				if (event.ods_category.includes("ODS_10")) counts.ODS_10++;
-				if (event.ods_category.includes("ODS_3")) counts.ODS_3++;
-			}
+			counts.total_decisions++;
+			if (event.ods_target === "ODS_2") counts.ODS_2++;
+			if (event.ods_target === "ODS_11") counts.ODS_11++;
+			if (event.ods_target === "ODS_10") counts.ODS_10++;
+			if (event.ods_target === "ODS_3") counts.ODS_3++;
 		});
 
-		// "Avg Failure" como proxy de vulnerabilidade (mockado por enquanto ou baseado em outcome negativo)
-		// Se outcome contiver "RISCO" ou "PERDA", conta como falha sistêmica
+		// "Avg Failure" como proxy de vulnerabilidade
 		let negativeOutcomes = 0;
 		realData.forEach((event) => {
-			// biome-ignore lint/suspicious/noExplicitAny: metadata type
-			const outcome = (event.metadata as any)?.outcome || "";
-			if (
-				outcome.includes("RISCO") ||
-				outcome.includes("PERDA") ||
-				outcome.includes("DEGRADACAO")
-			) {
-				negativeOutcomes++;
+			const action = event.action_type || "";
+			if (action.includes("dilemma_intercepted")) {
+				negativeOutcomes++; // Considera exposição a dilema de rua como risco
 			}
 		});
 

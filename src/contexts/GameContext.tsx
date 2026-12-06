@@ -71,6 +71,7 @@ const INITIAL_STATE: GameState = {
 		saude: 0,
 	},
 	flags: {}, // [NEW] Narrative flags
+	scheduledEvents: [],
 	activeBuffs: [],
 	isAtShelter: false,
 	inventory: [],
@@ -94,6 +95,19 @@ const INITIAL_STATE: GameState = {
 	activeArcId: null,
 	isProcessingGameOver: false,
 	hasHydrated: true,
+	weather: {
+		condition: "CLEAR",
+		temperature: 25,
+		durationHours: 0,
+	},
+	factions: {
+		MUTUAL_AID: 10,
+		INFORMAL_ECONOMY: 10,
+		INSTITUTIONAL: 10,
+		TERRITORIAL: 10,
+	},
+	allostaticLoad: 0,
+	notoriety: 0,
 };
 
 // --- Reducer ---
@@ -155,10 +169,12 @@ function gameReducer(state: GameState, action: GameAction): GameState {
 
 			let newValue = currentValue + amount;
 
-			if (stat !== "money") {
-				newValue = Math.max(0, Math.min(100, newValue));
-			} else {
+			if (stat === "money") {
 				newValue = Math.max(0, newValue);
+			} else if (stat === "notoriety") {
+				newValue = Math.max(-50, Math.min(50, newValue));
+			} else {
+				newValue = Math.max(0, Math.min(100, newValue));
 			}
 
 			const newState = { ...state, [stat]: newValue };
@@ -297,6 +313,21 @@ function gameReducer(state: GameState, action: GameAction): GameState {
 			return { ...state, socialThermometer: newThermometer };
 		}
 
+		case "SET_WEATHER":
+			return { ...state, weather: action.payload };
+
+		case "MODIFY_FACTION": {
+			const { faction, amount } = action.payload;
+			const newValue = Math.max(
+				0,
+				Math.min(100, state.factions[faction] + amount),
+			);
+			return {
+				...state,
+				factions: { ...state.factions, [faction]: newValue },
+			};
+		}
+
 		default:
 			return state;
 	}
@@ -335,6 +366,11 @@ export interface GameContextType extends GameState {
 	setIsProcessingGameOver: (value: boolean) => void;
 	registerOccurrence: (text: string) => void;
 	setActiveArc: (arcId: string | null) => void;
+	setWeather: (weather: GameState["weather"]) => void;
+	modifyFactionInfluence: (
+		faction: keyof GameState["factions"],
+		amount: number,
+	) => void;
 }
 
 const GameContext = createContext<GameContextType | undefined>(undefined);
@@ -617,18 +653,29 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 
 	const sleep = useCallback(
 		async (isSafe: boolean) => {
+			if (isSafe && state.flags["tem_cachorro"]) {
+				console.warn(
+					"Acesso negado: Animais não permitidos no abrigo (Notoriety/Dog flag blocked sleep)",
+				);
+				// Alternatively, we could dispatch a notification, but returning here enforces the mechanic.
+				return;
+			}
+
 			if (!isSafe) {
 				await telemetryService.track(TelemetryAction.GAME_EVENT, {
 					type: "RISKY_SLEEP",
 					hunger: state.hunger,
 					health: state.health,
 				});
+				modifyStat("allostaticLoad", 10);
+			} else {
+				modifyStat("allostaticLoad", -15);
 			}
 			dispatch({ type: "SLEEP" });
 			// Usually sleep advances time too.
 			advanceTime(8);
 		},
-		[state.hunger, state.health, advanceTime],
+		[state.hunger, state.health, state.flags, advanceTime, modifyStat],
 	);
 
 	const work = useCallback(
@@ -673,6 +720,17 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 		dispatch({ type: "SET_PROCESSING_GAME_OVER", payload: value });
 	}, []);
 
+	const setWeather = useCallback((weather: GameState["weather"]) => {
+		dispatch({ type: "SET_WEATHER", payload: weather });
+	}, []);
+
+	const modifyFactionInfluence = useCallback(
+		(faction: keyof GameState["factions"], amount: number) => {
+			dispatch({ type: "MODIFY_FACTION", payload: { faction, amount } });
+		},
+		[],
+	);
+
 	const value = useMemo(
 		() => ({
 			...state,
@@ -712,6 +770,8 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 			setActiveArc,
 			setIsProcessingGameOver,
 			hasHydrated, // [CRITICAL] Export hydration status
+			setWeather,
+			modifyFactionInfluence,
 		}),
 		[
 			state,
@@ -739,17 +799,10 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 			setActiveArc,
 			hasHydrated,
 			setIsProcessingGameOver,
+			setWeather,
+			modifyFactionInfluence,
 		],
 	);
-
-	if (!hasHydrated) {
-		// Optional: Return a loader or nothing
-		return (
-			<div className="flex h-screen w-full items-center justify-center bg-zinc-950 text-white">
-				Carregando...
-			</div>
-		);
-	}
 
 	return <GameContext.Provider value={value}>{children}</GameContext.Provider>;
 }

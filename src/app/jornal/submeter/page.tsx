@@ -2,10 +2,20 @@
 
 import { ArrowLeft, Mic, Send } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { useSession } from "next-auth/react";
+import { useEffect, useState } from "react";
 
 export default function SubmeterJornalPage() {
+	const { status } = useSession();
+	const router = useRouter();
 	const [loading, setLoading] = useState(false);
+
+	useEffect(() => {
+		if (status === "unauthenticated") {
+			router.push("/login?callbackUrl=/jornal/submeter");
+		}
+	}, [status, router]);
 	const [success, setSuccess] = useState(false);
 	const [formData, setFormData] = useState({
 		title: "",

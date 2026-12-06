@@ -51,9 +51,12 @@ export function InteractiveText({ text }: InteractiveTextProps) {
 					return (
 						<Dialog key={`${i}-${part}`}>
 							<DialogTrigger asChild>
-								<span className="text-blue-400 font-bold border-b border-dashed border-blue-500/50 cursor-help hover:text-blue-300 hover:border-blue-300 transition-colors">
+								<button
+									type="button"
+									className="text-blue-400 font-bold border-b border-dashed border-blue-500/50 cursor-help hover:text-blue-300 hover:border-blue-300 transition-colors bg-transparent p-0 m-0"
+								>
 									{part}
-								</span>
+								</button>
 							</DialogTrigger>
 							{/* Z-Index 200 to overlay DilemmaModal (100) and Chat (150) */}
 							<DialogContent className="z-[var(--z-glossary)] max-w-xs bg-slate-900 border-slate-700 text-slate-200">

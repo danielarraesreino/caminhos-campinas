@@ -5,23 +5,28 @@ import {
 	Database,
 	Gamepad,
 	HeartHandshake,
+	LogIn,
+	LogOut,
 	MapPin,
 	Menu,
 	Newspaper,
 	Search,
 	Settings,
 	ShieldAlert,
+	User as UserIcon,
 	Users,
 	Wifi,
 	WifiOff,
 	X,
 } from "lucide-react";
 import Link from "next/link";
+import { signIn, signOut, useSession } from "next-auth/react";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { SyncButton } from "@/components/ui/SyncButton";
 
 export function Navbar() {
+	const { data: session } = useSession();
 	const [isOpen, setIsOpen] = useState(false);
 	const [isOnline, setIsOnline] = useState(true);
 
@@ -100,29 +105,41 @@ export function Navbar() {
 		},
 		{
 			id: "network",
-			label: "Rede",
+			label: "Escola & Rede",
 			icon: <HeartHandshake className="w-4 h-4" />,
 			links: [
 				{
-					href: "/hub",
-					label: "Parceiros",
-					icon: <HeartHandshake className="w-4 h-4" />,
+					href: "/formacao",
+					label: "Escola Aberta (8 Módulos)",
+					icon: <BookOpen className="w-4 h-4" />,
+					color: "text-yellow-400",
+				},
+				{
+					href: "/biblioteca",
+					label: "Biblioteca Técnica",
+					icon: <Database className="w-4 h-4" />,
 				},
 				{
 					href: "/curso",
-					label: "Formação",
+					label: "Pré-inscrição Piloto",
 					icon: <Gamepad className="w-4 h-4" />,
+				},
+				{
+					href: "/hub",
+					label: "Parceiros e Rede",
+					icon: <HeartHandshake className="w-4 h-4" />,
 				},
 			],
 		},
 	];
 
+	// Links operacionais para quem já colabora com o projeto (validação de dados,
+	// CMS do jornal, cadastro de ONG). NÃO inclua aqui páginas de desenvolvimento:
+	// "/test-features" (Validation Lab) e "/sobre/demo-mode" saíram da navegação
+	// pública porque expõem ferramenta de teste a qualquer visitante — inclusive a
+	// financiador em avaliação. As páginas continuam existindo e acessíveis por URL
+	// direta para uso em dev; só não são anunciadas no menu.
 	const devLinks = [
-		{
-			href: "/test-features",
-			label: "Validation Lab",
-			icon: <Settings className="w-3 h-3" />,
-		},
 		{
 			href: "/auditoria/validar",
 			label: "Validar Dados",
@@ -173,7 +190,7 @@ export function Navbar() {
 
 						<div className="h-6 w-px bg-zinc-800 mx-2" />
 
-						{sections.slice(0, 3).map((section) => (
+						{sections.map((section) => (
 							<div key={section.id} className="relative group">
 								<button
 									type="button"
@@ -184,7 +201,7 @@ export function Navbar() {
 									{section.label}
 									<ChevronDown className="w-3 h-3 opacity-50 group-hover:rotate-180 transition-transform" />
 								</button>
-								<div className="absolute top-full left-0 mt-1 w-56 bg-zinc-950 border border-zinc-800 rounded-2xl shadow-2xl py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">
+								<div className="absolute top-full left-0 mt-1 w-60 bg-zinc-950 border border-zinc-800 rounded-2xl shadow-2xl py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">
 									{section.links.map((link) => (
 										<Link
 											key={link.href}
@@ -202,17 +219,6 @@ export function Navbar() {
 
 						<div className="h-10 w-px bg-zinc-800 mx-4" />
 
-						{/* REDE CTA */}
-						<Link href="/hub">
-							<Button
-								variant="ghost"
-								size="sm"
-								className="text-zinc-400 hover:text-white uppercase tracking-widest text-[9px] font-bold gap-2"
-							>
-								<HeartHandshake className="w-4 h-4" /> Rede
-							</Button>
-						</Link>
-
 						<SyncButton />
 
 						{/* CONTROLE DROP DOWN */}
@@ -227,7 +233,7 @@ export function Navbar() {
 							</Button>
 							<div className="absolute top-full right-0 mt-1 w-64 bg-zinc-950 border border-zinc-800 rounded-2xl shadow-2xl py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">
 								<div className="px-4 py-2 text-[9px] font-black text-zinc-400 uppercase tracking-[0.2em] border-b border-zinc-900 mb-1">
-									Centro de Controle (Lab)
+									Colaboração
 								</div>
 								{devLinks.map((link) => (
 									<Link
@@ -253,6 +259,56 @@ export function Navbar() {
 								</button>
 							</div>
 						</div>
+
+						{/* USER PROFILE SECTION */}
+						<div className="h-10 w-px bg-zinc-800 mx-2" />
+
+						{session ? (
+							<div className="relative group">
+								<button
+									type="button"
+									className="flex items-center gap-2 p-1 rounded-full border border-zinc-800 hover:border-zinc-700 transition-all"
+								>
+									{session.user?.image ? (
+										<img
+											src={session.user.image}
+											alt={session.user.name || "User"}
+											className="w-8 h-8 rounded-full object-cover"
+										/>
+									) : (
+										<div className="w-8 h-8 rounded-full bg-zinc-800 flex items-center justify-center">
+											<UserIcon className="w-4 h-4 text-zinc-400" />
+										</div>
+									)}
+								</button>
+								<div className="absolute top-full right-0 mt-1 w-56 bg-zinc-950 border border-zinc-800 rounded-2xl shadow-2xl py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">
+									<div className="px-4 py-2 border-b border-zinc-900 mb-1">
+										<p className="text-xs font-bold text-white truncate">
+											{session.user?.name}
+										</p>
+										<p className="text-[10px] text-zinc-500 truncate">
+											{session.user?.email}
+										</p>
+									</div>
+									<button
+										type="button"
+										onClick={() => signOut()}
+										className="flex items-center gap-3 w-full px-4 py-2.5 text-xs font-bold text-red-400 hover:bg-red-500/10 hover:text-red-300 transition-colors"
+									>
+										<LogOut className="w-4 h-4" /> Logout
+									</button>
+								</div>
+							</div>
+						) : (
+							<Button
+								variant="ghost"
+								size="sm"
+								onClick={() => signIn("google")}
+								className="text-zinc-400 hover:text-white uppercase tracking-widest text-[9px] font-bold gap-2"
+							>
+								<LogIn className="w-4 h-4" /> Entrar
+							</Button>
+						)}
 
 						{/* STATUS INDICATOR */}
 						<div
@@ -339,6 +395,48 @@ export function Navbar() {
 									Apoie a Causa
 								</Button>
 							</Link>
+
+							{session ? (
+								<div className="bg-zinc-900/50 border border-zinc-800 rounded-2xl p-4 flex items-center justify-between gap-4">
+									<div className="flex items-center gap-3">
+										{session.user?.image ? (
+											<img
+												src={session.user.image}
+												alt={session.user.name || "User"}
+												className="w-10 h-10 rounded-full object-cover"
+											/>
+										) : (
+											<div className="w-10 h-10 rounded-full bg-zinc-800 flex items-center justify-center">
+												<UserIcon className="w-5 h-5 text-zinc-400" />
+											</div>
+										)}
+										<div>
+											<p className="text-sm font-bold text-white leading-tight">
+												{session.user?.name}
+											</p>
+											<p className="text-[10px] text-zinc-500 leading-tight">
+												{session.user?.email}
+											</p>
+										</div>
+									</div>
+									<button
+										type="button"
+										onClick={() => signOut()}
+										className="p-3 text-red-400 hover:bg-red-500/10 rounded-xl transition-colors"
+										aria-label="Sair"
+									>
+										<LogOut className="w-5 h-5" />
+									</button>
+								</div>
+							) : (
+								<Button
+									onClick={() => signIn("google")}
+									className="w-full bg-zinc-800 hover:bg-zinc-700 py-6 text-sm font-bold uppercase tracking-widest rounded-2xl"
+								>
+									<LogIn className="mr-2 w-5 h-5" /> Entrar com Google
+								</Button>
+							)}
+
 							<div className="flex justify-center">
 								<SyncButton />
 							</div>

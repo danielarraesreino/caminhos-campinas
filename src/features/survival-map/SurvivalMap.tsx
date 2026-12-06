@@ -6,6 +6,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useGameContext } from "@/contexts/GameContext";
 import { useServices } from "@/contexts/ServicesContext";
 import { useDenialEvents } from "@/hooks/useDenialEvents";
+import { trackOdsEvent } from "@/lib/analyticsTracker";
 import { NearbyList } from "./NearbyList";
 
 const MapCore = dynamic(() => import("./MapCore"), {
@@ -141,24 +142,44 @@ export function SurvivalMap() {
 			// Interaction logic mapping - Portuguese Only
 			if (type === "ALIMENTACAO") {
 				eat(20);
+				trackOdsEvent({
+					ods_target: "ODS_2",
+					action_type: "food_service_interaction",
+					location_context: res.name,
+				});
 				setInteractionMessage({
 					type: "success",
 					text: `Você visitou ${res.name} e conseguiu se alimentar! (+20 Fome)`,
 				});
 			} else if (type === "SAUDE") {
 				modifyStat("health", 15);
+				trackOdsEvent({
+					ods_target: "ODS_3",
+					action_type: "health_service_interaction",
+					location_context: res.name,
+				});
 				setInteractionMessage({
 					type: "success",
 					text: `Você recebeu atendimento em ${res.name}. (+15 Saúde)`,
 				});
 			} else if (type === "ABRIGO") {
 				modifyStat("energy", 30);
+				trackOdsEvent({
+					ods_target: "ODS_11",
+					action_type: "shelter_service_interaction",
+					location_context: res.name,
+				});
 				setInteractionMessage({
 					type: "success",
 					text: `Você conseguiu descansar em ${res.name}. (+30 Energia)`,
 				});
 			} else if (type === "ASSISTENCIA") {
 				modifyStat("dignity", 10);
+				trackOdsEvent({
+					ods_target: "ODS_10",
+					action_type: "assistance_service_interaction",
+					location_context: res.name,
+				});
 				setInteractionMessage({
 					type: "success",
 					text: `Você recebeu apoio em ${res.name}. (+10 Dignidade)`,

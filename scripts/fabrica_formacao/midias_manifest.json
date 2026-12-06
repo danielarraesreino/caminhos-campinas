@@ -1,0 +1,67 @@
+{
+  "base_public_url": "/formacao-midias",
+  "modules": {
+    "o-estar-na-rua": {
+      "statusMidia": "disponivel",
+      "files": [
+        {
+          "filename": "flashcards_mod01.json",
+          "size_bytes": 23119,
+          "sha256": "51f55713e2dcfcf4dec31e4b3bf177e07ffc5c6f6249b794d2218e61d6a414c9",
+          "valid": false
+        },
+        {
+          "filename": "infografico_mod01.png",
+          "size_bytes": 3950042,
+          "sha256": "6a65365c36ec4ba9fcf5956b45f206014100bc64bc2859a09353dd9d1f6ad7a6",
+          "valid": true
+        },
+        {
+          "filename": "mapa_mental_mod01.json",
+          "size_bytes": 2053,
+          "sha256": "9e052e96d1a90dfb708be36c9d5f06dd3d21c90de0dc8b667686c1187ad59b38",
+          "valid": false
+        },
+        {
+          "filename": "podcast.m4a",
+          "size_bytes": 15409689,
+          "sha256": "59b0af5e06113f56a4f942cec36b11bb893f450ee9014b3a3d0720b2a4570cb8",
+          "ffprobe_checked": true,
+          "valid": true,
+          "duration_seconds": 1263.68,
+          "codecs": [
+            "aac"
+          ]
+        },
+        {
+          "filename": "quiz_mod01.json",
+          "size_bytes": 19474,
+          "sha256": "f6823b74b50da3cc0351b973ce26659bf49deaea7d659d89ab490cf478123183",
+          "valid": false
+        },
+        {
+          "filename": "slides_mod01.pdf",
+          "size_bytes": 19380724,
+          "sha256": "7a32d1f51c4f2c4964d2ab0ec31902e39733e1099f74c0b9532f10cf9699aae5",
+          "valid": true
+        },
+        {
+          "filename": "video_mod01.mp4",
+          "size_bytes": 46314142,
+          "sha256": "9ecb18157f1e7c039d6883c60dbf2ce2b8c5000e917ea14ef3b0897eab63207c",
+          "ffprobe_checked": true,
+          "valid": true,
+          "duration_seconds": 574.09,
+          "codecs": [
+            "h264",
+            "aac"
+          ]
+        }
+      ],
+      "infograficoUrl": "/formacao-midias/o-estar-na-rua/infografico_mod01.png",
+      "audioUrl": "/formacao-midias/o-estar-na-rua/podcast.m4a",
+      "slidesUrl": "/formacao-midias/o-estar-na-rua/slides_mod01.pdf",
+      "videoUrl": "/formacao-midias/o-estar-na-rua/video_mod01.mp4"
+    }
+  }
+}

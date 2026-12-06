@@ -5,6 +5,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { AudioReader } from "@/components/ui/AudioReader";
 import { EcoButton } from "@/components/ui/EcoButton";
+import {
+	CRESCIMENTO_2021_2024_PCT,
+	DEFICIT_ACOLHIMENTO,
+	POPULACAO_CENSO_2024,
+	POPULACAO_CONTAGEM_2021,
+} from "@/data/census-reality";
 import SOURCES_DATA from "@/data/sources.json";
 
 export default function SobrePage() {
@@ -29,6 +35,7 @@ export default function SobrePage() {
 					<Link
 						href="/"
 						className="p-2 hover:bg-slate-900 rounded-full transition-colors group"
+						aria-label="Voltar para a página inicial"
 					>
 						<ArrowLeft
 							className="w-6 h-6 text-slate-300 group-hover:text-white"
@@ -55,15 +62,19 @@ export default function SobrePage() {
 							Nascemos da inconformidade. O{" "}
 							<span className="text-blue-400 font-bold">Caminhos Campinas</span>{" "}
 							não é apenas um guia, é um manifesto técnico. O Censo 2024 revelou
-							um aumento de <strong>40% na população de rua</strong> em Campinas
-							(de 932 para 1.300+ pessoas). Enquanto a narrativa oficial muitas
-							vezes higieniza esses dados, nós os auditamos.
+							um aumento de{" "}
+							<strong>{CRESCIMENTO_2021_2024_PCT}% na população de rua</strong>{" "}
+							em Campinas (de {POPULACAO_CONTAGEM_2021} pessoas contadas pela
+							Prefeitura em 2021 para {POPULACAO_CENSO_2024} no Censo Pop Rua
+							2024/FEAC). Enquanto a narrativa oficial muitas vezes higieniza
+							esses dados, nós os auditamos.
 						</p>
 						<p>
 							Ao jogar, você simula a <strong>"Restrição de Agência"</strong>: a
 							experiência real de ter suas escolhas limitadas pela{" "}
 							<strong>Arquitetura Hostil</strong>, pela burocracia do CadÚnico e
-							pela falta crônica de leitos no SAMIM (Déficit de 938 vagas).
+							pela falta crônica de leitos no SAMIM (Déficit de{" "}
+							{DEFICIT_ACOLHIMENTO} vagas).
 						</p>
 						<p>
 							Baseamos nossa denúncia na{" "}
@@ -167,7 +178,7 @@ export default function SobrePage() {
 											>
 												{item.title}
 											</Link>
-											<span className="text-xs text-slate-500 block mt-1">
+											<span className="text-xs text-slate-400 block mt-1">
 												{item.source}
 											</span>
 										</li>
@@ -194,7 +205,7 @@ export default function SobrePage() {
 											>
 												{item.title}
 											</Link>
-											<span className="text-xs text-slate-500 block mt-1">
+											<span className="text-xs text-slate-400 block mt-1">
 												{item.source}
 											</span>
 										</li>
@@ -221,7 +232,7 @@ export default function SobrePage() {
 											>
 												{item.title}
 											</Link>
-											<span className="text-xs text-slate-500 block mt-1">
+											<span className="text-xs text-slate-400 block mt-1">
 												{item.type}
 											</span>
 										</li>

@@ -11,7 +11,17 @@ import {
 	Target,
 } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useSession } from "next-auth/react";
 import { useEffect, useState } from "react";
+// A população do Censo nunca é escrita à mão nesta página: vem da fonte única
+// em `census-reality.ts`. Assim, quando o Censo 2026 sair, muda-se um arquivo
+// só e esta tela acompanha — sem risco de ficar exibindo um número velho.
+import {
+	FONTE_CENSO_2024,
+	POPULACAO_CENSO_2024,
+	POPULACAO_ESTIMADA_ONGS,
+} from "@/data/census-reality";
 import { hubService } from "@/services/hubService";
 
 // Tipos expandidos para incluir ODS
@@ -96,11 +106,20 @@ const SERVICE_OPTIONS: { value: ServiceType; label: string }[] = [
 ];
 
 export default function HubCadastroPage() {
+	const { status } = useSession();
+	const router = useRouter();
 	const [loading, setLoading] = useState(false);
 	const [success, setSuccess] = useState(false);
 	const [partnersList, setPartnersList] = useState<Partner[]>([]);
 
 	useEffect(() => {
+		if (status === "unauthenticated") {
+			router.push("/login?callbackUrl=/hub/cadastro");
+		}
+	}, [status, router]);
+
+	useEffect(() => {
+		if (status !== "authenticated") return;
 		const loadPartners = async () => {
 			const data = await hubService.getPartners();
 			// Map to local interface
@@ -118,7 +137,7 @@ export default function HubCadastroPage() {
 			setPartnersList(mapped);
 		};
 		loadPartners();
-	}, []);
+	}, [status]);
 
 	const [formData, setFormData] = useState<Partial<Partner>>({
 		type: "ONG",
@@ -194,6 +213,16 @@ export default function HubCadastroPage() {
 		setLoading(false);
 	};
 
+	if (status === "loading") {
+		return (
+			<div className="min-h-screen flex items-center justify-center bg-slate-950 text-white">
+				Verificando...
+			</div>
+		);
+	}
+
+	if (status === "unauthenticated") return null;
+
 	if (success) {
 		return (
 			<div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center p-6 text-center">
@@ -266,8 +295,20 @@ export default function HubCadastroPage() {
 								cadastrar, você não entra apenas em um mapa;{" "}
 								<strong className="text-white">
 									você ajuda a preencher a lacuna de dados entre o Censo oficial
-									(1.300 pessoas) e a realidade das ruas (2.300+ no CadÚnico).
+									({POPULACAO_CENSO_2024} pessoas) e a estimativa dos coletivos
+									que atuam na ponta ({POPULACAO_ESTIMADA_ONGS} pessoas).
 								</strong>
+							</p>
+							{/* O contraste só vale numa página de captação se as duas pontas
+							    tiverem procedência: número sem fonte derruba a credibilidade
+							    do resto. A comparação anterior citava "2.300+ no CadÚnico",
+							    valor que não aparece com fonte em nenhum lugar do repositório
+							    — foi trocado pela estimativa dos coletivos, que é a
+							    documentada em census-reality.ts. */}
+							<p className="text-xs text-slate-500 mt-2">
+								Fontes: {FONTE_CENSO_2024}; estimativa de{" "}
+								{POPULACAO_ESTIMADA_ONGS} pessoas por Cáritas Arquidiocesana e
+								Coletivo A Rua Tem Voz (contagem contínua de campo).
 							</p>
 						</div>
 					</div>

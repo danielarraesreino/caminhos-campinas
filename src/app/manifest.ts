@@ -1,11 +1,12 @@
 import type { MetadataRoute } from "next";
+import { SITE_NAME, SITE_SHORT_NAME } from "@/lib/siteConfig";
 
 export default function manifest(): MetadataRoute.Manifest {
 	return {
-		name: "Caminhos Campinas",
-		short_name: "Caminhos",
+		name: SITE_NAME,
+		short_name: SITE_SHORT_NAME,
 		description:
-			"Simulador de sobrevivência e guia de direitos baseado em dados reais de Campinas/SP.",
+			"Plataforma cívica nacional com serious game, guia da rede socioassistencial, dados abertos auditáveis e escola aberta — Piloto Campinas/SP.",
 		start_url: "/",
 		display: "standalone",
 		orientation: "portrait",

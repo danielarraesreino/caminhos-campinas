@@ -1,3 +1,27 @@
+/**
+ * ⚠️ IMPLEMENTAÇÃO MORTA — NÃO USE EM CÓDIGO NOVO.
+ *
+ * O projeto tem duas telemetrias paralelas, com tipos de evento diferentes:
+ *
+ * - `src/services/telemetry.ts` (IndexedDB, export `telemetryService`) — É A VIVA.
+ *   É ela que o jogo alimenta: GameContext, useTelemetry, useODSTracker,
+ *   useODSMetrics, ImpactDashboard e DataExport. É a única que anonimiza
+ *   (jitter de tempo, fuzzing de localização em grade, hash de sessão rotativo)
+ *   e a única ligada ao `POST /api/sync`, que grava em `telemetry_events`.
+ *
+ * - este arquivo (localStorage, export `telemetry`) — ESTÁ MORTO.
+ *   Nada no código chama `telemetry.track(...)`, então o array nunca recebe um
+ *   evento sequer. O único consumidor é o botão "Export (.json)" da Navbar
+ *   (`src/components/ui/Navbar.tsx`), que por isso baixa um arquivo com
+ *   `telemetry: []`. O `SyncButton` e o server action `syncOfflineData` também
+ *   dependem deste formato (`type`/`data`/`timestamp` ISO) e, pela mesma razão,
+ *   nunca sincronizam nada.
+ *
+ * Não foi removido porque o único ponto que ainda o importa está em
+ * `src/components/ui/**`, fora do escopo desta alteração. Quem for encostar
+ * nesse botão: aponte-o para a exportação de `DataExport` (que lê o serviço
+ * vivo) e apague este arquivo junto com o caminho do `SyncButton`.
+ */
 export type TelemetryEventType =
 	| "SHOCK_EVENT"
 	| "RESOURCE_GAP"

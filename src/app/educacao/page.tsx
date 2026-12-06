@@ -70,44 +70,60 @@ export default function EducationPage() {
 
 			<main className="container mx-auto px-6 -mt-10 space-y-6 pb-24 relative z-20">
 				<div className="max-w-4xl mx-auto space-y-4">
-					<Link href="/curso">
+					<Link href="/formacao/politicas-publicas-suas-sus" className="block">
 						<ModuleCard
 							icon={<ShieldAlert className="w-7 h-7 text-yellow-500" />}
 							title="Direitos e Abordagem"
-							desc="Saiba seus direitos durante abordagens. O que é legal, o que é abuso e como proteger seus pertences."
-							status="Disponível"
+							desc="Saiba seus direitos durante abordagens (Decreto 7.053 e ADPF 976), o que é legal e como acionar a rede."
+							status="Módulo 3 • Aberto"
 							accent="yellow"
 						/>
 					</Link>
 
-					<ModuleCard
-						icon={<BookOpen className="w-7 h-7 text-zinc-400" />}
-						title="Redução de Danos"
-						desc="Prevenção e saúde sem julgamentos. Como acessar o Consultório na Rua e o suporte da rede SAMIM."
-						status="Disponível"
-						accent="zinc"
-					/>
+					<Link href="/formacao/reducao-de-danos-na-pratica" className="block">
+						<ModuleCard
+							icon={<BookOpen className="w-7 h-7 text-zinc-300" />}
+							title="Redução de Danos"
+							desc="Prevenção e saúde sem julgamentos. Como acessar o Consultório na Rua, RAPS e cuidado entre pares."
+							status="Módulo 5 • Aberto"
+							accent="yellow"
+						/>
+					</Link>
 
-					<ModuleCard
-						icon={<Wallet className="w-7 h-7 text-zinc-600" />}
-						title="Acesso à Renda"
-						desc="Bolsa Família e BPC para pessoas sem endereço fixo. Documentação e declarações necessárias."
-						status="Em Breve"
-						accent="zinc"
-						disabled
-					/>
+					<Link href="/formacao/plano-autonomia-e-jogo" className="block">
+						<ModuleCard
+							icon={<Wallet className="w-7 h-7 text-zinc-300" />}
+							title="Acesso à Renda e CadÚnico"
+							desc="Bolsa Família, BPC e documentação gratuita sem endereço fixo pelo Centro POP ou Defensoria."
+							status="Módulo 8 • Aberto"
+							accent="yellow"
+						/>
+					</Link>
 
 					<div className="pt-8 flex flex-col items-center gap-4">
 						<p className="text-zinc-500 text-xs font-medium max-w-sm text-center italic">
 							"Conhecimento é a única ferramenta de soberania que ninguém pode
 							confiscar."
 						</p>
-						<Button
-							variant="outline"
-							className="gap-2 border-zinc-800 bg-zinc-900/50 text-zinc-400 hover:text-white hover:bg-zinc-800 h-11 px-8 rounded-xl font-bold uppercase tracking-widest text-[10px]"
-						>
-							<GraduationCap className="w-4 h-4" /> Ver Certificados
-						</Button>
+						<div className="flex flex-wrap justify-center gap-3">
+							<Link href="/formacao">
+								<Button
+									variant="outline"
+									className="gap-2 border-zinc-800 bg-zinc-900/50 text-zinc-200 hover:text-white hover:bg-zinc-800 h-11 px-8 rounded-xl font-bold uppercase tracking-widest text-[10px]"
+								>
+									<GraduationCap className="w-4 h-4" /> Abrir Escola (8 Módulos)
+									e Declaração
+								</Button>
+							</Link>
+							<Link href="/biblioteca">
+								<Button
+									variant="outline"
+									className="gap-2 border-zinc-800 bg-zinc-900/50 text-zinc-300 hover:text-white hover:bg-zinc-800 h-11 px-6 rounded-xl font-bold uppercase tracking-widest text-[10px]"
+								>
+									<BookOpen className="w-4 h-4" /> Biblioteca Técnica
+								</Button>
+							</Link>
+						</div>
 					</div>
 				</div>
 			</main>

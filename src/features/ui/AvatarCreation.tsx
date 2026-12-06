@@ -20,6 +20,7 @@ import { Input } from "@/components/ui/input";
 import { type Avatar, useGameContext } from "@/contexts/GameContext";
 import { useToast } from "@/contexts/ToastContext";
 import { STORY_ARCS } from "@/data/story-arcs";
+import { trackOdsEvent } from "@/lib/analyticsTracker";
 
 interface AvatarCreationProps {
 	onComplete: () => void;
@@ -108,6 +109,20 @@ export function AvatarCreation({ onComplete, onBack }: AvatarCreationProps) {
 				if (activeArcId) {
 					setActiveArc(activeArcId);
 				}
+
+				// ODS Telemetry
+				trackOdsEvent({
+					ods_target: "ODS_1",
+					action_type: "session_start",
+					metadata: {
+						gender: formData.gender,
+						ethnicity: formData.ethnicity,
+						ageRange: formData.ageRange,
+						timeOnStreet: formData.timeOnStreet,
+						arc: activeArcId,
+					},
+				});
+
 				// Small delay to ensure state propagation/persistence start
 				await new Promise((resolve) => setTimeout(resolve, 500));
 				onComplete();

@@ -13,7 +13,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { useGameContext } from "@/contexts/GameContext";
-import { CENSUS_REALITY } from "@/data/census-reality";
+import {
+	CENSUS_REALITY,
+	COBERTURA_ACOLHIMENTO_PCT,
+	DEFICIT_ACOLHIMENTO,
+	FONTE_CENSO_2024,
+	POPULACAO_CENSO_2024,
+	VAGAS_ACOLHIMENTO,
+} from "@/data/census-reality";
+import { CAMPINAS_OPEN_DATA_SUMMARY } from "@/data/cities";
 import { HiddenDataToggle } from "@/features/dashboard/HiddenDataToggle";
 import { ImpactInfographics } from "@/features/dashboard/ImpactInfographics";
 import { ODSExplainer } from "@/features/dashboard/ODSExplainer";
@@ -105,8 +113,10 @@ export default function ImpactPage() {
 								Estado de Emergência Habitacional
 							</h2>
 							<p className="text-red-200">
-								Campinas possui um déficit real de <strong>938 vagas</strong> de
-								acolhimento. A invisibilidade é uma falha deliberada do sistema.
+								Campinas possui um déficit real de{" "}
+								<strong>{DEFICIT_ACOLHIMENTO} vagas</strong> de acolhimento (
+								{POPULACAO_CENSO_2024} pessoas para {VAGAS_ACOLHIMENTO} vagas).
+								A invisibilidade é uma falha deliberada do sistema.
 							</p>
 						</div>
 					</div>
@@ -116,15 +126,15 @@ export default function ImpactPage() {
 				<div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-6 mb-12">
 					<KpiCard
 						title="População Mapeada"
-						value="1.300+"
+						value={String(POPULACAO_CENSO_2024)}
 						icon={<Users className="text-blue-400" />}
-						desc="Oficial (Censo 2024)"
+						desc={FONTE_CENSO_2024}
 					/>
 					<KpiCard
 						title="Déficit Habitacional"
-						value="938"
+						value={String(DEFICIT_ACOLHIMENTO)}
 						icon={<Home className="text-red-400" />}
-						desc="Vagas Faltantes (SAMIM)"
+						desc={`${POPULACAO_CENSO_2024} pessoas − ${VAGAS_ACOLHIMENTO} vagas (SAMIM)`}
 						alert
 					/>
 					<KpiCard
@@ -259,7 +269,7 @@ export default function ImpactPage() {
 							<div className="space-y-2">
 								<div className="flex justify-between items-end">
 									<span className="text-sm text-slate-400 font-bold uppercase tracking-wider">
-										Demanda (1.300+)
+										Demanda ({POPULACAO_CENSO_2024})
 									</span>
 									<span className="text-2xl font-black text-red-500">100%</span>
 								</div>
@@ -271,17 +281,22 @@ export default function ImpactPage() {
 							<div className="space-y-2">
 								<div className="flex justify-between items-end">
 									<span className="text-sm text-slate-400 font-bold uppercase tracking-wider">
-										Oferta (362 Vagas)
+										Oferta ({VAGAS_ACOLHIMENTO} Vagas)
 									</span>
 									<span className="text-2xl font-black text-emerald-500">
-										27.8%
+										{COBERTURA_ACOLHIMENTO_PCT}%
 									</span>
 								</div>
 								<div className="h-6 bg-slate-800 rounded-full overflow-hidden border border-slate-700">
-									<div className="h-full bg-emerald-500 w-[27.8%] shadow-[0_0_20px_rgba(16,185,129,0.3)]"></div>
+									{/* Largura calculada: a barra tem que bater com o número que
+									    está ao lado dela, senão o gráfico mente sozinho. */}
+									<div
+										className="h-full bg-emerald-500 shadow-[0_0_20px_rgba(16,185,129,0.3)]"
+										style={{ width: `${COBERTURA_ACOLHIMENTO_PCT}%` }}
+									></div>
 								</div>
 								<p className="text-right text-red-500 font-black text-lg uppercase tracking-tighter mt-2">
-									Déficit de 938 Prontuários sem Teto
+									Déficit de {DEFICIT_ACOLHIMENTO} Prontuários sem Teto
 								</p>
 							</div>
 						</div>
@@ -309,7 +324,8 @@ export default function ImpactPage() {
 							<li className="flex gap-3">
 								<span className="text-green-500 font-bold">OPORTUNIDADE:</span>O
 								"Consultório na Rua" é o serviço mais eficaz para reduzir danos,
-								mas opera com apenas 3 equipes para 1.557 pessoas.
+								mas opera com apenas 3 equipes para {POPULACAO_CENSO_2024}{" "}
+								pessoas.
 							</li>
 						</ul>
 					</div>
@@ -538,6 +554,85 @@ export default function ImpactPage() {
 						</Link>
 					</div>
 					<ODSExplainer />
+
+					<section
+						aria-labelledby="dados-abertos-auditados-titulo"
+						className="mt-12 bg-slate-900/70 border border-emerald-500/30 rounded-3xl p-6 sm:p-8 space-y-6"
+					>
+						<div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
+							<div>
+								<span className="text-xs font-mono uppercase tracking-widest text-emerald-400">
+									Proveniência Verificada • Chave Universal IBGE
+								</span>
+								<h3
+									id="dados-abertos-auditados-titulo"
+									className="text-2xl font-black text-white mt-1"
+								>
+									Dados Abertos Auditados — {CAMPINAS_OPEN_DATA_SUMMARY.nome}/
+									{CAMPINAS_OPEN_DATA_SUMMARY.uf} (IBGE{" "}
+									{CAMPINAS_OPEN_DATA_SUMMARY.codigo_ibge})
+								</h3>
+							</div>
+							<span className="text-xs font-mono text-slate-400">
+								Snapshot: {CAMPINAS_OPEN_DATA_SUMMARY.generated_at.slice(0, 10)}{" "}
+								• SHA-256:{" "}
+								{CAMPINAS_OPEN_DATA_SUMMARY.raw_snapshot_sha256.slice(0, 12)}
+							</span>
+						</div>
+
+						<div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+							<div className="bg-slate-950 border border-slate-800 rounded-xl p-4">
+								<p className="text-xs text-slate-400">População IBGE 2022</p>
+								<p className="text-2xl font-black text-white mt-1">
+									{CAMPINAS_OPEN_DATA_SUMMARY.population_general_2022?.toLocaleString(
+										"pt-BR",
+									) ?? "—"}
+								</p>
+							</div>
+							<div className="bg-slate-950 border border-slate-800 rounded-xl p-4">
+								<p className="text-xs text-slate-400">CAPS (CNES/SUS)</p>
+								<p className="text-2xl font-black text-purple-400 mt-1">
+									{CAMPINAS_OPEN_DATA_SUMMARY.counts.caps}
+								</p>
+							</div>
+							<div className="bg-slate-950 border border-slate-800 rounded-xl p-4">
+								<p className="text-xs text-slate-400">UBS (CNES/SUS)</p>
+								<p className="text-2xl font-black text-blue-400 mt-1">
+									{CAMPINAS_OPEN_DATA_SUMMARY.counts.ubs}
+								</p>
+							</div>
+							<div className="bg-slate-950 border border-slate-800 rounded-xl p-4">
+								<p className="text-xs text-slate-400">UPAs (CNES/SUS)</p>
+								<p className="text-2xl font-black text-red-400 mt-1">
+									{CAMPINAS_OPEN_DATA_SUMMARY.counts.upa}
+								</p>
+							</div>
+							<div className="bg-slate-950 border border-slate-800 rounded-xl p-4">
+								<p className="text-xs text-slate-400">OSCs Mapeadas (IPEA)</p>
+								<p className="text-2xl font-black text-emerald-400 mt-1">
+									{CAMPINAS_OPEN_DATA_SUMMARY.counts.oscs_ipea.toLocaleString(
+										"pt-BR",
+									)}
+								</p>
+							</div>
+						</div>
+
+						<div className="flex flex-wrap gap-3 text-xs">
+							{Object.entries(CAMPINAS_OPEN_DATA_SUMMARY.sources_status).map(
+								([sourceKey, info]) => (
+									<a
+										key={sourceKey}
+										href={info.source_url}
+										target="_blank"
+										rel="noopener noreferrer"
+										className="px-3 py-1.5 rounded-full bg-slate-950 border border-slate-800 text-slate-300 hover:border-emerald-500/50 hover:text-emerald-300 transition-colors font-mono"
+									>
+										{sourceKey}: {info.ok ? "HTTP 200" : "pendente"}
+									</a>
+								),
+							)}
+						</div>
+					</section>
 				</div>
 			</div>
 		</main>

@@ -1,6 +1,4 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
-# dependencies
+# Dependencies
 /node_modules
 /.pnp
 .pnp.*
@@ -10,46 +8,44 @@
 !.yarn/releases
 !.yarn/versions
 
-# testing
-/coverage
-
-# next.js
+# Next.js & build
 /.next/
 /out/
-
-# production
 /build
+/coverage
+.vercel
+*.tsbuildinfo
+next-env.d.ts
+/src/generated/prisma
 
-# misc
+# Testing & local artifacts
+playwright-report/
+test-results/
+biome_report.txt
+prints_deploy/
+mkdir/
+scripts/**/__pycache__/
+*.pyc
+
+# OS & debug
 .DS_Store
-*.pem
-
-# debug
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# Secrets & credentials (NUNCA versionar)
+*.pem
+.env
 .env*
 !.env.example
-
-# vercel
-.vercel
-
-# typescript
-*.tsbuildinfo
-next-env.d.ts
-# Secrets
-*.json
-!package.json
-!package-lock.json
-!tsconfig.json
-!biome.json
-!src/data/*.json
-.env
-.env.local
+caminhoscampinas-*.json
+client_secret_*.json
 **/service-account*.json
 **/*key*.json
+**/*secret*.json
 
-/src/generated/prisma
+# Heavy generated data & media binaries
+src/data/cities/*/open-data-snapshot.json
+public/formacao-midias/
+docs_estrategicos/

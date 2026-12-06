@@ -4,6 +4,8 @@ import { useModalQueue } from "@/contexts/ModalQueueContext";
 import { useHaptics } from "@/hooks/useHaptics";
 import { DilemmaManager } from "./DilemmaManager";
 import { GAME_DILEMMAS } from "./dilemmas"; // Unified import source
+import { FactionSystem } from "./FactionSystem";
+import { WeatherSystem } from "./WeatherSystem";
 
 const dilemmaManager = new DilemmaManager(GAME_DILEMMAS);
 
@@ -102,12 +104,16 @@ export function useGameLoop() {
 		documents,
 		flags,
 		hasHydrated,
+		weather,
+		factions,
+		setWeather,
+		modifyFactionInfluence,
+		allostaticLoad,
 	} = useGameContext();
 
 	// [NEW] ModalQueue Integration
 	const { enqueueDilemma } = useModalQueue();
 
-	const [isRaining, setIsRaining] = useState(false);
 	// Refs to prevent effects running on every render
 	const lastHourRef = useRef<number | null>(null);
 	// [NEW] Initialization throttle - prevents "metralhadora caótica"
@@ -224,16 +230,32 @@ export function useGameLoop() {
 						enrDecay *= 2.0;
 					}
 
-					if (isRaining && !isAtShelter) {
-						snyDecay += 1;
-						hngDecay += 0.5;
-						modifyStat("health", -0.5);
-					}
+					const weatherEffects = WeatherSystem.applyWeatherEffects(
+						weather,
+						isAtShelter,
+						inventory,
+					);
+					snyDecay += weatherEffects.sanityDrain;
+					hngDecay += weatherEffects.healthDrain * 0.5; // Example mapping
+					modifyStat("health", -weatherEffects.healthDrain);
+					enrDecay += weatherEffects.energyDrain;
 
 					// [DEMO_MODE] Reduce sanity decay
 					if (DEMO_MODE) {
 						snyDecay *= 0.5;
 					}
+
+					if (flags.tem_cachorro) {
+						snyDecay *= 0.6; // Reduces passive Sanity decay by 40%
+						hngDecay *= 1.3; // Increases Hunger decay by 30%
+					}
+
+					// Allostatic Load multiplies stat decay
+					const allostaticMultiplier = 1 + allostaticLoad / 100;
+					hngDecay *= allostaticMultiplier;
+					hygDecay *= allostaticMultiplier;
+					enrDecay *= allostaticMultiplier;
+					snyDecay *= allostaticMultiplier;
 
 					modifyStat("hunger", -hngDecay);
 					modifyStat("hygiene", -hygDecay);
@@ -268,7 +290,7 @@ export function useGameLoop() {
 		avatar,
 		inventory,
 		workTool,
-		isRaining,
+		weather,
 		isAtShelter,
 		dignity,
 		checkBattery,
@@ -278,6 +300,8 @@ export function useGameLoop() {
 		triggerImpact,
 		triggerWarning,
 		pdu,
+		allostaticLoad,
+		flags.tem_cachorro,
 	]);
 
 	useEffect(() => {
@@ -291,15 +315,24 @@ export function useGameLoop() {
 			console.log(
 				`[GameLoop] 🕒 Hour changed to ${time}. Triggering systemic event check.`,
 			);
+
+			// 1. Weather Update
+			const newWeather = WeatherSystem.generateForecast(weather);
+			if (
+				newWeather.condition !== weather.condition ||
+				newWeather.durationHours !== weather.durationHours
+			) {
+				setWeather(newWeather);
+			}
+
+			// 2. Factions Update
+			const factionChanges = FactionSystem.getPassiveInfluenceChanges(factions);
+			factionChanges.forEach((change) => {
+				modifyFactionInfluence(change.faction, change.amount);
+			});
+
 			checkSystemicEvents(time);
 			lastHourRef.current = time;
-
-			if (Math.random() < 0.2) {
-				console.log("[GameLoop] 🌧️ Rain started");
-				setIsRaining(true);
-			} else {
-				setIsRaining(false);
-			}
 		}
 
 		function checkSystemicEvents(currentHour: number) {
@@ -429,7 +462,14 @@ export function useGameLoop() {
 		workTool, // [CHANGED] Use ModalQueue instead of direct trigger
 		enqueueDilemma,
 		gameInitialized,
+		weather,
+		factions,
+		setWeather,
+		modifyFactionInfluence,
 	]);
 
-	return { isRaining, batteryLevel: phoneBattery / 100 };
+	return {
+		isRaining: weather.condition === "RAIN",
+		batteryLevel: phoneBattery / 100,
+	};
 }

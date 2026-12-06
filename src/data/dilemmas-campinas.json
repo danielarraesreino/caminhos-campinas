@@ -516,7 +516,7 @@
 				}
 			}
 		],
-		"source_fact": "71,5% das pessoas em situação de rua citam rompimento de vínculos como causa principal (IPEA).",
+		"source_fact": "71,5% das pessoas em situação de rua em Campinas citam rompimento de vínculos familiares entre os motivos (Censo Pop Rua Campinas 2024/FEAC).",
 		"ods": ["ODS 3"]
 	},
 	{
@@ -564,7 +564,7 @@
 				}
 			}
 		],
-		"source_fact": "Apenas 16,5% da PopRua de Campinas consegue acolhimento (Censo 2024). A barreira de horário (19h) é uma das maiores formas de controle e restrição de agência.",
+		"source_fact": "Cobertura estimada de acolhimento em Campinas: cerca de 23,3% (362 vagas de referência histórica para 1.557 pessoas no Censo Pop Rua 2024/FEAC; total de vagas pendente de atualização SMASDH/SAMIM). A barreira de horário (19h) restringe a agência.",
 		"ods": ["ODS 11", "ODS 1"]
 	},
 	{
@@ -947,7 +947,7 @@
 				}
 			}
 		],
-		"source_fact": "32% da população de rua aponta conflitos familiares como causa principal. O reestabelecimento de vínculos é crucial (Censo PopRua 2024)."
+		"source_fact": "71,5% da população em situação de rua em Campinas aponta conflitos familiares entre os motivos de ida para a rua (Censo Pop Rua 2024/FEAC). O reestabelecimento de vínculos é crucial."
 	},
 	{
 		"id": "pdu_dilemma_contact_result",
@@ -2812,7 +2812,7 @@
 				}
 			}
 		],
-		"source_fact": "Capacidade vs Demanda: Campinas tem 1.300 pessoas para apenas 362 vagas. A chance matemática de acolhimento é de apenas 27%.",
+		"source_fact": "Capacidade vs Demanda: Campinas tem 1.557 pessoas em situação de rua (Censo Pop Rua 2024/FEAC) para 362 vagas de referência histórica (pendente de atualização SMASDH/SAMIM) — cobertura matemática estimada de 23,3%.",
 		"ods": ["ODS 11"]
 	},
 	{
@@ -2851,5 +2851,191 @@
 		],
 		"source_fact": "A Lei Padre Júlio Lancellotti (14.489/2022) proíbe técnicas construtivas hostis, mas bancos com divisórias persistem em Campinas como forma de exclusão invisível.",
 		"ods": ["ODS 10", "ODS 11"]
+	},
+	{
+		"id": "timebomb_01_proposta",
+		"title": "A Encomenda Sombria",
+		"description": "Você está perto da Rodoviária de Campinas. Um homem de terno desbotado se aproxima, olhando para os lados. 'Segura essa mochila para mim. Não abre. Volto em dois dias para buscar e te dou R$ 100'.",
+		"trigger": {
+			"type": "RANDOM",
+			"value": 1,
+			"condition": "state.day === 1 && !state.flags.timebomb_started && !state.flags.timebomb_declined"
+		},
+		"tags": ["segurança", "crime", "rodoviária"],
+		"options": [
+			{
+				"label": "Aceitar e guardar",
+				"action": "SET_FLAG",
+				"flag": "timebomb_started",
+				"consequence": "O cara te dá R$ 20 adiantado e some. A mochila é pesada. O que tem aí dentro?",
+				"effect": {
+					"money": 20,
+					"sanity": -5,
+					"inventoryAdd": "mochila_misteriosa"
+				}
+			},
+			{
+				"label": "Recusar a oferta",
+				"action": "SET_FLAG",
+				"flag": "timebomb_declined",
+				"consequence": "Ele resmunga, te chama de inútil e vai embora. Você continua pobre, mas sem problemas com o crime.",
+				"effect": {
+					"sanity": 5
+				}
+			}
+		],
+		"source_fact": "A cooptação de pessoas em situação de rua pelo tráfico e crime organizado é um risco constante em áreas de alta circulação.",
+		"ods": ["ODS 16"]
+	},
+	{
+		"id": "timebomb_02_tentacao",
+		"title": "O Peso do Mistério",
+		"description": "Dia 2. A mochila misteriosa está escondida com você. A fome aperta perto do Mercadão. Você sente algo que parece uma marmita e algumas notas de dinheiro por fora do tecido. A tentação de abrir é enorme.",
+		"trigger": {
+			"type": "RANDOM",
+			"value": 1,
+			"condition": "state.day === 2 && state.flags.timebomb_started && !state.flags.timebomb_opened && !state.flags.timebomb_kept_closed"
+		},
+		"tags": ["fome", "segurança"],
+		"options": [
+			{
+				"label": "Abrir e pegar algo",
+				"action": "SET_FLAG",
+				"flag": "timebomb_opened",
+				"consequence": "Você encontra R$ 30 soltos e um pacote fechado estranho. Você pega o dinheiro para comer, mas o lacre foi rompido.",
+				"effect": {
+					"money": 30,
+					"hunger": 40,
+					"sanity": -15
+				}
+			},
+			{
+				"label": "Manter a palavra (Não abrir)",
+				"action": "SET_FLAG",
+				"flag": "timebomb_kept_closed",
+				"consequence": "Você segura a fome e o medo. Um trato é um trato, mesmo na rua.",
+				"effect": {
+					"hunger": -20,
+					"energy": -10,
+					"sanity": 10
+				}
+			}
+		],
+		"source_fact": "A vulnerabilidade alimentar extrema força indivíduos a quebrarem regras e acordos de sobrevivência por necessidades básicas.",
+		"ods": ["ODS 2", "ODS 16"]
+	},
+	{
+		"id": "timebomb_03_cobranca_fechada",
+		"title": "A Hora de Prestar Contas",
+		"description": "Dia 3. O homem de terno volta e te encontra perto do Largo do Rosário. Ele pede a mochila com uma expressão séria. Ele confere o zíper, que está intacto.",
+		"trigger": {
+			"type": "RANDOM",
+			"value": 1,
+			"condition": "state.day === 3 && state.flags.timebomb_started && state.flags.timebomb_kept_closed && !state.flags.timebomb_resolved"
+		},
+		"tags": ["segurança", "crime"],
+		"options": [
+			{
+				"label": "Entregar a mochila",
+				"action": "SET_FLAG",
+				"flag": "timebomb_resolved",
+				"consequence": "'Inteira. Bom garoto.' Ele joga uma nota de R$ 100 e leva a mochila. A tensão desaparece.",
+				"effect": {
+					"money": 100,
+					"sanity": 20,
+					"dignity": 10,
+					"inventoryRemove": "mochila_misteriosa"
+				}
+			}
+		],
+		"source_fact": "Embora perigoso, o mercado informal e ilícito cria redes de 'confiança' paralelas para a população de rua.",
+		"ods": ["ODS 16"]
+	},
+	{
+		"id": "timebomb_03_cobranca_aberta",
+		"title": "A Cobrança Violenta",
+		"description": "Dia 3. O homem de terno volta. Ele pega a mochila, olha o zíper e percebe que você mexeu. O olhar dele gela sua espinha.",
+		"trigger": {
+			"type": "RANDOM",
+			"value": 1,
+			"condition": "state.day === 3 && state.flags.timebomb_started && state.flags.timebomb_opened && !state.flags.timebomb_resolved"
+		},
+		"tags": ["segurança", "crime", "violência"],
+		"options": [
+			{
+				"label": "Tentar se explicar",
+				"action": "SET_FLAG",
+				"flag": "timebomb_resolved",
+				"consequence": "Ele não escuta. 'Você quebrou o trato.' Ele te acerta um soco forte no rosto, leva a mochila e seus poucos pertences.",
+				"effect": {
+					"health": -40,
+					"energy": -30,
+					"sanity": -30,
+					"money": -20,
+					"inventoryRemove": "mochila_misteriosa"
+				}
+			},
+			{
+				"label": "Fugir correndo",
+				"action": "SET_FLAG",
+				"flag": "timebomb_resolved",
+				"consequence": "Você larga a mochila no chão e corre pelas ruas do Centro. Ele não te segue, mas você rasga o pé e gasta toda sua energia.",
+				"effect": {
+					"health": -15,
+					"energy": -50,
+					"sanity": -10,
+					"inventoryRemove": "mochila_misteriosa"
+				}
+			}
+		],
+		"source_fact": "Sem proteção policial, dívidas e quebras de acordo no submundo frequentemente resultam em violência física severa.",
+		"ods": ["ODS 16"]
+	},
+	{
+		"id": "pressure_cooker_fome_extrema",
+		"title": "O Limite da Fome",
+		"description": "Seu estômago não ronca mais, ele queima. A tontura é forte. Atrás do Bom Prato, há um saco de lixo com restos de comida já cheirando azedo. Perto dali, um vendedor de salgados virou de costas.",
+		"trigger": {
+			"type": "HUNGER_LOW",
+			"value": 15
+		},
+		"tags": ["fome", "desespero", "sobrevivência"],
+		"options": [
+			{
+				"label": "Comer do lixo (Risco de infecção)",
+				"consequence": "O gosto é terrível e seu estômago revira, mas a dor aguda da fome diminui um pouco.",
+				"risk": 60,
+				"effect": {
+					"hunger": 25,
+					"sanity": -20,
+					"dignity": -30
+				},
+				"effect_failure": {
+					"health": -40,
+					"hunger": 10,
+					"energy": -20,
+					"addBuff": "INFECTADO"
+				},
+				"consequence_failure": "A comida estava estragada demais. Você vomita e contrai uma infecção intestinal grave. Sua vida está em risco."
+			},
+			{
+				"label": "Roubar o salgado (Risco de agressão)",
+				"consequence": "Você pega o salgado e sai andando rápido. Ninguém viu. Você come escondido, sentindo culpa, mas alimentado.",
+				"risk": 50,
+				"effect": {
+					"hunger": 30,
+					"sanity": -10,
+					"dignity": -10
+				},
+				"effect_failure": {
+					"health": -30,
+					"energy": -20,
+					"sanity": -25
+				},
+				"consequence_failure": "O vendedor grita 'Pega ladrão!'. Você apanha na rua antes de conseguir comer e a polícia ainda te ameaça."
+			}
+		],
+		"source_fact": "A insegurança alimentar extrema leva indivíduos a riscos biológicos e criminais apenas para garantir a sobrevivência diária.",
+		"ods": ["ODS 2", "ODS 16"]
 	}
 ]

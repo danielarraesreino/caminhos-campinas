@@ -1,12 +1,16 @@
-"use client";
-
 import { ArrowLeft, User } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { AudioReader } from "@/components/ui/AudioReader";
-import posts from "@/data/journal-posts.json";
+import { getJournalEntries } from "@/lib/content/journal";
 
-export default function JornalPage() {
+// Sem isto o texto aprovado pela moderação só apareceria no próximo build.
+// 60s é o intervalo entre o "aprovar" no painel e o texto no ar.
+export const revalidate = 60;
+
+export default async function JornalPage() {
+	const posts = await getJournalEntries();
+
 	return (
 		<div className="min-h-screen bg-black text-slate-100 font-sans relative overflow-hidden">
 			{/* Background Image - Realismo Sóbrio */}
@@ -47,28 +51,37 @@ export default function JornalPage() {
 							className="bg-slate-900/80 border border-slate-800 rounded-xl overflow-hidden hover:border-slate-700 transition-all p-6 shadow-lg backdrop-blur-sm"
 						>
 							<header className="mb-4">
-								<div className="flex justify-between items-start mb-2">
-									<div className="flex gap-2 items-center">
+								<div className="flex justify-between items-start mb-2 gap-3">
+									<div className="flex gap-2 items-center flex-wrap">
 										<span className="text-xs font-bold text-blue-300 uppercase tracking-widest bg-blue-900/30 px-2 py-1 rounded">
 											{post.category}
 										</span>
+										{post.origin === "comunidade" && (
+											<span className="text-xs font-bold text-amber-200 uppercase tracking-widest bg-amber-900/30 border border-amber-500/30 px-2 py-1 rounded">
+												Voz da comunidade
+											</span>
+										)}
 										<AudioReader
 											text={`${post?.title || ""}. ${post?.content || ""}`}
 										/>
 									</div>
 									<time
-										className="text-xs text-slate-300 font-mono"
+										className="text-xs text-slate-300 font-mono shrink-0"
 										dateTime={post.date}
 									>
 										{post.date}
 									</time>
 								</div>
-								<h2 className="text-2xl font-bold text-white mb-2">
-									{post.title}
-								</h2>
+								{post.title && (
+									<h2 className="text-2xl font-bold text-white mb-2">
+										{post.title}
+									</h2>
+								)}
 							</header>
 							<section>
-								<p className="text-slate-200 leading-relaxed font-medium">
+								{/* whitespace-pre-line preserva as quebras de linha — sem isso
+								    uma poesia enviada pela comunidade vira um bloco só. */}
+								<p className="text-slate-200 leading-relaxed font-medium whitespace-pre-line">
 									{post.content}
 								</p>
 								<footer className="mt-6 pt-4 border-t border-slate-800 flex items-center gap-3">

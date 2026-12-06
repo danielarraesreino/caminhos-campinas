@@ -2,10 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
 	reactStrictMode: true,
-	experimental: {
-		// @ts-expect-error: Experimental feature
-		reactCompiler: true,
-	},
+	reactCompiler: false,
 	images: {
 		remotePatterns: [
 			{
@@ -31,6 +28,54 @@ const nextConfig: NextConfig = {
 		],
 		deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
 		imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
+	},
+	async redirects() {
+		return [
+			{
+				source: "/guia",
+				destination: "/recursos",
+				permanent: true,
+			},
+			{
+				source: "/abismo",
+				destination: "/impacto",
+				permanent: true,
+			},
+		];
+	},
+	async headers() {
+		return [
+			{
+				source: "/(.*)",
+				headers: [
+					{
+						key: "X-Content-Type-Options",
+						value: "nosniff",
+					},
+					{
+						key: "Referrer-Policy",
+						value: "strict-origin-when-cross-origin",
+					},
+					{
+						key: "X-Frame-Options",
+						value: "SAMEORIGIN",
+					},
+					{
+						key: "Permissions-Policy",
+						value: "camera=(), microphone=(self), geolocation=(self)",
+					},
+				],
+			},
+			{
+				source: "/sw.js",
+				headers: [
+					{
+						key: "Cache-Control",
+						value: "no-cache, must-revalidate",
+					},
+				],
+			},
+		];
 	},
 };
 

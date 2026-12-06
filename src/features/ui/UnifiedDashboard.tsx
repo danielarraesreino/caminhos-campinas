@@ -1,7 +1,13 @@
 "use client";
 
-import { BarChart3, Gamepad2, MapPin, Newspaper, Shield } from "lucide-react";
+import { BarChart3, Gamepad2, Newspaper } from "lucide-react";
 import Link from "next/link";
+import { Footer } from "@/components/ui/Footer";
+import {
+	POPULACAO_CENSO_2024,
+	POPULACAO_ESTIMADA_ONGS,
+	VAGAS_ACOLHIMENTO,
+} from "@/data/census-reality";
 
 export function UnifiedDashboard() {
 	return (
@@ -33,10 +39,13 @@ export function UnifiedDashboard() {
 						A Invisibilidade é uma{" "}
 						<span className="text-blue-500">Escolha Política.</span>
 					</h2>
+					{/* Números lidos da fonte única (census-reality.ts) para não
+					    reintroduzir o 1.300 que contradizia o resto do site. */}
 					<p className="text-slate-400 text-lg max-w-3xl leading-relaxed">
-						1.300 vidas, 362 vagas e uma cidade repleta de barreiras invisíveis.
-						Não somos apenas um mapa; somos uma ferramenta de reconhecimento
-						territorial que transforma estatísticas em ação direta.
+						{POPULACAO_CENSO_2024} vidas, {VAGAS_ACOLHIMENTO} vagas e uma cidade
+						repleta de barreiras invisíveis. Não somos apenas um mapa; somos uma
+						ferramenta de reconhecimento territorial que transforma estatísticas
+						em ação direta.
 					</p>
 				</div>
 
@@ -85,8 +94,9 @@ export function UnifiedDashboard() {
 									Abismo dos Números
 								</h2>
 								<p className="text-slate-400 text-sm">
-									1.300 oficiais vs 3.000 invisíveis. Veja a auditoria real da
-									rede de acolhimento de Campinas.
+									{POPULACAO_CENSO_2024} oficiais vs {POPULACAO_ESTIMADA_ONGS}{" "}
+									estimados pelos coletivos. Veja a auditoria real da rede de
+									acolhimento de Campinas.
 								</p>
 							</div>
 						</Link>
@@ -147,32 +157,16 @@ export function UnifiedDashboard() {
 					</div>
 				</section>
 
-				{/* Footer Info */}
-				<div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-slate-300 text-sm mb-12">
-					<div>
-						<h3 className="font-bold text-slate-100 mb-2 flex items-center gap-2">
-							<Shield size={14} /> DADOS SOBERANOS
-						</h3>
-						<p>
-							Baseado no Censo Pop Rua 2024 e no Decreto Federal 7.053/2009.
-							Auditoria cidadã em tempo real.
-						</p>
-					</div>
-					<div>
-						<h3 className="font-bold text-slate-100 mb-2 flex items-center gap-2">
-							<MapPin size={14} /> CAMPINAS / DDD 019
-						</h3>
-						<p>
-							Focado na realidade socioterritorial da Região Metropolitana de
-							Campinas.
-						</p>
-					</div>
-					<div>
-						<p className="text-slate-400">Versão 0.19.0 (Beta)</p>
-						<p className="text-slate-400">&copy; 2024 Coletivo A Rua Tem Voz</p>
-					</div>
-				</div>
+				{/* O bloco institucional e o copyright que existiam aqui (com "© 2024",
+				    divergindo do rodapé oficial) foram removidos: agora este dashboard
+				    usa o mesmo <Footer /> do resto do site. Só a versão do build, que é
+				    específica desta tela, continua local. */}
+				<p className="text-slate-400 text-xs text-right mb-12">
+					Versão 0.19.0 (Beta)
+				</p>
 			</main>
+
+			<Footer />
 		</div>
 	);
 }

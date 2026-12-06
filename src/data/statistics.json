@@ -1,9 +1,11 @@
 {
+	"_nota": "JSON não aceita comentário: a decisão sobre a população (1.557, e não 1.300) está documentada em src/data/census-reality.ts. Este arquivo é derivado — não edite os números daqui sem atualizar a fonte.",
 	"census2024": {
-		"totalPopulation": 1300,
+		"totalPopulation": 1557,
 		"shelterVacancies": 362,
-		"housingDeficit": 938,
-		"source": "Censo da População de Rua de Campinas 2024 / FEAC"
+		"housingDeficit": 1195,
+		"source": "Censo Pop Rua Campinas 2024 (FEAC) — Relatório Descritivo e Metodológico",
+		"shelterVacanciesSource": "PENDENTE: 362 vagas ainda sem fonte primária citada. Confirmar com SMASDH/SAMIM."
 	},
 	"stats": [
 		{
@@ -13,8 +15,8 @@
 		},
 		{
 			"label": "Vagas Disponíveis",
-			"value": "27.8%",
-			"description": "Apenas 362 vagas para 1.300+ pessoas (Déficit de 938)."
+			"value": "23.3%",
+			"description": "Apenas 362 vagas para 1.557 pessoas (Déficit de 1.195)."
 		},
 		{
 			"label": "Violência Institucional",

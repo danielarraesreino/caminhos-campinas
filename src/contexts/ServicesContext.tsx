@@ -3,9 +3,16 @@
 import type React from "react";
 import { createContext, useCallback, useContext, useState } from "react";
 
+import {
+	AVAILABLE_CITIES,
+	CAMPINAS_CNES_SERVICES,
+	DEFAULT_CITY_IBGE,
+	getCityByIbge,
+} from "@/data/cities";
 import SERVICES_DATA from "@/data/services-campinas.json";
 import EDUCATION_DATA from "@/data/services-education.json";
 import EXPANSION_DATA from "@/data/services-expansion.json";
+import type { CityMetadata } from "@/lib/cities/types";
 
 // Helper to safely get array from JSON import (handles ES modules default export if needed)
 // biome-ignore lint/suspicious/noExplicitAny: JSON imports can be unpredictable in build
@@ -61,6 +68,17 @@ safeArray(EXPANSION_DATA).forEach((s) => {
 	}
 });
 
+// 4. Process Verified CNES/SUS Services (append only if ID does not collide with curated data)
+for (const s of CAMPINAS_CNES_SERVICES) {
+	if (s?.id && !ALL_SERVICES_MAP.has(s.id)) {
+		ALL_SERVICES_MAP.set(s.id, {
+			...s,
+			type: s.type as ServiceType,
+			effects: s.effects || {},
+		});
+	}
+}
+
 const ALL_SERVICES = Array.from(ALL_SERVICES_MAP.values());
 
 export type ServiceType =
@@ -105,6 +123,14 @@ export interface ServiceLocation {
 	action_type?: "map" | "link"; // New: Link vs Map intent
 	url?: string; // New: URL for online actions
 	relatedLink?: string; // New: External link for side actions (e.g. scheduling)
+	cnes_code?: string;
+	provenance?: {
+		source_org: string;
+		source_url: string;
+		reference_date: string;
+		sha256: string;
+		verification_status: string;
+	};
 }
 
 interface ServicesContextProps {
@@ -113,6 +139,10 @@ interface ServicesContextProps {
 	error: string | null;
 	filterServices: (type: ServiceType | "all") => ServiceLocation[];
 	refreshServices: () => Promise<void>;
+	activeCityIbge: string;
+	activeCity: CityMetadata | undefined;
+	availableCities: CityMetadata[];
+	setActiveCityIbge: (ibge: string) => void;
 }
 
 const ServicesContext = createContext<ServicesContextProps | undefined>(
@@ -125,6 +155,17 @@ export function ServicesProvider({ children }: { children: React.ReactNode }) {
 	const [services, _setServices] = useState<ServiceLocation[]>(ALL_SERVICES);
 	const [loading, _setLoading] = useState(false);
 	const [error, _setError] = useState<string | null>(null);
+	const [activeCityIbge, setActiveCityIbgeState] =
+		useState<string>(DEFAULT_CITY_IBGE);
+
+	const activeCity = getCityByIbge(activeCityIbge) || AVAILABLE_CITIES[0];
+
+	const setActiveCityIbge = useCallback((ibge: string) => {
+		const matched = getCityByIbge(ibge);
+		if (matched) {
+			setActiveCityIbgeState(matched.codigo_ibge);
+		}
+	}, []);
 
 	// Optional: Still allow local storage override if we plan to support dynamic updates
 	/* const loadFromStorage = useCallback(() => { ... */
@@ -145,7 +186,11 @@ export function ServicesProvider({ children }: { children: React.ReactNode }) {
 				// Cross-category checks based on effects
 				if (type === "ALIMENTACAO" && (s.effects?.hunger || 0) > 0) return true;
 
-				if (type === "SAUDE" && (s.effects?.health || 0) > 0) return true;
+				if (
+					type === "SAUDE" &&
+					(s.type === "HEALTH_MENTAL" || (s.effects?.health || 0) > 0)
+				)
+					return true;
 				if (
 					type === "ABRIGO" &&
 					(s.effects?.energy || 0) > 0 &&
@@ -167,6 +212,10 @@ export function ServicesProvider({ children }: { children: React.ReactNode }) {
 				error,
 				filterServices,
 				refreshServices: async () => {},
+				activeCityIbge,
+				activeCity,
+				availableCities: AVAILABLE_CITIES,
+				setActiveCityIbge,
 			}}
 		>
 			{children}

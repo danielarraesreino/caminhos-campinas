@@ -142,11 +142,13 @@ export class DilemmaManager {
 					REALITY_ATLAS.SOCIAL_STATS.VETOR_RACIAL.NEGATIVO_ESTIGMA_PRETO_PARDO;
 			}
 			const policeActivity = neighborhood ? neighborhood.policeActivity : 1.0;
+			const notoriety = state.notoriety || 0;
 			const rapaChance =
 				REALITY_ATLAS.SOCIAL_STATS.VIOLENCE_SOURCE.PUBLIC_AGENTS *
 				0.05 *
 				policeActivity *
-				rapaModifier;
+				rapaModifier *
+				(1 + notoriety / 100);
 
 			const distToLoc = this.calculateDistance(
 				userPosition[0],

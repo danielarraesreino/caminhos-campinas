@@ -131,7 +131,7 @@ export default function AuditoriaPage() {
 					<div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
 						<Link
 							href="/auditoria/validar"
-							className="inline-flex items-center gap-2 bg-blue-500 hover:bg-blue-400 text-white font-bold px-8 py-4 rounded-full transition-all shadow-lg hover:shadow-blue-500/20 transform hover:-translate-y-1"
+							className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-bold px-8 py-4 rounded-full transition-all shadow-lg hover:shadow-blue-600/20 transform hover:-translate-y-1"
 						>
 							<Shield size={20} aria-hidden="true" />
 							Acessar Ferramenta de Validação

@@ -1,18 +1,18 @@
-import { ArrowRight, Building2, GraduationCap } from "lucide-react";
+import { CheckCircle2, MessageCircle, Target } from "lucide-react";
 import Image from "next/image";
-import { Button } from "@/components/ui/button";
+import { FormulariosParceria } from "@/components/parcerias/FormulariosParceria";
 import {
-	Card,
-	CardContent,
-	CardDescription,
-	CardHeader,
-	CardTitle,
-} from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+	getCorporateServices,
+	montarLinkWhatsapp,
+} from "@/lib/corporateServices";
 
 export default function ParceriasPage() {
+	// O catálogo estava em src/data/corporate-services.json sem nenhuma página que
+	// o importasse: três ofertas fechadas (Workshop ESG, Vivência Pedagógica,
+	// Patrocínio) escritas e invisíveis. Renderizar aqui é o lugar natural — é
+	// para esta página que a navegação manda quem quer fazer parceria.
+	const servicos = getCorporateServices();
+
 	return (
 		<main className="min-h-screen bg-black text-white font-sans relative overflow-hidden">
 			{/* Background Image */}
@@ -28,8 +28,8 @@ export default function ParceriasPage() {
 				<div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/80 to-black" />
 			</div>
 
-			<div className="relative z-10 pt-24 pb-20 max-w-4xl mx-auto px-4 space-y-12">
-				<div className="text-center mb-12">
+			<div className="relative z-10 pt-24 pb-20 max-w-6xl mx-auto px-4 space-y-16">
+				<div className="text-center">
 					<h1 className="text-4xl font-black text-white mb-4 uppercase tracking-tighter">
 						Conexão <span className="text-blue-500">Corporativa</span> &{" "}
 						<span className="text-purple-500">Educacional</span>
@@ -41,143 +41,125 @@ export default function ParceriasPage() {
 					</p>
 				</div>
 
-				<Tabs defaultValue="company" className="w-full">
-					<div className="flex justify-center mb-8">
-						<TabsList className="grid w-full max-w-md grid-cols-2 p-1 bg-slate-900 border border-slate-800">
-							<TabsTrigger
-								value="company"
-								className="data-[state=active]:bg-slate-800 data-[state=active]:text-blue-400 data-[state=active]:font-bold text-slate-400 hover:text-white"
-							>
-								Empresas (ESG)
-							</TabsTrigger>
-							<TabsTrigger
-								value="volunteer"
-								className="data-[state=active]:bg-slate-800 data-[state=active]:text-purple-400 data-[state=active]:font-bold text-slate-400 hover:text-white"
-							>
-								Voluntários
-							</TabsTrigger>
-						</TabsList>
+				{/* Catálogo de serviços */}
+				<section aria-labelledby="catalogo-titulo" className="space-y-8">
+					<div className="text-center">
+						<h2
+							id="catalogo-titulo"
+							className="text-2xl font-black text-white uppercase tracking-tight"
+						>
+							O que sua organização pode contratar
+						</h2>
+						<p className="text-slate-400 mt-2">
+							Cada contratação financia diretamente a formação de Agilizadores
+							Sociais.
+						</p>
 					</div>
 
-					<TabsContent value="company">
-						<Card className="border-t-4 border-t-blue-600 shadow-xl bg-slate-900/80 backdrop-blur-sm border-x border-b border-slate-800">
-							<CardHeader>
-								<div className="flex items-center gap-4">
-									<div className="p-3 bg-blue-900/40 rounded-lg text-blue-400 border border-blue-500/20">
-										<Building2 size={32} />
-									</div>
-									<div>
-										<CardTitle className="text-white">
-											Investimento Social Corporativo
-										</CardTitle>
-										<CardDescription className="text-slate-400">
-											Receba relatórios de impacto ODS 1, 3 e 10.
-										</CardDescription>
-									</div>
-								</div>
-							</CardHeader>
-							<CardContent className="space-y-4">
-								<div className="grid grid-cols-2 gap-4">
-									<div className="space-y-2">
-										<Label className="text-slate-300">Nome da Empresa</Label>
-										<Input
-											className="bg-slate-950 border-slate-800 text-white placeholder:text-slate-600"
-											placeholder="Ex: Tech Solutions Ltda"
-										/>
-									</div>
-									<div className="space-y-2">
-										<Label className="text-slate-300">CNPJ</Label>
-										<Input
-											className="bg-slate-950 border-slate-800 text-white placeholder:text-slate-600"
-											placeholder="00.000.000/0001-91"
-										/>
-									</div>
-								</div>
-								<div className="space-y-2">
-									<Label className="text-slate-300">E-mail Corporativo</Label>
-									<Input
-										className="bg-slate-950 border-slate-800 text-white placeholder:text-slate-600"
-										type="email"
-										placeholder="contato@empresa.com.br"
-									/>
-								</div>
-								<div className="space-y-2">
-									<Label className="text-slate-300">Interesse Principal</Label>
-									<select className="flex h-10 w-full rounded-md border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50">
-										<option>Patrocínio de Turma (Agilizadores)</option>
-										<option>Workshop "Custo da Ignorância"</option>
-										<option>Relatório de Inteligência de Dados</option>
-									</select>
-								</div>
-								<div className="pt-4">
-									<Button className="w-full bg-blue-600 hover:bg-blue-700 font-bold text-white">
-										Solicitar Proposta ESG{" "}
-										<ArrowRight className="ml-2 w-4 h-4" />
-									</Button>
-								</div>
-							</CardContent>
-						</Card>
-					</TabsContent>
+					<div className="grid md:grid-cols-3 gap-6">
+						{servicos.map((servico) => {
+							const linkWhatsapp = montarLinkWhatsapp(servico);
 
-					<TabsContent value="volunteer">
-						<Card className="border-t-4 border-t-purple-600 shadow-xl bg-slate-900/80 backdrop-blur-sm border-x border-b border-slate-800">
-							<CardHeader>
-								<div className="flex items-center gap-4">
-									<div className="p-3 bg-purple-900/40 rounded-lg text-purple-400 border border-purple-500/20">
-										<GraduationCap size={32} />
-									</div>
-									<div>
-										<CardTitle className="text-white">
-											Voluntariado Técnico
-										</CardTitle>
-										<CardDescription className="text-slate-400">
-											Doe horas de conhecimento (Psicologia, Direito, Tech).
-										</CardDescription>
-									</div>
-								</div>
-							</CardHeader>
-							<CardContent className="space-y-4">
-								<div className="space-y-2">
-									<Label className="text-slate-300">Nome Completo</Label>
-									<Input
-										className="bg-slate-950 border-slate-800 text-white placeholder:text-slate-600"
-										placeholder="Seu nome"
-									/>
-								</div>
-								<div className="grid grid-cols-2 gap-4">
+							return (
+								<article
+									key={servico.id}
+									className="flex flex-col bg-slate-900/70 backdrop-blur-sm border border-slate-800 rounded-2xl p-6 space-y-4 hover:border-blue-500/30 transition-colors"
+								>
 									<div className="space-y-2">
-										<Label className="text-slate-300">Área de Atuação</Label>
-										<Input
-											className="bg-slate-950 border-slate-800 text-white placeholder:text-slate-600"
-											placeholder="Ex: Psicólogo, Dev, Advogado"
-										/>
+										<span
+											className={`inline-block text-[10px] font-bold uppercase tracking-widest px-2 py-1 rounded border ${
+												servico.type === "education"
+													? "bg-purple-900/40 border-purple-500/30 text-purple-300"
+													: "bg-blue-900/40 border-blue-500/30 text-blue-300"
+											}`}
+										>
+											{servico.type === "education"
+												? "Educação"
+												: "Corporativo"}
+										</span>
+										<h3 className="text-lg font-bold text-white leading-tight">
+											{servico.title}
+										</h3>
+										<p className="text-xs text-slate-400 uppercase tracking-wide">
+											{servico.subtitle}
+										</p>
 									</div>
-									<div className="space-y-2">
-										<Label className="text-slate-300">WhatsApp</Label>
-										<Input
-											className="bg-slate-950 border-slate-800 text-white placeholder:text-slate-600"
-											placeholder="(19) 99999-9999"
-										/>
+
+									<p className="text-sm text-slate-300 leading-relaxed">
+										{servico.description}
+									</p>
+
+									<ul className="space-y-2 text-sm text-slate-400 flex-1">
+										{servico.features.map((feature) => (
+											<li key={feature} className="flex items-start gap-2">
+												<CheckCircle2
+													size={14}
+													className="text-emerald-400 mt-0.5 shrink-0"
+													aria-hidden="true"
+												/>
+												<span>{feature}</span>
+											</li>
+										))}
+									</ul>
+
+									<div className="flex flex-wrap gap-1.5">
+										{servico.ods.map((ods) => (
+											<span
+												key={ods}
+												className="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-300"
+												title={`Objetivo de Desenvolvimento Sustentável ${ods}`}
+											>
+												ODS {ods}
+											</span>
+										))}
 									</div>
-								</div>
-								<div className="space-y-2">
-									<Label className="text-slate-300">Disponibilidade</Label>
-									<select className="flex h-10 w-full rounded-md border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50">
-										<option>Aula Única (Convidado)</option>
-										<option>Mentoria Recorrente (1x mês)</option>
-										<option>Apoio Operacional (Eventos)</option>
-									</select>
-								</div>
-								<div className="pt-4">
-									<Button className="w-full bg-purple-600 hover:bg-purple-700 font-bold text-white">
-										Cadastrar como Voluntário{" "}
-										<ArrowRight className="ml-2 w-4 h-4" />
-									</Button>
-								</div>
-							</CardContent>
-						</Card>
-					</TabsContent>
-				</Tabs>
+
+									<div className="pt-4 border-t border-slate-800 space-y-3">
+										<div className="flex items-baseline justify-between gap-2">
+											<span className="text-xl font-black text-white">
+												{servico.value}
+											</span>
+										</div>
+										<p className="flex items-start gap-2 text-xs text-emerald-300/90">
+											<Target
+												size={13}
+												className="mt-0.5 shrink-0"
+												aria-hidden="true"
+											/>
+											<span>{servico.investment_target}</span>
+										</p>
+
+										{/* O botão de WhatsApp só existe quando há número configurado.
+										    O JSON traz `wa.me/5519999999999`, que é placeholder: mandar
+										    um patrocinador para um número que não é do projeto é pior
+										    do que não ter botão. Sem a variável, a pessoa cai no
+										    formulário abaixo, que grava de verdade. */}
+										{linkWhatsapp ? (
+											<a
+												href={linkWhatsapp}
+												target="_blank"
+												rel="noopener noreferrer"
+												className="flex items-center justify-center gap-2 w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 rounded-lg text-sm transition-colors"
+											>
+												<MessageCircle size={16} aria-hidden="true" />
+												Falar no WhatsApp
+											</a>
+										) : (
+											<a
+												href="#formularios"
+												className="flex items-center justify-center gap-2 w-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-bold py-2.5 rounded-lg text-sm transition-colors"
+											>
+												Pedir proposta pelo formulário
+											</a>
+										)}
+									</div>
+								</article>
+							);
+						})}
+					</div>
+				</section>
+
+				<FormulariosParceria />
 			</div>
 		</main>
 	);

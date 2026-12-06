@@ -5,6 +5,11 @@ import { test as base, expect, type Page } from "@playwright/test";
 type MyFixtures = {
 	page: Page;
 	checkAccessibility: (path: string) => Promise<void>;
+	injectAuthSession: (user?: {
+		name: string;
+		email: string;
+		id: string;
+	}) => Promise<void>;
 };
 
 export const test = base.extend<MyFixtures>({
@@ -46,6 +51,21 @@ export const test = base.extend<MyFixtures>({
 			expect(accessibilityScanResults.violations).toEqual([]);
 		};
 		await use(check);
+	},
+	injectAuthSession: async ({ page }, use) => {
+		const inject = async (user = { name: "Test Admin", email: "admin@test.com", id: "test-admin-id" }) => {
+			await page.route("**/api/auth/session", async (route) => {
+				await route.fulfill({
+					status: 200,
+					contentType: "application/json",
+					body: JSON.stringify({
+						user,
+						expires: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString(),
+					}),
+				});
+			});
+		};
+		await use(inject);
 	},
 });
 

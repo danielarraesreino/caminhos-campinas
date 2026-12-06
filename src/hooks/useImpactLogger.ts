@@ -1,5 +1,6 @@
 import { useGameContext } from "@/contexts/GameContext";
 import type { DilemmaOption } from "@/features/game-loop/dilemma-types";
+import { trackOdsEvent } from "@/lib/analyticsTracker";
 
 export const useImpactLogger = () => {
 	const { logEvent } = useGameContext();
@@ -35,6 +36,12 @@ export const useImpactLogger = () => {
 					description:
 						"Violência Patrimonial / Higienização: O Estado confiscou meios de sobrevivência, violando o direito à cidade e à propriedade.",
 				});
+				trackOdsEvent({
+					ods_target: "ODS_11",
+					action_type: "violation_property",
+					location_context: "Rapa/Policia",
+					metadata: { dilemmaId, outcome },
+				});
 			}
 		}
 
@@ -50,6 +57,12 @@ export const useImpactLogger = () => {
 				tags: ["ODS_8", "ESTIGMA_APARENCIA", "FALTA_BANHO"],
 				description:
 					"Barreira de Entrada: Estigma/Higiene. A falta de infraestrutura sanitária (banho) impediu o acesso ao emprego.",
+			});
+			trackOdsEvent({
+				ods_target: "ODS_8",
+				action_type: "barrier_work",
+				location_context: "Job Interview",
+				metadata: { dilemmaId, outcome },
 			});
 		}
 
@@ -69,6 +82,12 @@ export const useImpactLogger = () => {
 				description:
 					"Insegurança Alimentar Burocrática: O acesso à alimentação subsidiada foi negado por falta de identificação civil.",
 			});
+			trackOdsEvent({
+				ods_target: "ODS_2",
+				action_type: "bureaucracy_food",
+				location_context: "Food Service",
+				metadata: { dilemmaId, outcome },
+			});
 		}
 
 		// 4. Falha na Saúde/Drogas (ODS 3)
@@ -80,6 +99,11 @@ export const useImpactLogger = () => {
 				tags: ["ODS_3", "PORTA_GIRATORIA", "FALTA_MORADIA"],
 				description:
 					"Eficácia da Política Pública: Recaída pós-internação devido à ausência de moradia ('Housing First') na alta médica.",
+			});
+			trackOdsEvent({
+				ods_target: "ODS_3",
+				action_type: "relapse_health",
+				metadata: { dilemmaId, outcome },
 			});
 		}
 
@@ -93,6 +117,11 @@ export const useImpactLogger = () => {
 				description:
 					"Violência Simbólica: Humilhação pública ou tratamento degradante que corrói a dignidade humana e a saúde mental.",
 			});
+			trackOdsEvent({
+				ods_target: "ODS_10",
+				action_type: "violation_dignity",
+				metadata: { dilemmaId, outcome },
+			});
 		}
 
 		// 6. Auditoria de Saúde Mental (Trauma)
@@ -104,6 +133,11 @@ export const useImpactLogger = () => {
 				tags: ["ODS_3", "SAUDE_MENTAL", "TRAUMA"],
 				description:
 					"Impacto Psicológico: A jornada de exclusão gera traumas profundos que dificultam a retomada de vínculos e autonomia.",
+			});
+			trackOdsEvent({
+				ods_target: "ODS_3",
+				action_type: "barrier_sanity",
+				metadata: { dilemmaId, outcome },
 			});
 		}
 	};

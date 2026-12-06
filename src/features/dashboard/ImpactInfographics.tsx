@@ -14,6 +14,7 @@ import {
 	YAxis,
 } from "recharts";
 import { NGO_ESTIMATES } from "@/data/census-reality";
+import { SITE_HOST } from "@/lib/siteConfig";
 
 /**
  * Data Storytelling - Infográficos de Impacto Social
@@ -161,7 +162,7 @@ export function ImpactInfographics() {
 								handleShare(
 									"graph2",
 									"O Mito da Vadiagem",
-									"Não é preguiça, é falta de oportunidade. 70% da população de rua TRABALHA. O que falta é a chance, não a vontade. Jogue e entenda: caminhos-campinas.vercel.app #CaminhosCampinas",
+									`Não é preguiça, é falta de oportunidade. 70% da população de rua TRABALHA. O que falta é a chance, não a vontade. Jogue e entenda: ${SITE_HOST} #CaminhosBrasil`,
 								)
 							}
 							className={`p-2 rounded-lg transition-colors ${sharedId === "graph2" ? "bg-green-500/20 text-green-400" : "hover:bg-slate-700 text-slate-400"}`}

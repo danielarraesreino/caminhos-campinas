@@ -317,7 +317,7 @@ export function useDenialEvents() {
 			);
 			lines.push(``);
 			lines.push(`⚖️ Decreto 7.053/2009 - Política Nacional Pop. Rua`);
-			lines.push(`⚖️ Lei 14.489/2023 - Lei Padre Júlio Lancellotti`);
+			lines.push(`⚖️ Lei 14.489/2022 - Lei Padre Júlio Lancellotti`);
 			lines.push(`══════════════════════════════════════════════════════════`);
 			lines.push(`NOTA DE ANONIMATO: Este relatório NÃO contém coordenadas`);
 			lines.push(`exatas ou identificadores de usuários, em conformidade com`);

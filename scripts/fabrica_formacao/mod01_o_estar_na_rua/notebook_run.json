@@ -1,0 +1,85 @@
+{
+  "module_slug": "o-estar-na-rua",
+  "notebook_id": "fa9b19e9-356c-457c-b82a-dfad54c2c17e",
+  "notebook_title": "Caminhos Brasil - Modulo 01 - O Estar na Rua",
+  "profile": "saidaepicurista",
+  "executed_at": "2026-12-06T10:50:09.826978+00:00",
+  "sources_added": [
+    {
+      "title": "Decreto Federal nº 7.053/2009 — Câmara dos Deputados e Senado Federal (Norma 411537)",
+      "type": "file",
+      "source_id": "39d5722c-626a-48c9-91c7-923e31b1ab3e",
+      "ok": true,
+      "wait_ok": true,
+      "output": "{\n  \"source\": {\n    \"id\": \"39d5722c-626a-48c9-91c7-923e31b1ab3e\",\n    \"title\": \"Decreto Federal nº 7.053/2009 — Câmara dos Deputados e Senado Federal (Norma 411537)\",\n    \"type\": \"unknown\",\n    \"url\": null\n  }\n}",
+      "wait_output": "{\n  \"source_id\": \"39d5722c-626a-48c9-91c7-923e31b1ab3e\",\n  \"title\": \"decreto_7053_2009_camara_senado.md\",\n  \"status\": \"ready\",\n  \"status_code\": 2\n}"
+    },
+    {
+      "title": "Lei Federal nº 14.489/2022 — Estatuto da Cidade / Lei Padre Júlio Lancellotti (Senado 36623133)",
+      "type": "file",
+      "source_id": "00316df6-01ba-48c3-ac7c-193504532f4d",
+      "ok": true,
+      "wait_ok": true,
+      "output": "{\n  \"source\": {\n    \"id\": \"00316df6-01ba-48c3-ac7c-193504532f4d\",\n    \"title\": \"Lei Federal nº 14.489/2022 — Estatuto da Cidade / Lei Padre Júlio Lancellotti (Senado 36623133)\",\n    \"type\": \"unknown\",\n    \"url\": null\n  }\n}",
+      "wait_output": "{\n  \"source_id\": \"00316df6-01ba-48c3-ac7c-193504532f4d\",\n  \"title\": \"lei_14489_2022_estatuto_cidade.md\",\n  \"status\": \"ready\",\n  \"status_code\": 2\n}"
+    },
+    {
+      "title": "Dados Oficiais Auditáveis — Campinas/SP (IBGE 3509502, CNES/MS e IPEA)",
+      "type": "file",
+      "filename": "dados_oficiais_campinas_3509502.md",
+      "skipped_already_ready": true,
+      "ok": true,
+      "wait_ok": true
+    },
+    {
+      "title": "Roteiro Autoral Caminhos Brasil — Módulo 01 (CBO 5153-05 / Piloto Campinas FEAC 2024)",
+      "type": "file",
+      "filename": "roteiro_autoral_mod01.md",
+      "skipped_already_ready": true,
+      "ok": true,
+      "wait_ok": true
+    }
+  ],
+  "artifacts": {
+    "audio": {
+      "ok": true,
+      "artifact_id": "8efbde59-dc3e-4596-aa74-e41b055b5956",
+      "output": "{\n  \"task_id\": \"8efbde59-dc3e-4596-aa74-e41b055b5956\",\n  \"status\": \"pending\"\n}"
+    },
+    "video": {
+      "ok": true,
+      "artifact_id": "f95ca96a-6e0b-42dd-8e6d-73bf088197ec",
+      "output": "{\n  \"task_id\": \"f95ca96a-6e0b-42dd-8e6d-73bf088197ec\",\n  \"status\": \"pending\"\n}"
+    },
+    "slide-deck": {
+      "ok": true,
+      "artifact_id": "7784c5e1-4e71-4253-8464-3feb7765c697",
+      "output": "{\n  \"task_id\": \"7784c5e1-4e71-4253-8464-3feb7765c697\",\n  \"status\": \"pending\"\n}"
+    },
+    "infographic": {
+      "ok": true,
+      "artifact_id": "b2881b7a-ff3b-4d5a-8b61-d3b3acac9009",
+      "output": "{\n  \"task_id\": \"b2881b7a-ff3b-4d5a-8b61-d3b3acac9009\",\n  \"status\": \"pending\"\n}"
+    },
+    "mind-map": {
+      "ok": true,
+      "artifact_id": null,
+      "output": "{\n  \"mind_map\": {\n    \"name\": \"Módulo 1: O Estar na Rua\",\n    \"children\": [\n      {\n        \"name\": \"Condição Social Dinâmica\",\n        \"children\": [\n          {\n            \"name\": \"Natureza da condição: Reversível\"\n          },\n          {\n            \"name\": \"Heterogeneidade de trajetórias\"\n          },\n          {\n            \"name\": \"Fatores principais: Conflitos familiares e pobreza\"\n          },\n          {\n            \"name\": \"Superação: Moradia digna e trabalho\"\n          }\n        ]\n      },\n      {\n        \"name\": \"Território Urbano\",\n        \"children\": [\n          {\n            \"name\": \"Infraestrutura vital: Água, banho e alimentação\"\n          },\n          {\n            \"name\": \"Trabalho informal e reciclagem\"\n          },\n          {\n            \"name\": \"Autoproteção coletiva\"\n          },\n          {\n            \"name\": \"Acesso a serviços de saúde e assistência\"\n          }\n        ]\n      },\n      {\n        \"name\": \"Arquitetura Hostil\",\n        \"children\": [\n          {\n            \"name\": \"Estruturas proibidas: Pinos e pedras\"\n          },\n          {\n            \"name\": \"Mobiliário restritivo: Bancos com divisórias\"\n          },\n          {\n            \"name\": \"Amparo legal: Lei 14.489/2022\"\n          },\n          {\n            \"name\": \"Impacto: Afastamento e remoção forçada\"\n          }\n        ]\n      },\n      {\n        \"name\": \"Decreto 7.053/2009\",\n        \"children\": [\n          {\n            \"name\": \"Política Nacional para População em Situação de Rua\"\n          },\n          {\n            \"name\": \"Princípios de dignidade e direitos humanos\"\n          },\n          {\n            \"name\": \"Comitê intersetorial de monitoramento\"\n          },\n          {\n            \"name\": \"Padrão de qualidade para acolhimento\"\n          }\n        ]\n      },\n      {\n        \"name\": \"Barreiras Invisíveis\",\n        \"children\": [\n          {\n            \"name\": \"Falta de endereço fixo\"\n          },\n          {\n            \"name\": \"Ausência de guarda-volumes seguro\"\n          },\n          {\n            \"name\": \"Restrições de horários em abrigos\"\n          },\n          {\n            \"name\": \"Privação de sono e confisco de pertences\"\n          }\n        ]\n      }\n    ]\n  },\n  \"note_id\": \"b668e2db-37b7-4b13-ad9a-0f35dcc4319c\",\n  \"kind\": \"interactive\"\n}"
+    },
+    "flashcards": {
+      "ok": true,
+      "artifact_id": "f5b2d5b2-d55f-4b6a-98b3-275210f0727e",
+      "output": "{\n  \"task_id\": \"f5b2d5b2-d55f-4b6a-98b3-275210f0727e\",\n  \"status\": \"pending\"\n}"
+    },
+    "quiz": {
+      "ok": true,
+      "artifact_id": "2e188f6e-3b52-4006-a5d4-550f9b843aef",
+      "output": "{\n  \"task_id\": \"2e188f6e-3b52-4006-a5d4-550f9b843aef\",\n  \"status\": \"pending\"\n}"
+    }
+  },
+  "download_summary": null,
+  "next_steps": [
+    "Baixar e auditar quando prontos: python3 scripts/fabrica_formacao/rodar_modulo_piloto.py --download-only fa9b19e9-356c-457c-b82a-dfad54c2c17e",
+    "Fazer revisão humana das peças antes de alterar statusMidia no formacaoCatalog.ts"
+  ]
+}

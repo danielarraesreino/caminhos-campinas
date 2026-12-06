@@ -1,10 +1,43 @@
 {
+	"_nota": "FONTE ÚNICA DA META FINANCEIRA. A meta é a soma de 'pilot_budget' abaixo: 8.000 + 2.000 + 3.600 + 1.400 + 970 = 15.970. Antes constava 13.970 aqui e em /apoie, valor que esquecia o Bônus Formatura (20 alunos x R$ 100) embora ele estivesse na tabela do orçamento aberto. A página /transparencia/projeto-piloto renderiza 'pilot_budget' e soma na tela, então a tabela não consegue mais discordar do total. Ao mexer num item, refaça a soma e atualize 'fundraising.target' e 'breakdown'.",
 	"fundraising": {
-		"target": 13970,
+		"target": 15970,
 		"current": 0,
 		"currency": "R$",
 		"label": "Projeto Piloto"
 	},
+	"pilot_budget": [
+		{
+			"item": "Bolsas (Diárias)",
+			"calculation": "20 alunos x R$ 50 x 8 dias (estimado c/ margem)",
+			"value": 8000,
+			"highlight": true
+		},
+		{
+			"item": "Bônus Formatura",
+			"calculation": "20 alunos x R$ 100",
+			"value": 2000,
+			"highlight": true
+		},
+		{
+			"item": "Alimentação",
+			"calculation": "Café + Almoço + Lanche (6 dias)",
+			"value": 3600,
+			"highlight": false
+		},
+		{
+			"item": "Materiais Didáticos",
+			"calculation": "Camisetas, Apostilas, Crachás",
+			"value": 1400,
+			"highlight": false
+		},
+		{
+			"item": "Festa de Encerramento",
+			"calculation": "Bolo, Refrigerante, Decoração (CAPS)",
+			"value": 970,
+			"highlight": false
+		}
+	],
 	"pilot_targets": [
 		{
 			"id": 1,
@@ -34,7 +67,7 @@
 	"breakdown": [
 		{
 			"name": "Meta Piloto",
-			"value": 13970,
+			"value": 15970,
 			"label": "Necessário"
 		},
 		{

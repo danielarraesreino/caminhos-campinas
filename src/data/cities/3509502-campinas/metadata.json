@@ -1,0 +1,55 @@
+{
+	"codigo_ibge": "3509502",
+	"codigo_ibge_6": "350950",
+	"slug": "campinas",
+	"nome": "Campinas",
+	"uf": "SP",
+	"regiao": "Sudeste",
+	"coords_centro": [-22.9056, -47.0608],
+	"status": "pilot_active",
+	"population_general": {
+		"total": 1139047,
+		"reference_year": 2022,
+		"source_org": "IBGE — Censo Demográfico 2022 (SIDRA 9514)",
+		"source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/9514/periodos/2022/variaveis/93?localidades=N6[3509502]",
+		"verification_status": "verified"
+	},
+	"population_pop_rua": {
+		"official": 1557,
+		"reference_year": 2024,
+		"source_org": "Fundação FEAC — Censo Pop Rua Campinas 2024",
+		"verification_status": "verified",
+		"ngo_estimate": 3000
+	},
+	"shelter_beds": {
+		"total": 362,
+		"verification_status": "pending_primary_source",
+		"notes": "Pendente confirmação oficial SMASDH/SAMIM; manter transparência até resposta formal."
+	},
+	"official_sources": [
+		{
+			"id": "ibge_localidades",
+			"source_org": "IBGE Localidades",
+			"source_url": "https://servicodados.ibge.gov.br/api/v1/localidades/municipios/3509502",
+			"verification_status": "verified"
+		},
+		{
+			"id": "cnes_sus",
+			"source_org": "Ministério da Saúde / DEMAS — CNES",
+			"source_url": "https://apidadosabertos.saude.gov.br/cnes/estabelecimentos?codigo_municipio=350950&codigo_tipo_unidade=70",
+			"verification_status": "verified"
+		},
+		{
+			"id": "mapa_oscs_ipea",
+			"source_org": "IPEA — Mapa das Organizações da Sociedade Civil",
+			"source_url": "https://mapaosc.ipea.gov.br/api/api/geo/oscs/municipio/3509502",
+			"verification_status": "verified"
+		},
+		{
+			"id": "sagicad_mds",
+			"source_org": "MDS / Sagicad — Censo SUAS 2024",
+			"source_url": "https://github.com/Sagicad-MDS/censo-suas-2024",
+			"verification_status": "verified"
+		}
+	]
+}

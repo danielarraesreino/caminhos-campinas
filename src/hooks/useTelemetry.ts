@@ -1,5 +1,6 @@
 import { useCallback, useEffect } from "react";
 import { useGameContext } from "@/contexts/GameContext"; // Import Context
+import { TAMANHO_MAX_LOTE_TELEMETRIA } from "@/services/telemetrySync";
 import { type TelemetryAction, telemetryService } from "../services/telemetry";
 
 export const useTelemetry = () => {
@@ -13,19 +14,25 @@ export const useTelemetry = () => {
 			const unsynced = await telemetryService.getUnsyncedEvents();
 			if (unsynced.length === 0) return;
 
-			// Send to dummy endpoint
-			const response = await fetch("/api/sync", {
-				method: "POST",
-				headers: {
-					"Content-Type": "application/json",
-				},
-				body: JSON.stringify(unsynced),
-			});
+			// Quem jogou offline por semanas acumula fila grande. Mandar tudo de uma
+			// vez levaria 413 e o sync nunca mais destravaria — daí o fatiamento.
+			for (let i = 0; i < unsynced.length; i += TAMANHO_MAX_LOTE_TELEMETRIA) {
+				const lote = unsynced.slice(i, i + TAMANHO_MAX_LOTE_TELEMETRIA);
 
-			if (response.ok) {
-				const ids = unsynced.map((e) => e.id);
-				await telemetryService.markAsSynced(ids);
-				console.log(`Synced ${ids.length} telemetry events`);
+				const response = await fetch("/api/sync", {
+					method: "POST",
+					headers: {
+						"Content-Type": "application/json",
+					},
+					body: JSON.stringify(lote),
+				});
+
+				// Marca só o lote que o servidor confirmou. Se a rede cair no meio, o
+				// que sobrou continua pendente e volta na próxima tentativa em vez de
+				// ser apagado sem nunca ter chegado.
+				if (!response.ok) break;
+
+				await telemetryService.markAsSynced(lote.map((e) => e.id));
 			}
 		} catch (error) {
 			console.error("Telemetry sync failed:", error);

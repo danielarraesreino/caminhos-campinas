@@ -23,17 +23,93 @@ import {
 	SelectValue,
 } from "@/components/ui/select";
 
+/** Locais de referência oferecidos no formulário, com o rótulo que a moderação lê. */
+const LOCAIS_DE_REFERENCIA = [
+	{ valor: "caps_ad", rotulo: "CAPS AD" },
+	{ valor: "centro_pop", rotulo: "Centro Pop" },
+	{ valor: "consultorio", rotulo: "Consultório na Rua" },
+	{ valor: "albergue", rotulo: "Albergue / Samim" },
+	{ valor: "outro", rotulo: "Outro" },
+] as const;
+
 export default function CoursePage() {
 	const [contactMethod, setContactMethod] = useState<
 		"whatsapp" | "email" | "proxy"
 	>("whatsapp");
 	const [submitted, setSubmitted] = useState(false);
+	const [enviando, setEnviando] = useState(false);
+	const [erro, setErro] = useState<string | null>(null);
 
-	const handleSubmit = (e: React.FormEvent) => {
+	// Campos controlados: sem isso não há o que mandar para a API. Antes o
+	// formulário era todo não controlado e o submit só acendia a tela de sucesso.
+	const [nome, setNome] = useState("");
+	const [telefone, setTelefone] = useState("");
+	const [email, setEmail] = useState("");
+	const [nomeReferencia, setNomeReferencia] = useState("");
+	const [localReferencia, setLocalReferencia] = useState("");
+
+	const limparFormulario = () => {
+		setNome("");
+		setTelefone("");
+		setEmail("");
+		setNomeReferencia("");
+		setLocalReferencia("");
+	};
+
+	const handleSubmit = async (e: React.FormEvent) => {
 		e.preventDefault();
-		setSubmitted(true);
-		// Simulate API call
-		setTimeout(() => setSubmitted(false), 3000);
+		if (enviando) return;
+
+		setErro(null);
+		setEnviando(true);
+
+		try {
+			// Só o canal escolhido vai no corpo. Se a pessoa digitou o telefone,
+			// trocou para "Recado" e enviou, o telefone abandonado não pode viajar
+			// junto — a moderação ligaria para um número que ela decidiu não dar.
+			const rotuloDoLocal = LOCAIS_DE_REFERENCIA.find(
+				(local) => local.valor === localReferencia,
+			)?.rotulo;
+
+			const resposta = await fetch("/api/enrollments", {
+				method: "POST",
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify({
+					type: "CURSO",
+					name: nome,
+					whatsapp: contactMethod === "whatsapp" ? telefone : undefined,
+					email: contactMethod === "email" ? email : undefined,
+					proxyName: contactMethod === "proxy" ? nomeReferencia : undefined,
+					proxyService: contactMethod === "proxy" ? rotuloDoLocal : undefined,
+				}),
+			});
+
+			const dados = await resposta.json();
+
+			if (!resposta.ok) {
+				const detalhes = Array.isArray(dados?.details)
+					? dados.details
+							.map((item: { message: string }) => item.message)
+							.join(", ")
+					: null;
+				throw new Error(
+					detalhes || dados?.error || "Não foi possível enviar a inscrição",
+				);
+			}
+
+			// A tela de sucesso só aparece depois que o Postgres confirmou. Enquanto
+			// era um setTimeout, ela mentia para quem se inscreveu.
+			setSubmitted(true);
+			limparFormulario();
+		} catch (err) {
+			setErro(
+				err instanceof Error
+					? err.message
+					: "Não foi possível enviar a inscrição",
+			);
+		} finally {
+			setEnviando(false);
+		}
 	};
 
 	return (
@@ -58,6 +134,7 @@ export default function CoursePage() {
 					<Link
 						href="/"
 						className="p-2 hover:bg-slate-900 rounded-full transition-colors group"
+						aria-label="Voltar para a página inicial"
 					>
 						<ArrowLeft
 							className="w-6 h-6 text-slate-400 group-hover:text-white"
@@ -146,10 +223,18 @@ export default function CoursePage() {
 								</div>
 								<h4 className="font-bold text-white">Inscrição Enviada!</h4>
 								<p className="text-sm text-emerald-200">
-									Entraremos em contato em breve.
+									Sua pré-inscrição foi registrada. Entraremos em contato pelo
+									canal que você indicou.
 								</p>
 								<Button
-									onClick={() => setSubmitted(false)}
+									type="button"
+									onClick={() => {
+										// Volta ao formulário limpo: sem apagar o erro, um envio
+										// anterior que falhou reapareceria em cima de uma inscrição
+										// que deu certo.
+										setSubmitted(false);
+										setErro(null);
+									}}
 									variant="ghost"
 									className="text-xs text-slate-400 mt-4 h-auto p-0 hover:text-white hover:bg-transparent"
 								>
@@ -164,6 +249,8 @@ export default function CoursePage() {
 										id="name"
 										placeholder="Como você quer ser chamado?"
 										required
+										value={nome}
+										onChange={(e) => setNome(e.target.value)}
 										className="bg-slate-950 border-slate-800 focus:border-blue-500 text-white"
 									/>
 								</div>
@@ -177,7 +264,7 @@ export default function CoursePage() {
 											className={`p-2 rounded-lg text-xs font-bold border transition-all ${
 												contactMethod === "whatsapp"
 													? "bg-green-600 border-green-500 text-white"
-													: "bg-slate-950 border-slate-800 text-slate-500 hover:border-slate-700"
+													: "bg-slate-950 border-slate-800 text-slate-300 hover:border-slate-700"
 											}`}
 										>
 											Whatsapp
@@ -188,7 +275,7 @@ export default function CoursePage() {
 											className={`p-2 rounded-lg text-xs font-bold border transition-all ${
 												contactMethod === "email"
 													? "bg-blue-600 border-blue-500 text-white"
-													: "bg-slate-950 border-slate-800 text-slate-500 hover:border-slate-700"
+													: "bg-slate-950 border-slate-800 text-slate-300 hover:border-slate-700"
 											}`}
 										>
 											E-mail
@@ -199,7 +286,7 @@ export default function CoursePage() {
 											className={`p-2 rounded-lg text-xs font-bold border transition-all ${
 												contactMethod === "proxy"
 													? "bg-purple-600 border-purple-500 text-white"
-													: "bg-slate-950 border-slate-800 text-slate-500 hover:border-slate-700"
+													: "bg-slate-950 border-slate-800 text-slate-300 hover:border-slate-700"
 											}`}
 										>
 											Recado
@@ -213,7 +300,7 @@ export default function CoursePage() {
 											<Label htmlFor="phone">Seu Whatsapp</Label>
 											<div className="relative">
 												<Phone
-													className="absolute left-3 top-2.5 h-4 w-4 text-slate-500"
+													className="absolute left-3 top-2.5 h-4 w-4 text-slate-400"
 													aria-hidden="true"
 												/>
 												<Input
@@ -221,6 +308,8 @@ export default function CoursePage() {
 													type="tel"
 													placeholder="(19) 99999-9999"
 													required
+													value={telefone}
+													onChange={(e) => setTelefone(e.target.value)}
 													className="pl-9 bg-slate-900 border-slate-800 text-white"
 												/>
 											</div>
@@ -235,6 +324,8 @@ export default function CoursePage() {
 												type="email"
 												placeholder="exemplo@email.com"
 												required
+												value={email}
+												onChange={(e) => setEmail(e.target.value)}
 												className="bg-slate-900 border-slate-800 text-white"
 											/>
 										</div>
@@ -255,6 +346,8 @@ export default function CoursePage() {
 														id="proxyName"
 														placeholder="Ex: Maria (Assistente Social)"
 														required
+														value={nomeReferencia}
+														onChange={(e) => setNomeReferencia(e.target.value)}
 														className="pl-9 bg-slate-900 border-slate-800 text-white"
 													/>
 												</div>
@@ -271,7 +364,11 @@ export default function CoursePage() {
 														className="absolute left-3 top-2.5 h-4 w-4 text-purple-500"
 														aria-hidden="true"
 													/>
-													<Select required>
+													<Select
+														required
+														value={localReferencia}
+														onValueChange={setLocalReferencia}
+													>
 														<SelectTrigger
 															id="proxyService"
 															className="pl-9 bg-slate-900 border-slate-800 text-white"
@@ -279,22 +376,19 @@ export default function CoursePage() {
 															<SelectValue placeholder="Selecione o local..." />
 														</SelectTrigger>
 														<SelectContent className="bg-slate-900 border-slate-800 text-white">
-															<SelectItem value="caps_ad">CAPS AD</SelectItem>
-															<SelectItem value="centro_pop">
-																Centro Pop
-															</SelectItem>
-															<SelectItem value="consultorio">
-																Consultório na Rua
-															</SelectItem>
-															<SelectItem value="albergue">
-																Albergue / Samim
-															</SelectItem>
-															<SelectItem value="outro">Outro</SelectItem>
+															{LOCAIS_DE_REFERENCIA.map((local) => (
+																<SelectItem
+																	key={local.valor}
+																	value={local.valor}
+																>
+																	{local.rotulo}
+																</SelectItem>
+															))}
 														</SelectContent>
 													</Select>
 												</div>
 											</div>
-											<p className="text-xs text-slate-500 italic">
+											<p className="text-xs text-slate-400 italic">
 												* Entraremos em contato com esta pessoa para te avisar
 												sobre o curso.
 											</p>
@@ -302,11 +396,22 @@ export default function CoursePage() {
 									)}
 								</div>
 
+								{erro && (
+									<div
+										role="alert"
+										className="p-4 bg-red-500/10 border border-red-500/20 rounded-lg text-red-300 text-sm animate-in fade-in slide-in-from-bottom-2"
+									>
+										<p className="font-bold">Não conseguimos enviar</p>
+										<p className="opacity-80 mt-1">{erro}</p>
+									</div>
+								)}
+
 								<Button
 									type="submit"
-									className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-6 text-lg"
+									disabled={enviando}
+									className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-6 text-lg disabled:opacity-70"
 								>
-									Realizar Pré-Inscrição
+									{enviando ? "Enviando..." : "Realizar Pré-Inscrição"}
 								</Button>
 							</form>
 						)}

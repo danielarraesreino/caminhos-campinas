@@ -1,0 +1,26 @@
+{
+	"module_slug": "o-estar-na-rua",
+	"notebook_title": "Caminhos Brasil - Modulo 01 - O Estar na Rua",
+	"sources": [
+		{
+			"title": "Decreto Federal nº 7.053/2009 — Câmara dos Deputados e Senado Federal (Norma 411537)",
+			"type": "file",
+			"url": "scripts/fabrica_formacao/mod01_o_estar_na_rua/decreto_7053_2009_camara_senado.md"
+		},
+		{
+			"title": "Lei Federal nº 14.489/2022 — Estatuto da Cidade / Lei Padre Júlio Lancellotti (Senado 36623133)",
+			"type": "file",
+			"url": "scripts/fabrica_formacao/mod01_o_estar_na_rua/lei_14489_2022_estatuto_cidade.md"
+		},
+		{
+			"title": "Dados Oficiais Auditáveis — Campinas/SP (IBGE 3509502, CNES/MS e IPEA)",
+			"type": "file",
+			"url": "scripts/fabrica_formacao/mod01_o_estar_na_rua/dados_oficiais_campinas_3509502.md"
+		},
+		{
+			"title": "Roteiro Autoral Caminhos Brasil — Módulo 01 (CBO 5153-05 / Piloto Campinas FEAC 2024)",
+			"type": "file",
+			"url": "scripts/fabrica_formacao/mod01_o_estar_na_rua/roteiro_autoral_mod01.md"
+		}
+	]
+}

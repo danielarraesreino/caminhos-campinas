@@ -1,3 +1,67 @@
+import CENSUS_2024 from "./census-2024.json";
+
+// ═══════════════════════════════════════════════════════════════════════════
+// FONTE ÚNICA DE VERDADE — POPULAÇÃO EM SITUAÇÃO DE RUA (CAMPINAS, 2024)
+// ═══════════════════════════════════════════════════════════════════════════
+//
+// POR QUE ESTE BLOCO EXISTE:
+// O site exibia DOIS números para a MESMA medição (o total do Censo Pop Rua
+// 2024 de Campinas): 1.300 na landing/`/impacto` e 1.557 no jornal e no motor
+// de simulação. Não são recortes diferentes — é a mesma contagem escrita duas
+// vezes. Num escrutínio de ONG ou financiador, um número que se contradiz
+// derruba a confiança até nos dados que estão certos.
+//
+// DECISÃO: o número correto é 1.557.
+//  - 1.557 é o total do "Relatório Descritivo e Metodológico" do Censo da
+//    População em Situação de Rua de Campinas/SP 2024, da Fundação FEAC —
+//    a FONTE PRIMÁRIA. É o valor guardado em `census-2024.json`, o único
+//    arquivo do projeto que cita o relatório e traz o recorte completo
+//    (demografia, renda, motivos, reincidência).
+//  - 1.300 era o arredondamento da IMPRENSA sobre esse mesmo censo ("cerca de
+//    1300 moradores de rua", JAT/jor.br, consultado em dez/2025), citado na
+//    revisão teórica do projeto. É fonte secundária e aproximada, não uma
+//    medição distinta. Por isso foi descartado, não conciliado.
+//
+// REGRA DE MANUTENÇÃO: nenhuma página deve escrever a população à mão.
+// Importe `POPULACAO_CENSO_2024` (ou leia `census-2024.json` diretamente).
+// Se o Censo 2026 sair, muda-se `census-2024.json` e o site inteiro acompanha.
+
+/** Total oficial do Censo Pop Rua Campinas 2024 (FEAC). Ver bloco acima. */
+export const POPULACAO_CENSO_2024 = CENSUS_2024.metadata.total_population;
+
+/** Rótulo de fonte para exibir ao lado do número, sempre que ele aparecer. */
+export const FONTE_CENSO_2024 =
+	"Censo Pop Rua Campinas 2024 (FEAC) — Relatório Descritivo e Metodológico";
+
+/** Contagem da Prefeitura de Campinas em 2021, usada como base de comparação. */
+export const POPULACAO_CONTAGEM_2021 = 932;
+
+/** Crescimento 2021 → 2024, calculado — nunca digitado. Hoje: +67%. */
+export const CRESCIMENTO_2021_2024_PCT = Math.round(
+	((POPULACAO_CENSO_2024 - POPULACAO_CONTAGEM_2021) / POPULACAO_CONTAGEM_2021) *
+		100,
+);
+
+// ATENÇÃO (dívida de dados): o número de vagas de acolhimento (362) vem do
+// histórico do projeto e ainda NÃO tem fonte primária citada no repositório.
+// Os documentos internos ("A RUA TEM VOZ - projeto") somam ~205 vagas da rede
+// Cáritas/albergue, o que não fecha com 362. Mantido porque é usado em várias
+// telas, mas precisa ser confirmado junto à SMASDH/SAMIM antes de ir a
+// financiador. Os derivados abaixo são calculados a partir dele, para que
+// corrigir a fonte corrija o site inteiro de uma vez.
+export const VAGAS_ACOLHIMENTO = 362;
+
+/** Déficit habitacional = demanda (censo) − oferta (vagas). Hoje: 1.195. */
+export const DEFICIT_ACOLHIMENTO = POPULACAO_CENSO_2024 - VAGAS_ACOLHIMENTO;
+
+/** Cobertura da rede de acolhimento, em %. Hoje: 23,3%. */
+export const COBERTURA_ACOLHIMENTO_PCT = Number(
+	((VAGAS_ACOLHIMENTO / POPULACAO_CENSO_2024) * 100).toFixed(1),
+);
+
+/** Estimativa dos coletivos/ONGs (não é censo — é contagem contínua de campo). */
+export const POPULACAO_ESTIMADA_ONGS = 3000;
+
 export const CENSUS_REALITY = {
 	causes: {
 		familyConflict: 71.5, // Censo 2024: A maior causa real (conflitos familiares)
@@ -37,7 +101,9 @@ export const CENSUS_REALITY = {
 			status: "CRITICAL",
 			label: "Erradicação da Pobreza",
 			trend: "Worsening",
-			value: "+39% PopRua",
+			// Calculado a partir de 932 (contagem 2021) → 1.557 (Censo 2024).
+			// Era "+39%", número herdado da base errada de 1.300.
+			value: `+${CRESCIMENTO_2021_2024_PCT}% PopRua`,
 		},
 		ods2: {
 			status: "CRITICAL",
@@ -69,9 +135,13 @@ export const CENSUS_REALITY = {
 	// GUERRA DOS NÚMEROS: Censo Oficial vs. Visão dos Coletivos
 	// ═══════════════════════════════════════════════════════════════════
 	populationContrast: {
-		official: 1300, // Censo FEAC 2024 (Evolução 2021-2024)
-		estimated: 3000, // Estimativa Coletivos e ONGs
-		multiplier: 2.3, // Fator de subnotificação ajustado
+		official: POPULACAO_CENSO_2024, // 1.557 — fonte única (ver topo do arquivo)
+		estimated: POPULACAO_ESTIMADA_ONGS, // Estimativa Coletivos e ONGs
+		// Fator de subnotificação CALCULADO, não digitado: antes era 2.3 porque
+		// partia de 1.300. Com o número oficial correto (1.557), é ~1.9x.
+		multiplier: Number(
+			(POPULACAO_ESTIMADA_ONGS / POPULACAO_CENSO_2024).toFixed(1),
+		),
 		methodology: "Censo = fotografia de dias específicos (março/abril)",
 		limitation:
 			"Perde quem se esconde (medo da GCM/Conselho Tutelar), trabalha à noite ou viaja",
@@ -118,10 +188,14 @@ export const CENSUS_REALITY = {
 export const NGO_ESTIMATES = {
 	// População real estimada pelos coletivos
 	population: {
-		official: 1300, // Censo FEAC 2024
-		estimated: 3000, // ONGs estimam mais do que o dobro
-		invisiblePopulation: 1700, // A diferença = pessoas que o Estado não vê
-		multiplier: 2.3,
+		official: POPULACAO_CENSO_2024, // 1.557 — fonte única (ver topo do arquivo)
+		estimated: POPULACAO_ESTIMADA_ONGS, // ONGs estimam quase o dobro
+		// A diferença = pessoas que o Estado não vê. Calculada para nunca
+		// descolar dos dois números acima.
+		invisiblePopulation: POPULACAO_ESTIMADA_ONGS - POPULACAO_CENSO_2024,
+		multiplier: Number(
+			(POPULACAO_ESTIMADA_ONGS / POPULACAO_CENSO_2024).toFixed(1),
+		),
 	},
 
 	// Crítica Metodológica (Baseada em experiência de campo)
@@ -146,7 +220,9 @@ export const NGO_ESTIMATES = {
 		critique:
 			"Há incentivo financeiro em diagnosticar 'químico' e não 'social'",
 		consequence: "Priorização de internação sobre Housing First",
-		housingDeficit: 938, // 1300 - 362 vagas
+		// Antes era 938 (= 1.300 − 362), preso à população errada.
+		// Agora deriva da fonte única: 1.557 − 362 = 1.195.
+		housingDeficit: DEFICIT_ACOLHIMENTO,
 	},
 
 	// ONGs que realmente contam

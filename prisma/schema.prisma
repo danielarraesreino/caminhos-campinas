@@ -23,6 +23,7 @@ model Partner {
   pixKey      String?  /// PIX key for donations
   address     String?  /// Physical address
   status      String   @default("PENDING") /// PENDING, APPROVED, REJECTED
+  userId      String?  /// Link to authenticated user
   latitude    Float?   @map("latitude")   /// Geolocation for map display
   longitude   Float?   @map("longitude")
   createdAt   DateTime @default(now())
@@ -57,6 +58,7 @@ model Post {
   contact   String?  /// For follow-up
   category  String   /// DENUNCIA, RELATO, POESIA
   status    String   @default("PENDING") /// PENDING, APPROVED, REJECTED
+  userId    String?  /// Link to authenticated user (optional for anonymity)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   
@@ -79,12 +81,51 @@ model TelemetryEvent {
   @@map("telemetry_events")
 }
 
+/// Inscrições e manifestações de interesse vindas dos formulários públicos:
+/// curso de formação (/curso), empresas ESG e voluntários (/parcerias).
+///
+/// É um model só, com `type` distinguindo a origem, porque as três fichas
+/// compartilham a mesma natureza (nome + um canal de contato + um interesse) e
+/// o mesmo ciclo de moderação. Três tabelas quase iguais só multiplicariam
+/// migrations e telas de moderação sem separar nada de fato.
+///
+/// Os três canais de contato (whatsapp, email, proxyName/proxyService) são
+/// TODOS opcionais no banco de propósito: quem está em situação de rua
+/// frequentemente não tem telefone nem e-mail, e se inscreve pedindo que o
+/// recado chegue por uma pessoa de referência (CAPS AD, Centro Pop, Consultório
+/// na Rua, Albergue/SAMIM). Tornar qualquer um deles obrigatório aqui excluiria
+/// exatamente o público do curso. A regra "pelo menos um canal" é aplicada na
+/// rota (src/app/api/enrollments/route.ts), onde dá para explicar o erro em
+/// português para quem preencheu.
+model Enrollment {
+  id           String   @id @default(uuid())
+  type         String   /// CURSO, EMPRESA, VOLUNTARIO
+  name         String   /// Nome da pessoa (CURSO/VOLUNTARIO) ou da empresa (EMPRESA)
+  whatsapp     String?  /// Canal 1 de contato
+  email        String?  /// Canal 2 de contato
+  proxyName    String?  /// Canal 3: pessoa de referência que recebe o recado
+  proxyService String?  /// Serviço onde essa pessoa trabalha (CAPS AD, Centro Pop...)
+  document     String?  /// CNPJ (EMPRESA)
+  area         String?  /// Área de atuação (VOLUNTARIO)
+  interest     String?  /// Interesse principal (EMPRESA) ou disponibilidade (VOLUNTARIO)
+  status       String   @default("PENDING") /// PENDING, APPROVED, REJECTED
+  userId       String?  /// Link para usuário autenticado, quando houver sessão
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([type, status])  /// Filtra a fila de moderação por origem
+  @@index([createdAt])     /// Ordem cronológica das inscrições
+  @@map("enrollments")
+}
+
 /// User Stories/Dilemmas - Collected from /sugerir and synchronized
 model CommunityStory {
   id         String   @id @default(uuid())
   content    String   /// The story text
   source     String   /// e.g. "web-offline-form", "whatsapp"
-  isVerified Boolean  @default(false)
+  status     String   @default("PENDING") /// PENDING, APPROVED, REJECTED
+  userId     String?  /// Link to authenticated user
+  audioUrl   String?  /// URL for recorded audio dilemma
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
 

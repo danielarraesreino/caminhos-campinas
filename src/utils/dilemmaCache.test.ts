@@ -1,4 +1,4 @@
-import { describe, expect, it, vi, beforeEach, afterEach } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { DilemmaCache } from "./dilemmaCache";
 
 describe("DilemmaCache", () => {
@@ -136,7 +136,9 @@ describe("DilemmaCache", () => {
 		it("should handle invalid JSON gracefully in get", () => {
 			localStorage.setItem("dilemma_cache_bad_json", "invalid json {");
 
-			const consoleSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+			const consoleSpy = vi
+				.spyOn(console, "error")
+				.mockImplementation(() => {});
 
 			const retrieved = DilemmaCache.get("bad_json");
 
@@ -153,7 +155,9 @@ describe("DilemmaCache", () => {
 				throw new Error("Storage full");
 			});
 
-			const consoleSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+			const consoleSpy = vi
+				.spyOn(console, "error")
+				.mockImplementation(() => {});
 
 			DilemmaCache.set("test_key", mockDilemma);
 
@@ -167,7 +171,7 @@ describe("DilemmaCache", () => {
 		it("should return null/safe values when window is undefined", () => {
 			// Temporarily unset window
 			const originalWindow = global.window;
-			// @ts-ignore
+			// @ts-expect-error
 			delete global.window;
 
 			expect(DilemmaCache.get("key")).toBeNull();
@@ -177,7 +181,11 @@ describe("DilemmaCache", () => {
 			expect(() => DilemmaCache.remove("key")).not.toThrow();
 			expect(() => DilemmaCache.clear()).not.toThrow();
 
-			expect(DilemmaCache.getStats()).toEqual({ total: 0, oldest: null, newest: null });
+			expect(DilemmaCache.getStats()).toEqual({
+				total: 0,
+				oldest: null,
+				newest: null,
+			});
 
 			// Restore window
 			global.window = originalWindow;

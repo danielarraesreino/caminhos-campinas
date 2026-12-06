@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
+import { isAdminSession } from "@/lib/roles";
 
 // 🛡️ Input Validation Schema
 const PartnerCreateSchema = z.object({
@@ -51,10 +52,17 @@ function generateRequestId(): string {
 	return `req_${Date.now()}_${Math.random().toString(36).substring(7)}`;
 }
 
+import { auth } from "@/auth";
+
 export async function POST(request: Request) {
 	const requestId = generateRequestId();
 
 	try {
+		const session = await auth();
+		if (!session?.user?.id) {
+			return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+		}
+
 		// 1. Parse and validate input
 		const body = await request.json();
 		const validated = PartnerCreateSchema.parse(body);
@@ -92,7 +100,8 @@ export async function POST(request: Request) {
 				latitude: validated.latitude ?? null,
 				longitude: validated.longitude ?? null,
 				status: "PENDING",
-			},
+				userId: session.user.id,
+			} as any,
 		});
 
 		console.log(`[${requestId}] ✅ Partner created: ${partner.id}`);
@@ -161,7 +170,17 @@ export async function GET(request: Request) {
 			);
 		}
 
-		const where = status ? { status } : {};
+		// Visitante só enxerga o que já passou por moderação.
+		//
+		// Antes, `status ? { status } : {}` devolvia a tabela inteira para quem
+		// chamasse a rota sem parâmetro — e `?status=PENDING` entregava de bandeja
+		// os cadastros ainda não revisados. Fechar o painel de moderação não
+		// bastava: a API era a porta dos fundos, aberta e sem sessão.
+		//
+		// Admin continua vendo tudo, senão o próprio painel ficaria sem o que
+		// moderar.
+		const ehAdmin = isAdminSession(await auth());
+		const where = ehAdmin ? (status ? { status } : {}) : { status: "APPROVED" };
 
 		const partners = await prisma.partner.findMany({
 			where,

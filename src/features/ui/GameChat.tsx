@@ -15,6 +15,7 @@ import { useCallback, useEffect, useRef, useState, useTransition } from "react";
 import { useGameContext } from "@/contexts/GameContext";
 import { GAME_DILEMMAS } from "@/features/game-loop/dilemmas";
 import { useNativeSpeech } from "@/hooks/useNativeSpeech";
+import { trackOdsEvent } from "@/lib/analyticsTracker";
 import { DilemmaMatcher } from "@/services/DilemmaMatcher";
 import { ActionInput } from "./ActionInput";
 import { ChatMessage } from "./ChatMessage";
@@ -144,6 +145,13 @@ export function GameChat({
 
 				if (matchedDilemma) {
 					console.log(`[HybridEngine] Interceptado: ${matchedDilemma.id}`);
+
+					trackOdsEvent({
+						ods_target: "ODS_10",
+						action_type: "dilemma_intercepted",
+						location_context: matchedDilemma.id,
+						metadata: { user_input: text },
+					});
 
 					const narrativeThought = getInnerMonologue(
 						matchedDilemma.title,

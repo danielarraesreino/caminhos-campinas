@@ -3,7 +3,6 @@
 import {
 	ArrowRight,
 	BookOpen,
-	Github,
 	MapPin,
 	Newspaper,
 	Play,
@@ -13,6 +12,7 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { POPULACAO_CENSO_2024, VAGAS_ACOLHIMENTO } from "@/data/census-reality";
 import { STORY_ARCS } from "@/data/story-arcs";
 
 /**
@@ -107,21 +107,97 @@ export function LandingPage() {
 						<p className="text-red-400 font-black text-2xl">
 							A Invisibilidade é uma Escolha Política.
 						</p>
+						{/* Números vindos da fonte única (census-reality.ts): o hero era o
+						    principal ponto onde o site dizia 1.300 enquanto o resto dizia
+						    1.557. */}
 						<p className="text-slate-200">
-							<span className="font-bold">1.300 vidas</span>,
-							<span className="font-bold"> 362 vagas</span> e uma cidade repleta
-							de <span className="text-red-400">barreiras invisíveis</span>.
+							<span className="font-bold">{POPULACAO_CENSO_2024} vidas</span>,
+							<span className="font-bold"> {VAGAS_ACOLHIMENTO} vagas</span> e
+							uma cidade repleta de{" "}
+							<span className="text-red-400">barreiras invisíveis</span>.
 						</p>
 						<p className="text-slate-300">
 							Não somos apenas um mapa; somos uma{" "}
 							<strong className="text-white">
 								ferramenta de reconhecimento territorial
 							</strong>{" "}
-							que transforma estatísticas em ação direta.
+							que transforma estatísticas breves em{" "}
+							<span className="text-orange-400 font-bold">
+								dados qualitativos soberanos
+							</span>
+							.
 						</p>
 					</div>
 				</div>
 			</header>
+
+			{/* NOVO: DESTAQUE ENORME - SUA VOZ É O NOSSO CAMINHO */}
+			<section className="relative z-10 container mx-auto px-4 py-8">
+				<div className="max-w-6xl mx-auto">
+					<div className="relative overflow-hidden bg-gradient-to-r from-orange-600 via-red-600 to-amber-600 rounded-[3rem] p-1 shadow-[0_0_50px_rgba(234,88,12,0.3)] group">
+						<div className="bg-zinc-950 rounded-[2.8rem] p-8 md:p-12 flex flex-col md:flex-row items-center gap-12 relative overflow-hidden">
+							{/* Background Decoration */}
+							<div className="absolute -bottom-24 -right-24 w-96 h-96 bg-orange-600/10 rounded-full blur-[100px] group-hover:bg-orange-600/20 transition-all duration-700" />
+
+							<div className="flex-1 space-y-8 relative z-10">
+								<div className="inline-flex items-center gap-2 px-4 py-2 bg-orange-500/10 border border-orange-500/30 rounded-full text-orange-400 text-xs font-black uppercase tracking-[0.2em]">
+									<span className="w-2 h-2 bg-orange-500 rounded-full animate-ping" />
+									Chamado Urgente
+								</div>
+
+								<h2 className="text-4xl md:text-6xl font-black uppercase tracking-tighter leading-[0.9]">
+									Sua Voz é o <br />
+									<span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-amber-300">
+										Nosso Caminho.
+									</span>
+								</h2>
+
+								<p className="text-slate-300 text-lg md:text-xl leading-relaxed max-w-2xl font-medium">
+									Se você vive ou já viveu nas ruas de Campinas,{" "}
+									<span className="text-white font-bold">
+										o seu dilema é o dado mais valioso que temos.
+									</span>{" "}
+									Não queremos apenas números, queremos a verdade das suas
+									escolhas.
+								</p>
+
+								<div className="flex flex-wrap gap-4">
+									<Link
+										href="/sugerir"
+										className="px-8 py-5 bg-orange-600 hover:bg-orange-500 text-white rounded-2xl font-black uppercase tracking-widest text-sm transition-all hover:scale-105 hover:shadow-[0_0_30px_rgba(234,88,12,0.5)] flex items-center gap-3"
+									>
+										Enviar meu Dilema <ArrowRight size={20} />
+									</Link>
+									<div className="flex items-center gap-4 px-6 py-4 bg-zinc-900/50 border border-zinc-800 rounded-2xl text-[10px] font-bold uppercase tracking-widest text-zinc-400">
+										<p>
+											Alimenta o <br /> Realismo do Jogo
+										</p>
+										<div className="h-8 w-px bg-zinc-800" />
+										<p>
+											Gera Dados <br /> para Captação
+										</p>
+									</div>
+								</div>
+							</div>
+
+							<div className="w-full md:w-80 space-y-4 relative z-10">
+								<div className="bg-orange-500/5 border border-orange-500/20 rounded-[2rem] p-6 space-y-4 backdrop-blur-sm">
+									<div className="text-4xl font-black text-orange-400">92%</div>
+									<p className="text-sm font-bold text-zinc-300 uppercase tracking-tight">
+										Dos dilemas atuais vieram de relatos diretos da Pop Rua.
+									</p>
+									<div className="h-1.5 w-full bg-zinc-800 rounded-full overflow-hidden">
+										<div className="h-full bg-orange-500 w-[92%]" />
+									</div>
+								</div>
+								<p className="text-[10px] text-zinc-500 text-center font-mono uppercase tracking-widest">
+									Transparência Radical & Soberania Narrativa
+								</p>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
 
 			{/* SPOTLIGHT SECTION - Novo Portfólio de Conteúdo */}
 			<section className="relative z-10 container mx-auto px-4 py-12 -mt-10">
@@ -210,6 +286,17 @@ export function LandingPage() {
 									</div>
 								</div>
 								<div className="text-center border-l border-zinc-800 pl-4">
+									<div
+										className="text-2xl font-black text-orange-400 leading-none"
+										id="stats-dilemmas"
+									>
+										+450
+									</div>
+									<div className="text-[10px] uppercase text-zinc-500 font-bold">
+										Dilemas
+									</div>
+								</div>
+								<div className="text-center border-l border-zinc-800 pl-4">
 									<div className="text-2xl font-black text-blue-400 leading-none">
 										82%
 									</div>
@@ -261,10 +348,11 @@ export function LandingPage() {
 									onClick={() =>
 										setSelectedArc(selectedArc === arc.id ? null : arc.id)
 									}
-									className={`group relative p-5 bg-gradient-to-br from-slate-900/80 to-black border-2 rounded-xl hover:scale-[1.02] transition-all text-left ${selectedArc === arc.id
+									className={`group relative p-5 bg-gradient-to-br from-slate-900/80 to-black border-2 rounded-xl hover:scale-[1.02] transition-all text-left ${
+										selectedArc === arc.id
 											? "border-blue-500 shadow-[0_0_30px_rgba(59,130,246,0.3)]"
 											: "border-slate-800 hover:border-slate-600"
-										}`}
+									}`}
 								>
 									{selectedArc === arc.id && (
 										<div className="absolute -top-2 -right-2 w-6 h-6 bg-blue-500 rounded-full flex items-center justify-center text-white text-xs font-bold border-2 border-black">
@@ -274,8 +362,9 @@ export function LandingPage() {
 
 									<div className="space-y-3">
 										<h3
-											className={`text-lg font-black uppercase tracking-tight ${selectedArc === arc.id ? "text-blue-400" : "text-white"
-												}`}
+											className={`text-lg font-black uppercase tracking-tight ${
+												selectedArc === arc.id ? "text-blue-400" : "text-white"
+											}`}
 										>
 											{arc.name}
 										</h3>
@@ -389,7 +478,8 @@ export function LandingPage() {
 					</div>
 
 					<p className="text-center text-slate-400 text-sm">
-						🔒 Telemetria 100% anônima • Processamento local • Zero rastreamento
+						🔒 Telemetria 100% anônima • Processamento local • Transparência
+						LGPD
 					</p>
 				</div>
 			</section>
@@ -547,89 +637,10 @@ export function LandingPage() {
 				</div>
 			</section>
 
-			{/* Footer - Dados Soberanos */}
-			<footer className="relative z-10 border-t border-zinc-900 py-16 bg-black">
-				<div className="container mx-auto px-4">
-					<div className="max-w-4xl mx-auto space-y-12">
-						<div className="grid md:grid-cols-3 gap-12 text-sm">
-							<div className="space-y-4">
-								<h4 className="font-black uppercase tracking-widest text-xs text-zinc-400">
-									Dados Soberanos
-								</h4>
-								<p className="text-zinc-300 leading-relaxed font-medium">
-									Baseado no Censo Pop Rua 2024 e no Decreto Federal 7.053/2009.
-									Auditoria cidadã em tempo real integrada ao Wikidata.
-								</p>
-							</div>
-							<div className="space-y-4">
-								<h4 className="font-black uppercase tracking-widest text-xs text-zinc-400">
-									Território / DDD 019
-								</h4>
-								<p className="text-zinc-300 leading-relaxed font-medium">
-									Focado na realidade socioterritorial da Região Metropolitana
-									de Campinas. Uma cidade de 1.2M de habitantes.
-								</p>
-							</div>
-							<div className="space-y-4">
-								<h4 className="font-black uppercase tracking-widest text-xs text-zinc-400">
-									Soberania Tecnológica
-								</h4>
-								<p className="text-zinc-300 leading-relaxed font-medium">
-									Código Aberto, Offline-first e Zero Rastreamento. A tecnologia
-									como instrumento de emancipação coletiva.
-								</p>
-							</div>
-						</div>
-
-						<div className="flex flex-wrap gap-x-8 gap-y-4 justify-center text-[10px] font-black uppercase tracking-[0.25em] text-zinc-400 border-y border-zinc-900 py-8">
-							<Link
-								href="/sobre"
-								className="hover:text-white transition-colors"
-							>
-								Institucional
-							</Link>
-							<Link
-								href="/parcerias"
-								className="hover:text-white transition-colors"
-							>
-								ESG & Parcerias
-							</Link>
-							<Link
-								href="/curso"
-								className="hover:text-white transition-colors"
-							>
-								Formação
-							</Link>
-							<Link
-								href="/transparencia"
-								className="hover:text-white transition-colors"
-							>
-								Transparência
-							</Link>
-						</div>
-
-						<div className="text-center space-y-2">
-							<p className="text-zinc-500 text-xs">
-								Desenvolvido por{" "}
-								<a
-									href="https://github.com/danielarraesreino"
-									target="_blank"
-									rel="noopener noreferrer"
-									className="text-white hover:text-blue-400 inline-flex items-center gap-1 font-bold"
-								>
-									Daniel (Japa/Oclinhos) <Github size={14} />
-								</a>
-							</p>
-							<p className="text-zinc-600 text-[10px] uppercase tracking-widest font-black">
-								Vibe Coding ⚡ Inovação Social
-							</p>
-							<p className="text-zinc-600 text-[10px] italic">
-								"Informar é o primeiro passo para a libertação."
-							</p>
-						</div>
-					</div>
-				</div>
-			</footer>
+			{/* Sem rodapé próprio aqui de propósito: a LandingPage é renderizada
+			    dentro do ClientLayoutWrapper, que já monta o <Footer /> compartilhado.
+			    O rodapé duplicado que existia neste ponto empilhava dois rodapés na
+			    home, com ano e citação diferentes do rodapé oficial. */}
 		</div>
 	);
 }

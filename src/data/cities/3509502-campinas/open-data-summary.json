@@ -1,0 +1,47 @@
+{
+	"codigo_ibge": "3509502",
+	"codigo_ibge_6": "350950",
+	"nome": "Campinas",
+	"uf": "SP",
+	"population_general_2022": 1139047,
+	"generated_at": "2026-12-06T03:56:44.003360+00:00",
+	"raw_snapshot_sha256": "c9e5368ebad2ed4c85be52d02c1b901f65b5e27730be48d888c4e77553c6903c",
+	"counts": {
+		"total_services_and_oscs": 5480,
+		"cnes_total": 43,
+		"caps": 15,
+		"ubs": 20,
+		"upa": 8,
+		"oscs_ipea": 5437
+	},
+	"sources_status": {
+		"ibge_localidades": {
+			"ok": true,
+			"source_url": "https://servicodados.ibge.gov.br/api/v1/localidades/municipios/3509502"
+		},
+		"ibge_sidra_2022": {
+			"ok": true,
+			"source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/9514/periodos/2022/variaveis/93?localidades=N6[3509502]"
+		},
+		"cnes_tipo_70": {
+			"ok": true,
+			"records": 15,
+			"source_url": "https://apidadosabertos.saude.gov.br/cnes/estabelecimentos?codigo_municipio=350950&codigo_tipo_unidade=70&limit=50"
+		},
+		"cnes_tipo_02": {
+			"ok": true,
+			"records": 20,
+			"source_url": "https://apidadosabertos.saude.gov.br/cnes/estabelecimentos?codigo_municipio=350950&codigo_tipo_unidade=02&limit=50"
+		},
+		"cnes_tipo_73": {
+			"ok": true,
+			"records": 8,
+			"source_url": "https://apidadosabertos.saude.gov.br/cnes/estabelecimentos?codigo_municipio=350950&codigo_tipo_unidade=73&limit=50"
+		},
+		"mapa_oscs_ipea": {
+			"ok": true,
+			"records": 5437,
+			"source_url": "https://mapaosc.ipea.gov.br/api/api/geo/oscs/municipio/3509502"
+		}
+	}
+}

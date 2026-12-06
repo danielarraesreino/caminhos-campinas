@@ -92,7 +92,7 @@ export default function TransparenciaPage() {
 					<div className="relative pt-6 pb-2">
 						<div className="flex mb-2 items-center justify-between">
 							<div>
-								<span className="text-xs font-semibold inline-block py-1 px-2 uppercase rounded-full text-emerald-600 bg-emerald-200">
+								<span className="text-xs font-semibold inline-block py-1 px-2 uppercase rounded-full text-emerald-800 bg-emerald-200">
 									Progresso (
 									{Math.round(
 										(FINANCIAL_DATA.fundraising.current /
@@ -291,7 +291,7 @@ export default function TransparenciaPage() {
 														<span className="text-slate-300">
 															{expense.description}
 														</span>
-														<span className="text-xs text-slate-500 bg-slate-900 px-2 py-0.5 rounded border border-slate-800">
+														<span className="text-xs text-slate-400 bg-slate-900 px-2 py-0.5 rounded border border-slate-800">
 															{expense.category}
 														</span>
 													</div>
