@@ -1,11 +1,18 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import {
+	type ProceduralSfxKind,
+	playProceduralSfx,
+} from "@/services/SoundEngine";
 
-// Global Audio State (Module Level) for Singleton behavior across component unmounts
+// Global Audio State (Module Level) shared across every hook consumer
 let globalAmbience: HTMLAudioElement | null = null;
-let globalVolume = 0.5;
-let fadeInterval: NodeJS.Timeout | null = null;
+let globalCurrentTrack: string | null = null;
+let globalVolume = 0.18;
+let globalInitialized = false;
+let gestureListenersAttached = false;
+let fadeInterval: ReturnType<typeof setInterval> | null = null;
 
 const FADE_STEP_MS = 50;
 const DEFAULT_FADE_DURATION = 1000;
@@ -19,41 +26,72 @@ interface AudioSystemCallbacks {
 	isPlaying: boolean;
 }
 
-// Track Mapping
-const TRACK_MAP: Record<string, string> = {
-	// Existentes
-	rain_heavy: "rain_heavy",
-	chuva: "rain_heavy",
-	traffic: "traffic",
-	transito: "traffic",
-	click: "click",
-	clique: "click",
+const PROCEDURAL_SFX_KINDS = new Set<ProceduralSfxKind>([
+	"click",
+	"positive",
+	"negative",
+	"radio",
+	"heartbeat",
+	"dice",
+]);
 
-	// NOVOS - Atmosfera Narrativa (com fallbacks)
-	heartbeat: "rain_heavy",
-	phone_ring: "click",
-	bureaucracy: "traffic",
-	street_noise: "traffic",
-	despair: "rain_heavy",
+// Track Mapping com extensão real (paisagem sonora suave < 8% agudos)
+const TRACK_MAP: Record<string, string> = {
+	rain_heavy: "/sounds/rain_soft.mp3",
+	rain_soft: "/sounds/rain_soft.mp3",
+	chuva: "/sounds/rain_soft.mp3",
+	city_day: "/sounds/city_day.mp3",
+	traffic: "/sounds/city_day.mp3",
+	transito: "/sounds/city_day.mp3",
+	city_night: "/sounds/city_night.mp3",
+	heartbeat: "/sounds/heartbeat_soft.mp3",
+	heartbeat_soft: "/sounds/heartbeat_soft.mp3",
+	click: "/sounds/click.wav",
+	clique: "/sounds/click.wav",
+	phone_ring: "/sounds/click.wav",
+	bureaucracy: "/sounds/city_day.mp3",
+	street_noise: "/sounds/city_day.mp3",
+	despair: "/sounds/city_night.mp3",
 };
 
+function resolveSoundPath(trackId: string): string {
+	const mapped = TRACK_MAP[trackId];
+	if (mapped) return mapped;
+	if (trackId.startsWith("/")) return trackId;
+	if (/\.(mp3|wav|ogg|m4a)$/i.test(trackId)) return `/sounds/${trackId}`;
+	return `/sounds/${trackId}.mp3`;
+}
+
 export function useAudioSystem(): AudioSystemCallbacks {
-	// [FIX] Use Refs for internal tracking to stay out of render cycle
-	const currentAmbienceRef = useRef<string | null>(null);
-	// We still use some state for UI reactivity if needed, but carefully
-	const [isPlaying, setIsPlaying] = useState(false);
-	const [isInitialized, setIsInitialized] = useState(false);
+	const [isPlaying, setIsPlaying] = useState(
+		Boolean(globalAmbience && !globalAmbience.paused),
+	);
 
 	const initAudio = useCallback(() => {
-		if (isInitialized) return;
-		setIsInitialized(true);
-	}, [isInitialized]);
+		globalInitialized = true;
+	}, []);
+
+	useEffect(() => {
+		if (typeof window === "undefined" || gestureListenersAttached) return;
+		gestureListenersAttached = true;
+
+		const unlock = () => {
+			globalInitialized = true;
+			if (globalAmbience?.paused && globalCurrentTrack) {
+				globalAmbience.play().catch(() => {});
+			}
+		};
+
+		window.addEventListener("pointerdown", unlock, {
+			once: true,
+			passive: true,
+		});
+		window.addEventListener("keydown", unlock, { once: true, passive: true });
+	}, []);
 
 	const stopAmbience = useCallback((options?: { fade?: boolean }) => {
-		currentAmbienceRef.current = null;
-
-		// Guard: Only update state if it changes
-		setIsPlaying((prev) => (prev ? false : prev));
+		globalCurrentTrack = null;
+		setIsPlaying(false);
 
 		if (!globalAmbience) return;
 
@@ -82,29 +120,30 @@ export function useAudioSystem(): AudioSystemCallbacks {
 
 	const playAmbience = useCallback(
 		(trackId: string, options?: { fade?: boolean }) => {
-			if (!isInitialized) return;
+			if (!globalInitialized) {
+				globalInitialized = true;
+			}
+			if (
+				typeof localStorage !== "undefined" &&
+				localStorage.getItem("caminhos_audio_muted") === "true"
+			) {
+				return;
+			}
 
-			// [FIX] Guard: Block duplicate calls for same track
-			if (currentAmbienceRef.current === trackId) {
-				// Ensure global matches reality (recovery)
+			if (globalCurrentTrack === trackId) {
 				if (globalAmbience && !globalAmbience.paused) return;
 			}
 
-			currentAmbienceRef.current = trackId;
-			setIsPlaying((prev) => (!prev ? true : prev));
+			globalCurrentTrack = trackId;
+			setIsPlaying(true);
 
-			const mappedId = TRACK_MAP[trackId] || trackId;
-			const src = `/sounds/${mappedId}.wav`;
+			const src = resolveSoundPath(trackId);
 
-			// Check actual audio element
 			if (globalAmbience?.src.endsWith(src) && !globalAmbience.paused) {
 				return;
 			}
 
-			// Stop previous
 			if (globalAmbience) {
-				// Instant stop of previous if switching, or let stopAmbience handle it?
-				// To force switch, we stop current logic.
 				if (fadeInterval) clearInterval(fadeInterval);
 				globalAmbience.pause();
 			}
@@ -140,13 +179,24 @@ export function useAudioSystem(): AudioSystemCallbacks {
 				console.warn("Audio play runtime error:", err);
 			}
 		},
-		[isInitialized],
+		[],
 	);
 
 	const playSfx = useCallback((trackId: string) => {
+		globalInitialized = true;
+		const normalized = trackId === "clique" ? "click" : trackId;
+
+		if (PROCEDURAL_SFX_KINDS.has(normalized as ProceduralSfxKind)) {
+			const played = playProceduralSfx(
+				normalized as ProceduralSfxKind,
+				Math.max(0.2, globalVolume),
+			);
+			if (played) return;
+		}
+
 		try {
-			const mappedId = TRACK_MAP[trackId] || trackId;
-			const audio = new Audio(`/sounds/${mappedId}.wav`);
+			const src = resolveSoundPath(trackId);
+			const audio = new Audio(src);
 			audio.volume = globalVolume;
 			audio
 				.play()

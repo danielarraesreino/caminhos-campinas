@@ -168,7 +168,10 @@ export type GameAction =
 	| { type: "SET_STATE"; payload: GameState }
 	| { type: "MODIFY_STAT"; payload: { stat: keyof GameState; amount: number } }
 	| { type: "ADD_MONEY"; payload: number }
-	| { type: "ADVANCE_TIME"; payload: number }
+	| {
+			type: "ADVANCE_TIME";
+			payload: number | { hours: number; force?: boolean };
+	  }
 	| { type: "RESOLVE_DILEMMA"; payload: string }
 	| { type: "SET_ACTIVE_DILEMMA"; payload: string | null }
 	| { type: "SET_AT_SHELTER"; payload: boolean }

@@ -59,6 +59,29 @@ Estatística do IBGE. Sem nome no jornal, sem túmulo, sem notícia.
 		};
 	}
 
+	if (state.day >= 4) {
+		const tier =
+			state.dignity >= 55 && state.health >= 55
+				? "Autonomia em Construção"
+				: state.dignity >= 30
+					? "Sobrevivência Resiliente"
+					: "Resistência no Limite";
+
+		return {
+			isGameOver: true,
+			reason: "DESAFIO_72H_CONCLUIDO",
+			narrative: `${playerName} atravessou 72 horas na rua (${tier}).
+
+Em Campinas, o Censo FEAC 2024 registrou 1.557 pessoas em situação de rua e apenas 23,3% de cobertura estimada de acolhimento — cada turno exige escolhas reais sob pressão.`,
+			statistics: {
+				daysSurvived: 3,
+				moneyEarned: state.money,
+				dignityFinal: state.dignity,
+				socialStigmaFinal: state.socialStigma,
+			},
+		};
+	}
+
 	return {
 		isGameOver: false,
 		reason: "",

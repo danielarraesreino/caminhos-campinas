@@ -21,10 +21,14 @@ Fluxo oficial para gerar peças multimídia (podcast, vídeo, slides, infográfi
    - Áudio/podcast, vídeo explicativo curto, slides PDF, infográfico e mapa mental.
    - Fazer **revisão humana do coordenador** (e revisão técnica em módulos de saúde/redução de danos).
    - **Regra permanente (06/12/2026 — Zero logo NotebookLM):** para todos os módulos futuros a partir do **Módulo 2**, o pipeline executa automaticamente `scripts/fabrica_formacao/remover_logo_notebooklm.py` logo após o download para remover a marca d'água/logo do NotebookLM de vídeos (`.mp4`), infográficos (`.png`) e slides (`.pdf`). O piloto **Módulo 1** (`o-estar-na-rua`) é mantido intacto com trava de proteção explícita.
+   - **Compressão automática de mídias (`otimizar_midias.py`):** após remover o selo, módulos futuros passam automaticamente por compressão focada em slides/voz (`ffmpeg -tune stillimage -r 12 -crf 30` + AAC mono `56k` no `.mp4`, podcast `.m4a` em AAC mono `48k` e slides `.pdf` recomprimidos em `q=82` quando reduz tamanho) antes da entrega. Use `--skip-optimize` apenas se precisar desativar pontualmente.
 5. **Auditar codecs/duração (`ffprobe`) e gerar manifesto:**
    ```bash
    python3 scripts/fabrica_formacao/gerar_catalogo_midias.py \
      --media-dir public/formacao-midias \
      --output scripts/fabrica_formacao/midias_manifest.json
    ```
-6. Atualizar `midias` do módulo correspondente em `src/data/formacaoCatalog.ts` com `statusMidia: "disponivel"` somente após revisão aprovada.
+6. **Hospedagem oficial das mídias (Cloudflare R2 via `rclone`):**
+   - Mídias otimizadas NÃO vão para o Git nem para `public/` na Vercel — sobem para o Cloudflare R2 via `python3 scripts/fabrica_formacao/publicar_r2.py --remote r2_caminhos:caminhos-brasil-midias`.
+   - Configurar `NEXT_PUBLIC_R2_MEDIA_URL` na Vercel apontando para o domínio público do bucket R2 (o `ModuloPlayer.tsx` resolve automaticamente via `resolveFormacaoMediaUrl`).
+7. Atualizar `midias` do módulo correspondente em `src/data/formacaoCatalog.ts` com `statusMidia: "disponivel"` somente após revisão aprovada.

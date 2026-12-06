@@ -200,6 +200,10 @@ export class DilemmaManager {
 			}
 
 			// Check Trigger
+			if (!this.matchesTrigger(dilemma, state)) {
+				continue;
+			}
+
 			candidates.push(this.applyDynamicModifiers(dilemma, avatar || null));
 		}
 
@@ -220,7 +224,7 @@ export class DilemmaManager {
 		// 3.1 Priority: Active Narrative Chains
 		// If a candidate is a CHAIN_STEP, it effectively "belongs" to the user's current timeline.
 		const chainCandidate = candidates.find(
-			(d) => d.trigger.type === "CHAIN_STEP",
+			(d) => d.trigger?.type === "CHAIN_STEP",
 		);
 		if (chainCandidate) {
 			console.log(`[Director] Prioritizing Chain: ${chainCandidate.id} `);
@@ -475,11 +479,131 @@ export class DilemmaManager {
 
 		// 3. Flag Check
 		if (dilemma.conditions.requiredFlag) {
-			const hasFlag = this.resolvedIds.has(dilemma.conditions.requiredFlag);
+			const { requiredFlag } = dilemma.conditions;
+			const hasFlag =
+				Boolean(state.flags?.[requiredFlag]) ||
+				this.resolvedIds.has(requiredFlag);
 			if (!hasFlag) return false;
 		}
 
 		return true;
+	}
+
+	private matchesTrigger(
+		dilemma: Dilemma,
+		state: Partial<GameState> & {
+			userPosition: [number, number] | null;
+			timeInLocation: number;
+		},
+	): boolean {
+		const trigger = dilemma.trigger as
+			| (Dilemma["trigger"] & {
+					location_trigger?: { lat: number; lng: number; radius: number };
+			  })
+			| undefined;
+
+		if (!trigger) {
+			return Math.random() < 0.15;
+		}
+
+		const triggerType = trigger.type as string;
+
+		switch (triggerType) {
+			case "CHAIN":
+				// Encadeamentos puros só disparam via nextDilemmaId de outro dilema
+				return false;
+
+			case "CHAIN_STEP":
+				if (!trigger.prev_id) return false;
+				return this.resolvedIds.has(trigger.prev_id);
+
+			case "HUNGER_LOW":
+				return (state.hunger ?? 100) <= Number(trigger.value ?? 25);
+
+			case "HYGIENE_LOW":
+				return (state.hygiene ?? 100) <= Number(trigger.value ?? 30);
+
+			case "SOCIAL_STIGMA_HIGH":
+				return (state.socialStigma ?? 0) >= Number(trigger.value ?? 75);
+
+			case "TIME_SPECIFIC": {
+				const targetHour = Number(trigger.value);
+				if (Number.isNaN(targetHour)) return false;
+				const currentHour = (((state.time ?? 8) % 24) + 24) % 24;
+				const normalizedTarget = ((targetHour % 24) + 24) % 24;
+				const diff = Math.abs(currentHour - normalizedTarget);
+				return Math.min(diff, 24 - diff) <= 1.5;
+			}
+
+			case "TIME":
+				return (state.day ?? 1) >= Number(trigger.value ?? 1);
+
+			case "START_SCENARIO":
+				return (
+					(state.day ?? 1) === 1 &&
+					Math.random() <= Number(trigger.value ?? 0.25)
+				);
+
+			case "STORYLINE_START":
+				if (trigger.value === "PERFIL_NEGRO") {
+					return (
+						state.avatar?.ethnicity === "preto" ||
+						state.avatar?.ethnicity === "pardo"
+					);
+				}
+				return true;
+
+			case "LOCATION_IDLE":
+				return (state.timeInLocation ?? 0) >= Number(trigger.value ?? 2);
+
+			case "LOCATION": {
+				const loc = dilemma.location_trigger ?? trigger.location_trigger;
+				if (!state.userPosition) return false;
+				if (loc) {
+					const distKm = this.calculateDistance(
+						state.userPosition[0],
+						state.userPosition[1],
+						loc.lat,
+						loc.lng,
+					);
+					return distKm <= (loc.radius ?? 500) / 1000;
+				}
+				return true;
+			}
+
+			case "STATUS": {
+				if (trigger.condition) {
+					return this.checkConditionExpression(trigger.condition, state);
+				}
+				if (trigger.attribute) {
+					const attrVal = Number(
+						(state as Record<string, unknown>)[trigger.attribute] ?? 100,
+					);
+					return attrVal <= Number(trigger.value ?? 50);
+				}
+				if (trigger.statusCondition) {
+					return Object.entries(trigger.statusCondition).every(
+						([key, limit]) => {
+							const currentVal =
+								key === "temperature"
+									? (state.weather?.temperature ?? 25)
+									: Number((state as Record<string, unknown>)[key] ?? 100);
+							return currentVal <= Number(limit);
+						},
+					);
+				}
+				return false;
+			}
+
+			case "RANDOM": {
+				const prob = Number(trigger.value ?? 0.25);
+				if (!Number.isFinite(prob)) return true;
+				return prob >= 1 ? true : Math.random() < prob;
+			}
+
+			default:
+				return true;
+		}
 	}
 
 	private getDilemmaById(id: string): Dilemma | null {

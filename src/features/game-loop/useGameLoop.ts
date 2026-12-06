@@ -192,52 +192,94 @@ export function useGameLoop() {
 		}
 	}, [phoneBattery, activeBuffs, addBuff, removeBuff]);
 
+	const loopStateRef = useRef({
+		dignity,
+		workTool,
+		inventory,
+		activeBuffs,
+		weather,
+		isAtShelter,
+		pdu,
+		allostaticLoad,
+		flags,
+		avatar,
+		socialStigma,
+		checkBattery,
+		modifyStat,
+		advanceTime,
+		setWorkTool,
+		triggerImpact,
+		triggerWarning,
+	});
+	loopStateRef.current = {
+		dignity,
+		workTool,
+		inventory,
+		activeBuffs,
+		weather,
+		isAtShelter,
+		pdu,
+		allostaticLoad,
+		flags,
+		avatar,
+		socialStigma,
+		checkBattery,
+		modifyStat,
+		advanceTime,
+		setWorkTool,
+		triggerImpact,
+		triggerWarning,
+	};
+
+	const hasAvatar = Boolean(avatar);
+
 	useEffect(() => {
 		// 🛡️ Guard: Wait for ecosystem and avatar
-		if (!hasHydrated || isPaused || !avatar) return;
+		if (!hasHydrated || isPaused || !hasAvatar) return;
 
 		const interval = setInterval(
 			() => {
+				const cur = loopStateRef.current;
 				let hngDecay = 2;
 				let hygDecay = 1;
 				let enrDecay = 1;
-				let snyDecay = 0.5 * getSanityDecayMultiplier(socialStigma);
+				let snyDecay = 0.5 * getSanityDecayMultiplier(cur.socialStigma);
 
 				// [PDU MODE] Reduce decay when in PDU program (mode acolhido)
-				if (pdu.isActive) {
+				if (cur.pdu.isActive) {
 					hngDecay *= 0.5;
 					hygDecay *= 0.5;
 					console.log("[GameLoop] PDU ativo - decaimento reduzido em 50%");
 				}
 
-				if (avatar) {
-					if (avatar.ageRange === "jovem") hngDecay += 0.1;
-					if (avatar.ageRange === "idoso") enrDecay += 0.1;
-					if (avatar.timeOnStreet === "recente") snyDecay += 0.1;
-					if (avatar.timeOnStreet === "veterano") {
+				if (cur.avatar) {
+					if (cur.avatar.ageRange === "jovem") hngDecay += 0.1;
+					if (cur.avatar.ageRange === "idoso") enrDecay += 0.1;
+					if (cur.avatar.timeOnStreet === "recente") snyDecay += 0.1;
+					if (cur.avatar.timeOnStreet === "veterano") {
 						snyDecay = Math.max(0, snyDecay - 0.2);
-						modifyStat("health", -0.2);
+						cur.modifyStat("health", -0.2);
 					}
 
-					const totalWeight = inventory.reduce(
+					const totalWeight = cur.inventory.reduce(
 						(acc: number, i: { weight: number }) => acc + i.weight,
 						0,
 					);
-					if (totalWeight > 10 && workTool.type !== "CARRINHO_RECICLAGEM")
+					if (totalWeight > 10 && cur.workTool.type !== "CARRINHO_RECICLAGEM")
 						enrDecay += 0.3;
 
-					if (activeBuffs.includes("DESMOTIVADO")) {
+					if (cur.activeBuffs.includes("DESMOTIVADO")) {
 						enrDecay *= 2.0;
 					}
 
 					const weatherEffects = WeatherSystem.applyWeatherEffects(
-						weather,
-						isAtShelter,
-						inventory,
+						cur.weather,
+						cur.isAtShelter,
+						cur.inventory,
 					);
 					snyDecay += weatherEffects.sanityDrain;
 					hngDecay += weatherEffects.healthDrain * 0.5; // Example mapping
-					modifyStat("health", -weatherEffects.healthDrain);
+					cur.modifyStat("health", -weatherEffects.healthDrain);
 					enrDecay += weatherEffects.energyDrain;
 
 					// [DEMO_MODE] Reduce sanity decay
@@ -245,73 +287,53 @@ export function useGameLoop() {
 						snyDecay *= 0.5;
 					}
 
-					if (flags.tem_cachorro) {
+					if (cur.flags.tem_cachorro) {
 						snyDecay *= 0.6; // Reduces passive Sanity decay by 40%
 						hngDecay *= 1.3; // Increases Hunger decay by 30%
 					}
 
 					// Allostatic Load multiplies stat decay
-					const allostaticMultiplier = 1 + allostaticLoad / 100;
+					const allostaticMultiplier = 1 + cur.allostaticLoad / 100;
 					hngDecay *= allostaticMultiplier;
 					hygDecay *= allostaticMultiplier;
 					enrDecay *= allostaticMultiplier;
 					snyDecay *= allostaticMultiplier;
 
-					modifyStat("hunger", -hngDecay);
-					modifyStat("hygiene", -hygDecay);
-					modifyStat("energy", -enrDecay);
-					modifyStat("sanity", -snyDecay);
-					modifyStat("phoneBattery", -5);
+					cur.modifyStat("hunger", -hngDecay);
+					cur.modifyStat("hygiene", -hygDecay);
+					cur.modifyStat("energy", -enrDecay);
+					cur.modifyStat("sanity", -snyDecay);
+					cur.modifyStat("phoneBattery", -5);
 
 					// Haptic Feedback for critical decay
-					if (snyDecay > 1 || hngDecay > 3) triggerWarning();
+					if (snyDecay > 1 || hngDecay > 3) cur.triggerWarning();
 
-					const rand = processRandomEvents({ dignity, workTool });
+					const rand = processRandomEvents({
+						dignity: cur.dignity,
+						workTool: cur.workTool,
+					});
 					if (rand) {
-						if (rand.workTool) setWorkTool(rand.workTool);
+						if (rand.workTool) cur.setWorkTool(rand.workTool);
 						if (rand.dignity) {
-							modifyStat("dignity", rand.dignity - dignity);
-							triggerImpact(); // Bad event
+							cur.modifyStat("dignity", rand.dignity - cur.dignity);
+							cur.triggerImpact(); // Bad event
 						}
 					}
 
-					checkBattery();
-					advanceTime(1);
+					cur.checkBattery();
+					cur.advanceTime(1);
 				}
 			},
-			DEMO_MODE ? 30000 : 10000,
-		); // 30s for Demo
+			DEMO_MODE ? 60000 : 45000,
+		); // 45s para manter ritmo tático sem atropelar leitura
 		return () => clearInterval(interval);
-	}, [
-		socialStigma,
-		isPaused,
-		modifyStat,
-		advanceTime,
-		avatar,
-		inventory,
-		workTool,
-		weather,
-		isAtShelter,
-		dignity,
-		checkBattery,
-		setWorkTool,
-		activeBuffs.includes,
-		hasHydrated,
-		triggerImpact,
-		triggerWarning,
-		pdu,
-		allostaticLoad,
-		flags.tem_cachorro,
-	]);
+	}, [hasHydrated, isPaused, hasAvatar]);
 
 	useEffect(() => {
+		if (!hasHydrated || !gameInitialized || !avatar) return;
+
 		// Run on mount or when time OR hydration status changes
-		// We only run the check if hydrated. If we weren't hydrated when the hour changed,
-		// we'll run it now because hasHydrated changed.
-		if (
-			hasHydrated &&
-			(lastHourRef.current === null || time !== lastHourRef.current)
-		) {
+		if (lastHourRef.current === null || time !== lastHourRef.current) {
 			console.log(
 				`[GameLoop] 🕒 Hour changed to ${time}. Triggering systemic event check.`,
 			);

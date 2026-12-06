@@ -1,6 +1,6 @@
 "use client";
 
-import { ExternalLink, MessageSquare, X } from "lucide-react";
+import { ExternalLink, MessageSquare, Sparkles, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, useTransition } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -28,6 +28,62 @@ interface DilemmaModalProps {
 	onClose: () => void;
 }
 
+interface StatBadge {
+	label: string;
+	positive: boolean;
+}
+
+const STAT_NAMES: Record<string, string> = {
+	hunger: "Fome",
+	energy: "Energia",
+	health: "Saúde",
+	sanity: "Sanidade",
+	dignity: "Dignidade",
+	hygiene: "Higiene",
+	socialStigma: "Estigma",
+	citizenship: "Cidadania",
+	knowledge: "Saberes",
+	security: "Segurança",
+};
+
+function formatEffectChips(
+	effectObj: Record<string, unknown> | undefined,
+	limit = 6,
+): StatBadge[] {
+	if (!effectObj) return [];
+	const chips: StatBadge[] = [];
+
+	const timeAdvance = effectObj.timeAdvance;
+	if (typeof timeAdvance === "number" && timeAdvance !== 0) {
+		chips.push({ label: `⏱ +${timeAdvance}h`, positive: true });
+	}
+
+	const money = effectObj.money;
+	if (typeof money === "number" && money !== 0) {
+		const sign = money > 0 ? "+" : "-";
+		chips.push({
+			label: `${sign}R$ ${Math.abs(money)
+				.toFixed(money % 1 === 0 ? 0 : 2)
+				.replace(".", ",")}`,
+			positive: money > 0,
+		});
+	}
+
+	for (const [key, val] of Object.entries(effectObj)) {
+		if (chips.length >= limit) break;
+		if (typeof val !== "number" || val === 0) continue;
+		const name = STAT_NAMES[key];
+		if (!name) continue;
+		const isInverse = key === "socialStigma";
+		chips.push({
+			label: `${val > 0 ? "+" : ""}${val} ${name}`,
+			positive: isInverse ? val < 0 : val > 0,
+		});
+	}
+
+	return chips.slice(0, limit);
+}
+
 export function DilemmaModal({
 	dilemma,
 	onResolve,
@@ -36,18 +92,24 @@ export function DilemmaModal({
 }: DilemmaModalProps & { onOpenChat?: () => void }) {
 	const [selectedOption, setSelectedOption] = useState<number | null>(null);
 	const [outcome, setOutcome] = useState<"success" | "failure" | null>(null);
+	const [isRollingRisk, setIsRollingRisk] = useState(false);
 	const [isPending, startTransition] = useTransition();
-	const { playAmbience, stopAmbience } = useAudioSystem();
+	const { playAmbience, stopAmbience, playSfx } = useAudioSystem();
 	const { triggerClick } = useHaptics();
 	const { trackDilemmaDecision } = useODSTracker();
 	const { auditResolution } = useImpactLogger();
+	const riskTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
 	// Narration Context
-	const { addToNarrationQueue, clearNarrationQueue, isNarrating } =
-		useNarration();
+	const {
+		addToNarrationQueue,
+		playAudioFile,
+		clearNarrationQueue,
+		isNarrating,
+	} = useNarration();
 
 	// A11y States
-	const [zoomLevel, setZoomLevel] = useState(1); // 1 = 100%, 1.2 = 120%
+	const [zoomLevel, setZoomLevel] = useState(1);
 
 	const currentOption = dilemma
 		? selectedOption !== null
@@ -55,37 +117,42 @@ export function DilemmaModal({
 			: null
 		: null;
 
+	const buildDilemmaSpeechLines = useCallback((d: Dilemma): string[] => {
+		return [d.title, d.description];
+	}, []);
+
+	useEffect(() => {
+		return () => {
+			if (riskTimerRef.current) {
+				clearTimeout(riskTimerRef.current);
+				riskTimerRef.current = null;
+			}
+		};
+	}, []);
+
 	const toggleSpeech = useCallback(() => {
 		if (isNarrating) {
 			clearNarrationQueue();
-		} else {
-			if (currentOption) {
-				const text =
-					outcome === "failure" && currentOption.consequence_failure
-						? currentOption.consequence_failure
-						: currentOption.consequence;
-				addToNarrationQueue(text);
-			} else if (dilemma) {
-				// Queue full sequence
-				addToNarrationQueue(dilemma.title);
-				addToNarrationQueue(dilemma.description);
-				if (dilemma.source_fact)
-					addToNarrationQueue(`Fato verificado: ${dilemma.source_fact}`);
-				if (dilemma.ods && dilemma.ods.length > 0) {
-					addToNarrationQueue(`Compromisso Global: ${dilemma.ods.join(", ")}`);
-				}
-				if (dilemma.legal_reference) {
-					addToNarrationQueue(
-						`Seu direito: ${dilemma.legal_reference.law}. ${dilemma.legal_reference.summary}`,
-					);
-				}
-			}
+		} else if (currentOption && !isRollingRisk) {
+			const text =
+				outcome === "failure" && currentOption.consequence_failure
+					? currentOption.consequence_failure
+					: currentOption.consequence;
+			addToNarrationQueue(text);
+		} else if (dilemma) {
+			playAudioFile(
+				`/audio/dilemas/${dilemma.id}.mp3`,
+				buildDilemmaSpeechLines(dilemma),
+			);
 		}
 	}, [
 		isNarrating,
 		clearNarrationQueue,
 		addToNarrationQueue,
+		playAudioFile,
+		buildDilemmaSpeechLines,
 		currentOption,
+		isRollingRisk,
 		outcome,
 		dilemma,
 	]);
@@ -94,35 +161,32 @@ export function DilemmaModal({
 		setZoomLevel((prev) => (prev >= 1.4 ? 1 : prev + 0.2));
 	};
 
-	// [NEW] Prevent infinite loop for auto-play
 	const hasAutoPlayedRef = useRef<string | null>(null);
 
-	// 🔊 AUDIO FIRST: Efeitos sonoros quando o dilema aparece
+	// 🔊 AUDIO FIRST: Efeitos sonoros e narração quando o dilema aparece
 	useEffect(() => {
 		if (dilemma && hasAutoPlayedRef.current !== dilemma.id) {
 			hasAutoPlayedRef.current = dilemma.id;
+			setSelectedOption(null);
+			setOutcome(null);
+			setIsRollingRisk(false);
+			if (riskTimerRef.current) {
+				clearTimeout(riskTimerRef.current);
+				riskTimerRef.current = null;
+			}
 
-			// Tocar ambiente específico do dilema se existir
+			playSfx("radio");
+
 			if (dilemma.audioId) {
 				playAmbience(dilemma.audioId);
 			}
 
-			// [NEW] Auto-play TTS sequence for the dilemma
 			const ttsTimer = setTimeout(() => {
-				clearNarrationQueue();
-				addToNarrationQueue(dilemma.title);
-				addToNarrationQueue(dilemma.description);
-				if (dilemma.source_fact)
-					addToNarrationQueue(`Fato verificado: ${dilemma.source_fact}`);
-				if (dilemma.ods && dilemma.ods.length > 0) {
-					addToNarrationQueue(`Compromisso Global: ${dilemma.ods.join(", ")}`);
-				}
-				if (dilemma.legal_reference) {
-					addToNarrationQueue(
-						`Seu direito: ${dilemma.legal_reference.law}. ${dilemma.legal_reference.summary}`,
-					);
-				}
-			}, 500);
+				playAudioFile(
+					`/audio/dilemas/${dilemma.id}.mp3`,
+					buildDilemmaSpeechLines(dilemma),
+				);
+			}, 350);
 
 			return () => {
 				clearTimeout(ttsTimer);
@@ -134,15 +198,17 @@ export function DilemmaModal({
 		}
 	}, [
 		dilemma,
+		playSfx,
 		playAmbience,
 		stopAmbience,
+		playAudioFile,
+		buildDilemmaSpeechLines,
 		clearNarrationQueue,
-		addToNarrationQueue,
 	]);
 
-	// [NEW] Auto-play TTS for Consequences (Outcome)
+	// Auto-play TTS for Consequences (Outcome)
 	useEffect(() => {
-		if (outcome && currentOption) {
+		if (outcome && currentOption && !isRollingRisk) {
 			const consequenceTimer = setTimeout(() => {
 				clearNarrationQueue();
 				const text =
@@ -153,49 +219,75 @@ export function DilemmaModal({
 			}, 300);
 			return () => clearTimeout(consequenceTimer);
 		}
-	}, [outcome, currentOption, clearNarrationQueue, addToNarrationQueue]);
+	}, [
+		outcome,
+		currentOption,
+		isRollingRisk,
+		clearNarrationQueue,
+		addToNarrationQueue,
+	]);
 
 	if (!dilemma) return null;
 
-	const handleOptionSelect = (index: number) => {
+	const finalizeOptionOutcome = (
+		index: number,
+		result: "success" | "failure",
+	) => {
 		startTransition(() => {
 			try {
 				const option = dilemma.options[index];
+				if (!option) return;
 
-				// Logic for Risk/Dice Roll
-				let result: "success" | "failure" = "success";
-				if (option.risk && option.risk > 0) {
-					const roll = Math.random() * 100;
-					if (roll < option.risk) {
-						result = "failure";
-					}
-				}
-
-				// Force failure if risk is 100
-				if (option.risk === 100) result = "failure";
-
-				setSelectedOption(index);
 				setOutcome(result);
-				triggerClick(); // Call triggerClick when an option is selected
+				triggerClick();
+				playSfx(result === "success" ? "positive" : "negative");
 
-				// Telemetria Ética (Step 4)
-				// Use ODS Tracker
 				const odsTag = option.telemetryTag?.ods;
 				trackDilemmaDecision(dilemma.id, option.label, odsTag).catch(
 					console.error,
 				);
-
-				// [NEW] Sociological Audit (Middleware)
 				auditResolution(dilemma.id, option, result);
 			} catch (error) {
 				console.error("Error in dilemma option select:", error);
-				// Fallback: Just close if everything fails? Or show error?
-				// For now, assume state set failed or option lookup failed.
 			}
 		});
 	};
 
+	const handleOptionSelect = (index: number) => {
+		const option = dilemma.options[index];
+		if (!option || isRollingRisk || isPending) return;
+
+		clearNarrationQueue();
+
+		let result: "success" | "failure" = "success";
+		if (option.risk && option.risk > 0) {
+			const roll = Math.random() * 100;
+			if (roll < option.risk) {
+				result = "failure";
+			}
+		}
+		if (option.risk === 100) result = "failure";
+
+		setSelectedOption(index);
+
+		if (option.risk && option.risk > 0) {
+			setIsRollingRisk(true);
+			playSfx("dice");
+			if (riskTimerRef.current) {
+				clearTimeout(riskTimerRef.current);
+			}
+			riskTimerRef.current = setTimeout(() => {
+				setIsRollingRisk(false);
+				finalizeOptionOutcome(index, result);
+			}, 550);
+			return;
+		}
+
+		finalizeOptionOutcome(index, result);
+	};
+
 	const handleContinue = () => {
+		if (isRollingRisk) return;
 		if (selectedOption !== null && outcome) {
 			onResolve(selectedOption, outcome);
 		} else {
@@ -203,10 +295,9 @@ export function DilemmaModal({
 		}
 		setSelectedOption(null);
 		setOutcome(null);
-		stopAmbience(); // Ensure audio stops when closing/continuing
+		stopAmbience();
 	};
 
-	// Determine text to show based on outcome
 	let feedbackText = "";
 	if (currentOption) {
 		if (outcome === "failure" && currentOption.consequence_failure) {
@@ -218,6 +309,20 @@ export function DilemmaModal({
 		feedbackText = dilemma.description;
 	}
 
+	const appliedEffectObj =
+		currentOption && outcome === "failure" && currentOption.effect_failure
+			? (currentOption.effect_failure as Record<string, unknown>)
+			: (currentOption?.effect as Record<string, unknown> | undefined);
+	const appliedImpactChips = currentOption
+		? formatEffectChips(appliedEffectObj, 6)
+		: [];
+
+	const hasDossier = Boolean(
+		dilemma.source_fact ||
+			(dilemma.ods && dilemma.ods.length > 0) ||
+			dilemma.legal_reference,
+	);
+
 	return (
 		<Dialog
 			open={!!dilemma}
@@ -228,14 +333,13 @@ export function DilemmaModal({
 			<DialogContent
 				showCloseButton={false}
 				accessibleTitle={dilemma.title || "Dilema de Sobrevivência"}
-				className="sm:max-w-[500px] max-h-[85vh] flex flex-col border border-slate-800 bg-slate-950 text-slate-300 rounded-2xl p-0 overflow-hidden shadow-2xl shadow-black z-[var(--z-modal-queue)]"
+				className="sm:max-w-[540px] max-h-[88vh] flex flex-col border border-slate-800 bg-slate-950 text-slate-300 rounded-2xl p-0 overflow-hidden shadow-2xl shadow-black z-[var(--z-modal-queue)]"
 			>
 				{/* Header decorativo técnico */}
 				<div className="h-1 w-full bg-slate-900 shrink-0" />
 
 				{/* A11y Controls - Top Right */}
 				<div className="absolute top-4 right-12 flex gap-2 z-20">
-					{/* Zoom Button */}
 					<button
 						type="button"
 						onClick={toggleZoom}
@@ -246,7 +350,6 @@ export function DilemmaModal({
 						A+
 					</button>
 
-					{/* TTS Button */}
 					<button
 						type="button"
 						onClick={toggleSpeech}
@@ -273,7 +376,6 @@ export function DilemmaModal({
 						)}
 					</button>
 
-					{/* Chat Button */}
 					{onOpenChat && (
 						<button
 							type="button"
@@ -291,112 +393,128 @@ export function DilemmaModal({
 				<button
 					type="button"
 					onClick={handleContinue}
-					className="absolute top-4 right-3 text-slate-500 hover:text-white transition-colors p-2.5 min-w-[32px] min-h-[32px] z-20 flex items-center justify-center"
+					disabled={isRollingRisk}
+					className="absolute top-4 right-3 text-slate-500 hover:text-white transition-colors p-2.5 min-w-[32px] min-h-[32px] z-20 flex items-center justify-center disabled:opacity-40"
 					aria-label="Fechar este diálogo e voltar ao jogo"
 				>
 					<X size={20} aria-hidden="true" />
 				</button>
 
-				<div className="p-8 overflow-y-auto h-full scrollbar-thin scrollbar-thumb-slate-800 scrollbar-track-transparent">
+				<div className="p-6 sm:p-8 overflow-y-auto h-full scrollbar-thin scrollbar-thumb-slate-800 scrollbar-track-transparent">
 					<DialogHeader className="space-y-4">
-						<h2 className="text-xl font-mono uppercase tracking-[0.3em] text-slate-100 pr-32 border-b border-slate-900 pb-4">
-							{currentOption
-								? "Impacto_Sistêmico"
-								: dilemma.title.replace(" ", "_")}
+						<h2 className="text-xl font-mono uppercase tracking-[0.2em] text-slate-100 pr-28 border-b border-slate-900 pb-4">
+							{currentOption ? "Desfecho na Rua" : dilemma.title}
 						</h2>
 						<DialogDescription
-							className="text-slate-300 text-base leading-relaxed font-serif italic pt-2"
+							className="text-slate-200 text-base leading-relaxed pt-2"
 							asChild
 							style={{ fontSize: `${zoomLevel}rem`, lineHeight: 1.6 }}
 						>
 							<div>
-								{currentOption ? (
-									<div
-										className={
-											outcome === "failure" ? "text-red-400" : "text-blue-300"
-										}
-									>
-										{outcome === "failure" && (
-											<span className="block mb-2 font-bold uppercase text-xs tracking-tighter">
-												[FALHA NO RISCO]
-											</span>
-										)}
-										{outcome === "success" && currentOption.risk ? (
-											<span className="block mb-2 font-bold uppercase text-green-400 text-xs tracking-tighter">
-												[SUCESSO]
-											</span>
-										) : null}
-										<InteractiveText text={feedbackText} />
+								{isRollingRisk ? (
+									<div className="py-8 flex flex-col items-center justify-center gap-3 text-center">
+										<div className="w-10 h-10 rounded-full border-2 border-amber-400 border-t-transparent animate-spin" />
+										<p className="font-mono text-sm uppercase tracking-widest text-amber-300">
+											Avaliando risco na rua...
+										</p>
 									</div>
-								) : (
-									<div className="space-y-6">
-										<InteractiveText text={dilemma.description} />
+								) : currentOption ? (
+									<div className="space-y-5">
+										<div>
+											{outcome === "failure" && (
+												<span className="inline-block mb-2 px-2.5 py-0.5 rounded bg-red-950 border border-red-700/60 text-red-300 font-mono font-bold uppercase text-xs tracking-wider">
+													[REVÉS NO RISCO]
+												</span>
+											)}
+											{outcome === "success" && currentOption.risk ? (
+												<span className="inline-block mb-2 px-2.5 py-0.5 rounded bg-emerald-950 border border-emerald-700/60 text-emerald-300 font-mono font-bold uppercase text-xs tracking-wider">
+													[SUCESSO]
+												</span>
+											) : null}
 
-										{/* Reality Fact Integration - Auditoria Sociotécnica */}
-										{(dilemma.source_fact || dilemma.ods) && (
-											<div className="not-italic bg-slate-900/80 border-l-4 border-blue-600 p-6 space-y-4 mt-8 shadow-inner rounded-r-lg">
-												<div className="flex justify-between items-center border-b border-slate-800 pb-2">
-													<div className="text-blue-400 font-bold tracking-widest uppercase flex items-center gap-2 text-xs">
-														<span className="w-2 h-2 bg-blue-500 animate-pulse rounded-full" />
-														AUDITORIA_REAL
+											{appliedImpactChips.length > 0 && (
+												<div className="flex flex-wrap gap-1.5 mb-3">
+													{appliedImpactChips.map((chip) => (
+														<span
+															key={chip.label}
+															className={`px-2 py-0.5 rounded-full text-xs font-mono font-bold ${
+																chip.positive
+																	? "bg-emerald-500/15 text-emerald-300 border border-emerald-500/30"
+																	: "bg-rose-500/15 text-rose-300 border border-rose-500/30"
+															}`}
+														>
+															{chip.label}
+														</span>
+													))}
+												</div>
+											)}
+
+											<div
+												className={
+													outcome === "failure"
+														? "text-red-300"
+														: "text-blue-200"
+												}
+											>
+												<InteractiveText text={feedbackText} />
+											</div>
+										</div>
+
+										{/* Realidade em Campinas — Dossiê desbloqueado após a escolha */}
+										{hasDossier && (
+											<div className="not-italic bg-slate-900/90 border border-blue-500/30 border-l-4 border-l-blue-500 p-4 sm:p-5 space-y-3 rounded-r-xl">
+												<div className="flex justify-between items-center border-b border-slate-800 pb-2 gap-2">
+													<div className="text-blue-300 font-bold tracking-wider uppercase flex items-center gap-1.5 text-xs">
+														<Sparkles
+															className="w-3.5 h-3.5"
+															aria-hidden="true"
+														/>
+														Realidade em Campinas • Dossiê Desbloqueado
 													</div>
-													<div className="text-slate-400 text-[10px] font-mono">
-														REF: CENSO_2024_CAMPINAS
-													</div>
+													<span className="text-slate-400 text-[10px] font-mono shrink-0">
+														CENSO 2024
+													</span>
 												</div>
 
 												{dilemma.source_fact && (
-													<div className="text-slate-100 leading-relaxed text-sm font-medium">
-														<span className="text-blue-400 font-bold mr-2 uppercase text-xs">
-															[FATO VERIFICADO]:
-														</span>
+													<p className="text-slate-200 leading-relaxed text-xs sm:text-sm">
 														{dilemma.source_fact}
-													</div>
+													</p>
 												)}
 
-												{dilemma.ods && (
-													<div className="space-y-2 pt-2">
-														<div className="text-slate-400 uppercase text-[10px] tracking-widest font-bold">
-															Compromisso Global (ONU):
-														</div>
-														<div className="flex gap-2 flex-wrap">
-															{dilemma.ods.map((ods) => (
-																<span
-																	key={ods}
-																	className="bg-blue-900/30 text-blue-300 px-3 py-1 border border-blue-500/30 font-bold text-xs rounded"
-																>
-																	{ods}
-																</span>
-															))}
-														</div>
-													</div>
-												)}
-
-												{/* Legal Reference - Seu Direito */}
-												{dilemma.legal_reference && (
-													<div className="space-y-2 pt-3 border-t border-slate-800">
-														<div className="text-amber-400 uppercase text-[10px] tracking-widest font-bold flex items-center gap-2">
-															<span>⚖️</span> SEU DIREITO:
-														</div>
-														<div className="text-slate-200 text-sm">
-															<span className="font-bold text-amber-300">
-																{dilemma.legal_reference.law}
+												{dilemma.ods && dilemma.ods.length > 0 && (
+													<div className="flex gap-1.5 flex-wrap pt-1">
+														{dilemma.ods.map((ods) => (
+															<span
+																key={ods}
+																className="bg-blue-950/60 text-blue-300 px-2 py-0.5 border border-blue-500/30 font-mono text-[11px] rounded"
+															>
+																{ods}
 															</span>
+														))}
+													</div>
+												)}
+
+												{dilemma.legal_reference && (
+													<div className="space-y-1 pt-2 border-t border-slate-800 text-xs">
+														<div className="text-amber-300 font-bold flex items-center gap-1.5">
+															<span>⚖️</span>
+															<span>{dilemma.legal_reference.law}</span>
 															{dilemma.legal_reference.article && (
-																<span className="text-slate-400 ml-2">
+																<span className="text-slate-400 font-normal">
 																	({dilemma.legal_reference.article})
 																</span>
 															)}
 														</div>
-														<div className="text-slate-300 text-xs italic">
+														<p className="text-slate-300">
 															{dilemma.legal_reference.summary}
-														</div>
+														</p>
 														{dilemma.legal_reference.url && (
 															<a
 																href={dilemma.legal_reference.url}
 																target="_blank"
 																rel="noopener noreferrer"
-																className="inline-flex items-center gap-1 text-amber-400 hover:text-amber-300 text-xs underline"
+																className="inline-flex items-center gap-1 text-amber-400 hover:text-amber-300 underline"
 															>
 																<span>Ver Lei Completa</span>
 																<ExternalLink size={10} />
@@ -407,82 +525,110 @@ export function DilemmaModal({
 											</div>
 										)}
 									</div>
+								) : (
+									<div className="space-y-4">
+										<InteractiveText text={dilemma.description} />
+									</div>
 								)}
 							</div>
 						</DialogDescription>
 					</DialogHeader>
 
-					<div className="mt-8">
+					<div className="mt-6">
 						{!currentOption && (
 							<div className="flex flex-col gap-3">
-								{dilemma.options.map((option: DilemmaOption, index: number) => (
-									<div key={option.label}>
-										<Button
-											key={option.label}
-											type="button"
-											variant="outline"
-											className="justify-between h-auto py-4 px-5 text-left whitespace-normal border-slate-800 bg-slate-950/50 text-slate-300 hover:bg-slate-900 hover:text-white transition-all font-mono text-sm uppercase tracking-widest rounded group"
-											style={{
-												fontSize: `${Math.max(0.875, zoomLevel * 0.8)}rem`,
-											}} // Scale button text slightly less aggresive
-											disabled={isPending || isNarrating}
-											onClick={() => handleOptionSelect(index)}
-											aria-label={`Opção ${index + 1}: ${option.label}`}
-											aria-describedby={`option-consequence-${index}`}
-										>
-											<div
-												className={`flex items-center ${isPending ? "opacity-50" : ""}`}
+								{dilemma.options.map((option: DilemmaOption, index: number) => {
+									const previewBadges = formatEffectChips(
+										option.effect as Record<string, unknown> | undefined,
+										3,
+									);
+									return (
+										<div key={option.label}>
+											<Button
+												type="button"
+												variant="outline"
+												className="w-full justify-between items-start h-auto py-3.5 px-4 text-left whitespace-normal border-slate-800 bg-slate-900/60 text-slate-200 hover:bg-slate-800 hover:text-white hover:border-blue-500/50 transition-all rounded-xl group gap-3"
+												style={{
+													fontSize: `${Math.max(0.875, zoomLevel * 0.85)}rem`,
+												}}
+												disabled={isPending || isRollingRisk}
+												onClick={() => handleOptionSelect(index)}
+												aria-label={`Opção ${index + 1}: ${option.label}`}
+												aria-describedby={`option-consequence-${index}`}
 											>
-												<span className="mr-3 opacity-0 group-hover:opacity-100 text-blue-400 transition-opacity font-bold">
-													{">> "}
-												</span>
-												{option.label}
+												<div className="flex flex-col gap-1.5 min-w-0 flex-1">
+													<div className="font-semibold text-sm leading-snug">
+														<span className="mr-2 text-blue-400 opacity-70 group-hover:opacity-100">
+															▸
+														</span>
+														{option.label}
+													</div>
+													{previewBadges.length > 0 && (
+														<div className="flex flex-wrap gap-1.5 pl-4">
+															{previewBadges.map((badge) => (
+																<span
+																	key={badge.label}
+																	className={`text-[10px] font-mono px-1.5 py-0.5 rounded border ${
+																		badge.positive
+																			? "bg-emerald-500/10 text-emerald-300 border-emerald-500/20"
+																			: "bg-rose-500/10 text-rose-300 border-rose-500/20"
+																	}`}
+																>
+																	{badge.label}
+																</span>
+															))}
+														</div>
+													)}
+												</div>
+
+												{option.risk && option.risk > 0 ? (
+													<span className="text-[11px] font-mono text-amber-300 font-bold shrink-0 bg-amber-950/60 px-2 py-1 rounded border border-amber-700/50">
+														⚠️ {option.risk}% risco
+													</span>
+												) : null}
+											</Button>
+											<div
+												id={`option-consequence-${index}`}
+												className="sr-only"
+											>
+												Consequência: {option.consequence}
 											</div>
-											{option.risk && option.risk > 0 && (
-												<span className="text-xs text-red-400 font-bold ml-2 bg-red-950/50 px-2 py-1 rounded border border-red-900/50">
-													⚠️ {option.risk}% RISCO
-												</span>
-											)}
-										</Button>
-										<div id={`option-consequence-${index}`} className="sr-only">
-											Consequência: {option.consequence}
 										</div>
-									</div>
-								))}
+									);
+								})}
 							</div>
 						)}
 					</div>
 
-					<DialogFooter className="mt-8 border-t border-slate-900 pt-6 flex flex-col gap-4">
-						{currentOption?.telemetryTag && (
-							<div className="flex items-center justify-center gap-2 text-[10px] text-blue-500 font-mono tracking-widest uppercase opacity-80 animate-pulse">
+					<DialogFooter className="mt-6 border-t border-slate-900 pt-5 flex flex-col gap-3">
+						{currentOption && !isRollingRisk && currentOption.telemetryTag && (
+							<div className="flex items-center justify-center gap-2 text-[10px] text-blue-400 font-mono tracking-widest uppercase">
 								<div className="w-2 h-2 bg-blue-500 rounded-full" />
 								Dado Anônimo Registrado:{" "}
 								{currentOption.telemetryTag.ods.replace(/_/g, " ")}
 							</div>
 						)}
 
-						{/* Wikipedia Context Link */}
-						{dilemma.wiki_context && (
+						{currentOption && !isRollingRisk && dilemma.wiki_context && (
 							<a
 								href={getWikipediaUrl(dilemma.wiki_context)}
 								target="_blank"
 								rel="noopener noreferrer"
-								className="flex items-center justify-center gap-2 px-4 py-2 bg-slate-900/50 hover:bg-slate-800 border border-slate-700 rounded text-slate-300 hover:text-white transition-colors text-sm font-mono"
+								className="flex items-center justify-center gap-2 px-4 py-2 bg-slate-900/50 hover:bg-slate-800 border border-slate-700 rounded text-slate-300 hover:text-white transition-colors text-xs font-mono"
 							>
 								<span>📚</span>
 								<span>Contexto (Wikipédia)</span>
-								<ExternalLink size={14} className="opacity-60" />
+								<ExternalLink size={12} className="opacity-60" />
 							</a>
 						)}
 
-						{currentOption && (
+						{currentOption && !isRollingRisk && (
 							<Button
 								type="button"
-								className="w-full bg-white hover:bg-slate-200 text-black font-mono font-bold py-4 text-sm uppercase tracking-[0.2em]"
+								className="w-full bg-white hover:bg-slate-200 text-black font-mono font-bold py-4 text-sm uppercase tracking-[0.18em]"
 								onClick={handleContinue}
 							>
-								RETOMAR_JORNADA.EXE
+								Continuar Jornada
 							</Button>
 						)}
 					</DialogFooter>

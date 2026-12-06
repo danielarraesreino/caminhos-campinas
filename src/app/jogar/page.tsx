@@ -1,7 +1,7 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { useGameContext } from "@/contexts/GameContext";
 import { useModalQueue } from "@/contexts/ModalQueueContext";
 import { AudioDirector } from "@/features/audio/AudioDirector";
@@ -13,6 +13,7 @@ import {
 import { useGameLoop } from "@/features/game-loop/useGameLoop";
 import { LocationList } from "@/features/locations/LocationList";
 import { SurvivalMap } from "@/features/survival-map/SurvivalMap";
+import { ActionDeck } from "@/features/ui/ActionDeck";
 import { AvatarCreation } from "@/features/ui/AvatarCreation";
 import { DilemmaModal } from "@/features/ui/DilemmaModal";
 import { EffectsLayer } from "@/features/ui/EffectsLayer";
@@ -47,7 +48,8 @@ function GamePageContent() {
 	// [FIX] Move hooks to the top level to avoid Rules of Hooks violations (Previous render vs Next render)
 
 	// [NEW] ModalQueue integration
-	const { processQueue, canShowModal } = useModalQueue();
+	const { processQueue, canShowModal, setActiveModal } = useModalQueue();
+	const wasDilemmaOpenRef = useRef(false);
 
 	// Unpause when dilemma closes
 	useEffect(() => {
@@ -55,6 +57,23 @@ function GamePageContent() {
 			gameState.setPaused(false);
 		}
 	}, [activeDilemma, gameState.isPaused, gameState.setPaused]);
+
+	// Keep ModalQueue in sync with DilemmaModal open/close state
+	useEffect(() => {
+		if (activeDilemma) {
+			wasDilemmaOpenRef.current = true;
+			setActiveModal("dilemma");
+		} else if (wasDilemmaOpenRef.current) {
+			wasDilemmaOpenRef.current = false;
+			setActiveModal(null);
+		}
+	}, [activeDilemma, setActiveModal]);
+
+	useEffect(() => {
+		return () => {
+			setActiveModal(null);
+		};
+	}, [setActiveModal]);
 
 	// [NEW] Set active arc from URL parameter
 	useEffect(() => {
@@ -69,7 +88,7 @@ function GamePageContent() {
 		if (!activeDilemma && canShowModal()) {
 			const nextDilemma = processQueue();
 			if (nextDilemma) {
-				triggerDilemma(nextDilemma.id);
+				triggerDilemma(nextDilemma);
 			}
 		}
 	}, [activeDilemma, canShowModal, processQueue, triggerDilemma]);
@@ -226,6 +245,11 @@ Obrigado por jogar Caminhos.`,
 					/>
 					<EffectsOverlay />
 					<EffectsLayer />
+					{!activeDilemma &&
+						!isChatOpen &&
+						!isLocationsOpen &&
+						!isVoiceOpen &&
+						!gameOverResult?.isGameOver && <ActionDeck />}
 				</div>
 			</div>
 

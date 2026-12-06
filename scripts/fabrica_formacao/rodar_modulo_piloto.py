@@ -46,6 +46,7 @@ if str(HERE) not in sys.path:
 	sys.path.insert(0, str(HERE))
 
 from gerar_catalogo_midias import build_media_manifest  # noqa: E402
+from otimizar_midias import optimize_media_in_dir  # noqa: E402
 from preflight_guardrails import validate_sources_payload  # noqa: E402
 from remover_logo_notebooklm import strip_logos_in_dir  # noqa: E402
 
@@ -238,9 +239,10 @@ def download_artifacts(
 	out_dir: Path,
 	wait_timeout: int = 900,
 	strip_logo: bool = True,
+	optimize_media: bool = True,
 	video_delivery_dir: Path | None = None,
 ) -> dict[str, Any]:
-	"""Aguarda artefatos pendentes no NotebookLM, remove selo (M2+), baixa e audita com ffprobe."""
+	"""Aguarda artefatos pendentes no NotebookLM, remove selo (M2+), otimiza mídias, baixa e audita com ffprobe."""
 	out_dir.mkdir(parents=True, exist_ok=True)
 	list_proc = _run_nlm(
 		nlm_bin, profile, ["artifact", "list", "-n", notebook_id, "--json"]
@@ -300,6 +302,11 @@ def download_artifacts(
 		if strip_logo
 		else {"skipped": True, "reason": "Flag --keep-notebooklm-logo ativa", "processed": []}
 	)
+	media_optimization = (
+		optimize_media_in_dir(out_dir)
+		if optimize_media
+		else {"skipped": True, "reason": "Flag --skip-optimize ativa", "processed": []}
+	)
 
 	media_root = out_dir.parent
 	manifest_obj = build_media_manifest(media_root)
@@ -321,6 +328,7 @@ def download_artifacts(
 		"waited": wait_results,
 		"downloads": downloads,
 		"logo_cleanup": logo_cleanup,
+		"media_optimization": media_optimization,
 		"media_manifest": str(manifest_path),
 		"copied_videos": copied_videos,
 	}
@@ -384,11 +392,17 @@ def main() -> int:
 		action="store_true",
 		help="Mantém o selo original do NotebookLM (por padrão é removido em módulos futuros)",
 	)
+	parser.add_argument(
+		"--skip-optimize",
+		action="store_true",
+		help="Pula a compressão automática de vídeo/áudio/slides (M2+)",
+	)
 	args = parser.parse_args()
 
 	out_dir = Path(args.out_dir)
 	video_delivery_dir = Path(args.video_delivery_dir)
 	strip_logo = not args.keep_notebooklm_logo
+	optimize_media = not args.skip_optimize
 
 	if args.download_only:
 		if not Path(args.nlm_bin).exists():
@@ -401,6 +415,7 @@ def main() -> int:
 			out_dir,
 			wait_timeout=args.wait_timeout,
 			strip_logo=strip_logo,
+			optimize_media=optimize_media,
 			video_delivery_dir=video_delivery_dir,
 		)
 		print(json.dumps(dl_report, ensure_ascii=False, indent=2))
@@ -533,6 +548,7 @@ def main() -> int:
 			out_dir,
 			wait_timeout=args.wait_timeout,
 			strip_logo=strip_logo,
+			optimize_media=optimize_media,
 			video_delivery_dir=video_delivery_dir,
 		)
 

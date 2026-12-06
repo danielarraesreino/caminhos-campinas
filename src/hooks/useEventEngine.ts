@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useGameContext } from "@/contexts/GameContext";
 import { STORY_ARCS } from "@/data/story-arcs";
+import type { Dilemma } from "@/features/game-loop/dilemma-types";
 import { GAME_DILEMMAS } from "@/features/game-loop/dilemmas";
 
 export function useEventEngine() {
@@ -28,7 +29,13 @@ export function useEventEngine() {
 		history,
 	} = useGameContext();
 
-	const activeDilemma = GAME_DILEMMAS.find((d) => d.id === activeDilemmaId);
+	const [activeDilemmaOverride, setActiveDilemmaOverride] =
+		useState<Dilemma | null>(null);
+
+	const activeDilemma =
+		activeDilemmaOverride && activeDilemmaOverride.id === activeDilemmaId
+			? activeDilemmaOverride
+			: GAME_DILEMMAS.find((d) => d.id === activeDilemmaId);
 
 	// [FIX] Refs to prevent re-entrancy and infinite loops
 	const isSettingDilemmaRef = useRef(false);
@@ -95,13 +102,15 @@ export function useEventEngine() {
 
 	const lastTriggerRef = useRef<number>(0);
 
-	const clearActiveDilemma = useCallback(
-		() => setActiveDilemma(null),
-		[setActiveDilemma],
-	);
+	const clearActiveDilemma = useCallback(() => {
+		setActiveDilemmaOverride(null);
+		setActiveDilemma(null);
+	}, [setActiveDilemma]);
 
 	const triggerDilemma = useCallback(
-		(dilemmaId: string) => {
+		(dilemmaOrId: string | Dilemma) => {
+			const dilemmaId =
+				typeof dilemmaOrId === "string" ? dilemmaOrId : dilemmaOrId.id;
 			const now = Date.now();
 			if (now - lastTriggerRef.current < 2000) {
 				console.warn(
@@ -110,6 +119,11 @@ export function useEventEngine() {
 				return;
 			}
 			lastTriggerRef.current = now;
+			if (typeof dilemmaOrId === "string") {
+				setActiveDilemmaOverride(null);
+			} else {
+				setActiveDilemmaOverride(dilemmaOrId);
+			}
 			setActiveDilemma(dilemmaId);
 		},
 		[setActiveDilemma],
@@ -154,7 +168,8 @@ export function useEventEngine() {
 
 				// 2. Efeitos Especializados
 				if (effectToApply.money) addMoney(effectToApply.money);
-				if (effectToApply.timeAdvance) advanceTime(effectToApply.timeAdvance);
+				if (effectToApply.timeAdvance)
+					advanceTime(effectToApply.timeAdvance, { force: true });
 				if (effectToApply.inventoryAdd)
 					addToInventory(effectToApply.inventoryAdd);
 
@@ -201,7 +216,7 @@ export function useEventEngine() {
 				if (effectToApply.cycle_repeat) {
 					// Simula o ciclo de retorno: Avança 3 meses (90 dias), perde inventário e dinheiro
 					// 90 dias * 24 horas = 2160 horas
-					advanceTime(2160);
+					advanceTime(2160, { force: true });
 					modifyStat("money", -10000); // Zera dinheiro (supondo max < 10000 ou lógica de zerar)
 					// Actually easier to just modifyStat negative max or check context.
 					// Context doesn't have setMoney. But addMoney handles negatives?
@@ -241,6 +256,7 @@ export function useEventEngine() {
 				}
 
 				// Chain Logic: If there is a next dilemma, trigger it immediately
+				setActiveDilemmaOverride(null);
 				if (option.nextDilemmaId) {
 					// [FIX] Pequeno delay para garantir que o modal atual fechou
 					await new Promise((resolve) => setTimeout(resolve, 100));

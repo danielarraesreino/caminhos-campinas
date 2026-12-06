@@ -197,18 +197,28 @@ function gameReducer(state: GameState, action: GameAction): GameState {
 			};
 
 		case "ADVANCE_TIME": {
-			if (state.isPaused) return state;
-			let newTime = state.time + action.payload;
-			let newDay = state.day;
+			const hours =
+				typeof action.payload === "number"
+					? action.payload
+					: action.payload.hours;
+			const force =
+				typeof action.payload === "number"
+					? false
+					: Boolean(action.payload.force);
+			if (state.isPaused && !force) return state;
 
-			if (newTime >= 24) {
-				newTime -= 24;
-				newDay += 1;
-			}
-			return { ...state, time: newTime, day: newDay };
+			const totalHours = state.time + hours;
+			const daysAdded = Math.floor(totalHours / 24);
+			const normalizedTime = ((totalHours % 24) + 24) % 24;
+			return {
+				...state,
+				time: normalizedTime,
+				day: state.day + daysAdded,
+			};
 		}
 
 		case "RESOLVE_DILEMMA":
+			if (state.resolvedDilemmas.includes(action.payload)) return state;
 			return {
 				...state,
 				resolvedDilemmas: [...state.resolvedDilemmas, action.payload],
@@ -339,7 +349,7 @@ export interface GameContextType extends GameState {
 	dispatch: React.Dispatch<GameAction>;
 	modifyStat: (stat: keyof GameState, amount: number) => void;
 	addMoney: (amount: number) => void;
-	advanceTime: (hours: number) => void;
+	advanceTime: (hours: number, options?: { force?: boolean }) => void;
 	markDilemmaResolved: (dilemmaId: string) => void;
 	setActiveDilemma: (dilemmaId: string | null) => void;
 	setAtShelter: (isAtShelter: boolean) => void;
@@ -591,9 +601,15 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 		dispatch({ type: "ADD_MONEY", payload: amount });
 	}, []);
 
-	const advanceTime = useCallback((hours: number) => {
-		dispatch({ type: "ADVANCE_TIME", payload: hours });
-	}, []);
+	const advanceTime = useCallback(
+		(hours: number, options?: { force?: boolean }) => {
+			dispatch({
+				type: "ADVANCE_TIME",
+				payload: options?.force ? { hours, force: true } : hours,
+			});
+		},
+		[],
+	);
 
 	const markDilemmaResolved = useCallback((dilemmaId: string) => {
 		dispatch({ type: "RESOLVE_DILEMMA", payload: dilemmaId });

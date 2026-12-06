@@ -58,7 +58,7 @@ export function GameHUD({
 	const handleToggleMute = () => {
 		const newMuted = !isMuted;
 		setIsMuted(newMuted);
-		setVolume(newMuted ? 0 : 0.5);
+		setVolume(newMuted ? 0 : 0.18);
 		localStorage.setItem("caminhos_audio_muted", String(newMuted));
 		if (!newMuted) {
 			initAudio(); // Garante inicialização do áudio ao desmutar
@@ -176,7 +176,12 @@ export function GameHUD({
 					>
 						<Clock className="w-3.5 h-3.5 text-blue-400" />
 						<span className="text-white font-bold">
-							{time.toString().padStart(2, "0")}:00
+							{(() => {
+								const totalMinutes = Math.round((((time % 24) + 24) % 24) * 60);
+								const hh = Math.floor(totalMinutes / 60) % 24;
+								const mm = totalMinutes % 60;
+								return `${hh.toString().padStart(2, "0")}:${mm.toString().padStart(2, "0")}`;
+							})()}
 						</span>
 					</div>
 

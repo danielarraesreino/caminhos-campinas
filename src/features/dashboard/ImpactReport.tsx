@@ -35,8 +35,39 @@ export function ImpactReport({ onRestart, gameOverResult }: ImpactReportProps) {
 	);
 	const workStatus = employed_formal ? "FORMAL" : "INFORMAL/DESEMPREGO";
 
+	const isChallengeVictory =
+		gameOverResult?.reason === "DESAFIO_72H_CONCLUIDO" ||
+		gameOverResult?.reason === "VITÓRIA_SOCIAL";
+
 	return (
 		<div className="flex flex-col h-full bg-slate-950 text-slate-300 p-6 overflow-y-auto animate-in fade-in duration-1000">
+			{isChallengeVictory && (
+				<div className="mb-6 rounded-2xl border border-emerald-500/40 bg-emerald-950/40 p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+					<div>
+						<span className="inline-block px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-mono text-xs font-bold uppercase tracking-wider mb-1">
+							72 HORAS COMPLETADAS
+						</span>
+						<h2 className="text-lg font-bold text-white">
+							Jornada concluída com registro sociotécnico
+						</h2>
+					</div>
+					<div className="flex flex-wrap gap-2 text-xs font-mono">
+						<span className="px-2.5 py-1 rounded bg-slate-900 border border-slate-700 text-slate-200">
+							Dia: {Math.min(3, state.day)}/3
+						</span>
+						<span className="px-2.5 py-1 rounded bg-slate-900 border border-slate-700 text-emerald-300">
+							Caixa: R$ {state.money.toFixed(2).replace(".", ",")}
+						</span>
+						<span className="px-2.5 py-1 rounded bg-slate-900 border border-slate-700 text-blue-300">
+							Dignidade: {Math.round(state.dignity)}%
+						</span>
+						<span className="px-2.5 py-1 rounded bg-slate-900 border border-slate-700 text-amber-300">
+							Saúde: {Math.round(state.health)}%
+						</span>
+					</div>
+				</div>
+			)}
+
 			<header className="border-b border-slate-800 pb-6 mb-8">
 				<h1 className="text-3xl font-mono font-bold text-white tracking-widest uppercase mb-2">
 					Dossiê de Cidadania

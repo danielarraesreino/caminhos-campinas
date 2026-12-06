@@ -11,6 +11,7 @@ import {
 	Gamepad2,
 	Headphones,
 	HelpCircle,
+	Image as ImageIcon,
 	Layers,
 	RotateCcw,
 	Sparkles,
@@ -24,6 +25,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { FORMACAO_MODULOS, type FormacaoModulo } from "@/data/formacaoCatalog";
+import { resolveFormacaoMediaUrl } from "@/lib/formacaoMediaUrl";
 import {
 	EMPTY_PROGRESS,
 	type FormacaoProgress,
@@ -85,14 +87,16 @@ export function ModuloPlayer({ modulo }: ModuloPlayerProps) {
 			? FORMACAO_MODULOS[currentIndex + 1]
 			: null;
 
+	const audioUrl = resolveFormacaoMediaUrl(modulo.midias.audioUrl);
+	const videoUrl = resolveFormacaoMediaUrl(modulo.midias.videoUrl);
+	const slidesUrl = resolveFormacaoMediaUrl(modulo.midias.slidesUrl);
+	const infograficoUrl = resolveFormacaoMediaUrl(modulo.midias.infograficoUrl);
+	const mapaMentalUrl = resolveFormacaoMediaUrl(modulo.midias.mapaMentalUrl);
+
 	const hasAnyMedia =
 		modulo.midias.statusMidia === "disponivel" &&
 		Boolean(
-			modulo.midias.audioUrl ||
-				modulo.midias.videoUrl ||
-				modulo.midias.slidesUrl ||
-				modulo.midias.infograficoUrl ||
-				modulo.midias.mapaMentalUrl,
+			audioUrl || videoUrl || slidesUrl || infograficoUrl || mapaMentalUrl,
 		);
 
 	return (
@@ -241,7 +245,7 @@ export function ModuloPlayer({ modulo }: ModuloPlayerProps) {
 				<TabsContent value="midias" className="space-y-6">
 					{hasAnyMedia ? (
 						<div className="grid grid-cols-1 gap-6">
-							{modulo.midias.audioUrl && (
+							{audioUrl && (
 								<div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-3">
 									<h3 className="font-bold text-white flex items-center gap-2">
 										<Headphones
@@ -251,14 +255,10 @@ export function ModuloPlayer({ modulo }: ModuloPlayerProps) {
 										Podcast / Áudio do Módulo
 									</h3>
 									{/* biome-ignore lint/a11y/useMediaCaption: Captions provided via Guia de Leitura */}
-									<audio
-										controls
-										className="w-full"
-										src={modulo.midias.audioUrl}
-									/>
+									<audio controls className="w-full" src={audioUrl} />
 								</div>
 							)}
-							{modulo.midias.videoUrl && (
+							{videoUrl && (
 								<div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-3">
 									<h3 className="font-bold text-white flex items-center gap-2">
 										<Video
@@ -271,8 +271,66 @@ export function ModuloPlayer({ modulo }: ModuloPlayerProps) {
 									<video
 										controls
 										className="w-full rounded-xl bg-black"
-										src={modulo.midias.videoUrl}
+										src={videoUrl}
 									/>
+								</div>
+							)}
+							{(slidesUrl || infograficoUrl) && (
+								<div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+									{slidesUrl && (
+										<a
+											href={slidesUrl}
+											target="_blank"
+											rel="noopener noreferrer"
+											className="bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-blue-500/50 rounded-2xl p-5 flex items-center justify-between gap-3 transition-colors"
+										>
+											<div className="flex items-center gap-3">
+												<FileText
+													className="w-5 h-5 text-amber-400 shrink-0"
+													aria-hidden="true"
+												/>
+												<div>
+													<div className="font-bold text-white text-sm">
+														Slides da Aula (PDF)
+													</div>
+													<div className="text-xs text-slate-400">
+														Abrir apresentação em nova aba
+													</div>
+												</div>
+											</div>
+											<ExternalLink
+												className="w-4 h-4 text-slate-400 shrink-0"
+												aria-hidden="true"
+											/>
+										</a>
+									)}
+									{infograficoUrl && (
+										<a
+											href={infograficoUrl}
+											target="_blank"
+											rel="noopener noreferrer"
+											className="bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-blue-500/50 rounded-2xl p-5 flex items-center justify-between gap-3 transition-colors"
+										>
+											<div className="flex items-center gap-3">
+												<ImageIcon
+													className="w-5 h-5 text-emerald-400 shrink-0"
+													aria-hidden="true"
+												/>
+												<div>
+													<div className="font-bold text-white text-sm">
+														Infográfico Síntese (PNG)
+													</div>
+													<div className="text-xs text-slate-400">
+														Visualizar mapa visual em alta resolução
+													</div>
+												</div>
+											</div>
+											<ExternalLink
+												className="w-4 h-4 text-slate-400 shrink-0"
+												aria-hidden="true"
+											/>
+										</a>
+									)}
 								</div>
 							)}
 						</div>

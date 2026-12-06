@@ -5,6 +5,7 @@ import {
 	type ReactNode,
 	useCallback,
 	useContext,
+	useEffect,
 	useMemo,
 	useRef,
 	useState,
@@ -56,18 +57,29 @@ export function ModalQueueProvider({ children }: ModalQueueProviderProps) {
 	const [pendingEvents, setPendingEvents] = useState<QueuedEvent[]>([]);
 	const [activeModal, setActiveModalState] = useState<ModalType>(null);
 	const [lastModalClosedAt, setLastModalClosedAt] = useState<number>(0);
+	const [cooldownTick, setCooldownTick] = useState(0);
 
 	// Refs para controle de fluxo
 	const isProcessingRef = useRef(false);
 	const lastQueueUpdateRef = useRef<number>(0);
+	const cooldownTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
 	// Cooldown de 2 segundos entre modais
 	const MODAL_COOLDOWN_MS = 2000;
+
+	useEffect(() => {
+		return () => {
+			if (cooldownTimerRef.current) {
+				clearTimeout(cooldownTimerRef.current);
+			}
+		};
+	}, []);
 
 	/**
 	 * Verifica se um modal pode ser exibido
 	 */
 	const canShowModal = useCallback((): boolean => {
+		void cooldownTick;
 		// Guard: Prevenir se estiver processando
 		if (isProcessingRef.current) {
 			return false;
@@ -89,7 +101,7 @@ export function ModalQueueProvider({ children }: ModalQueueProviderProps) {
 		}
 
 		return true;
-	}, [activeModal, lastModalClosedAt]);
+	}, [activeModal, lastModalClosedAt, cooldownTick]);
 
 	/**
 	 * Adiciona um dilema à fila com prioridade
@@ -102,6 +114,9 @@ export function ModalQueueProvider({ children }: ModalQueueProviderProps) {
 		};
 
 		setPendingEvents((prev) => {
+			if (prev.some((item) => item.dilemma.id === dilemma.id)) {
+				return prev;
+			}
 			const updated = [...prev, queuedEvent];
 			// Ordena por prioridade (maior primeiro) e depois por timestamp
 			updated.sort((a, b) => {
@@ -163,9 +178,17 @@ export function ModalQueueProvider({ children }: ModalQueueProviderProps) {
 	const setActiveModal = useCallback((type: ModalType) => {
 		setActiveModalState(type);
 
+		if (cooldownTimerRef.current) {
+			clearTimeout(cooldownTimerRef.current);
+			cooldownTimerRef.current = null;
+		}
+
 		if (type === null) {
-			// Modal fechado - registrar timestamp para cooldown
+			// Modal fechado - registrar timestamp para cooldown e acordar fila após expirar
 			setLastModalClosedAt(Date.now());
+			cooldownTimerRef.current = setTimeout(() => {
+				setCooldownTick((tick) => tick + 1);
+			}, MODAL_COOLDOWN_MS + 50);
 			console.log("[ModalQueue] Modal closed, starting cooldown");
 		} else {
 			console.log(`[ModalQueue] Modal opened: ${type}`);
