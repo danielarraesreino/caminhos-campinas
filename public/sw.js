@@ -1,5 +1,5 @@
-const CACHE_NAME = "caminhos-brasil-v5";
-const AUDIO_CACHE = "caminhos-audio-v2";
+const CACHE_NAME = "caminhos-brasil-v6";
+const AUDIO_CACHE = "caminhos-audio-v3";
 
 const ASSETS_TO_CACHE = [
 	"/",

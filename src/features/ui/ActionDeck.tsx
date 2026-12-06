@@ -12,9 +12,11 @@ import {
 	Sunset,
 	ThermometerSun,
 	Utensils,
+	Volume2,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useGameContext } from "@/contexts/GameContext";
+import { useNarration } from "@/contexts/NarrationContext";
 import {
 	getDailyMission,
 	getDayPeriod,
@@ -64,6 +66,7 @@ export function ActionDeck() {
 		initPDU,
 	} = state;
 	const { playSfx } = useAudioSystem();
+	const { playAudioFile, playAudioPlaylist } = useNarration();
 
 	const [feedback, setFeedback] = useState<ActionFeedbackBanner | null>(null);
 	const feedbackTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -121,6 +124,10 @@ export function ActionDeck() {
 		advanceTime(resolution.hoursAdvance, { force: true });
 
 		playSfx(resolution.success ? "positive" : "negative");
+		playAudioFile(resolution.audioUrl, [resolution.summary], {
+			speaker: `Narrador • ${action.label}`,
+			caption: resolution.summary,
+		});
 
 		const chips: FeedbackChip[] = [];
 		if (resolution.moneyDelta !== 0) {
@@ -152,7 +159,18 @@ export function ActionDeck() {
 		}
 		feedbackTimerRef.current = setTimeout(() => {
 			setFeedback(null);
-		}, 3200);
+		}, 5500);
+	};
+
+	const handleSpeakOptions = () => {
+		playAudioPlaylist(
+			actions.map((act, idx) => ({
+				url: act.optionAudioUrl,
+				fallbackText: `Opção ${idx + 1}: ${act.optionSpeechText}`,
+				caption: `Opção ${idx + 1} — ${act.label}: ${act.subtitle} (${act.effectBadge}, +${act.hours}h)`,
+			})),
+			{ speaker: `Narrador • Opções (${period.label})` },
+		);
 	};
 
 	const renderPeriodIcon = () => {
@@ -242,6 +260,15 @@ export function ActionDeck() {
 							{period.label}
 						</span>
 						{renderWeatherPill()}
+						<button
+							type="button"
+							onClick={handleSpeakOptions}
+							aria-label="Ouvir todas as opções do turno em voz alta"
+							className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-amber-300 font-mono font-bold text-[10px] transition-colors"
+						>
+							<Volume2 className="w-3 h-3" aria-hidden="true" />
+							<span>Ouvir opções</span>
+						</button>
 					</div>
 
 					<div className="flex items-center gap-2 min-w-[180px] flex-1 sm:flex-initial justify-end">

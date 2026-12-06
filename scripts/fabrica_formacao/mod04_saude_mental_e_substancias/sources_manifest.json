@@ -1,0 +1,31 @@
+{
+	"module_number": "04",
+	"module_slug": "saude-mental-e-substancias",
+	"notebook_title": "Caminhos Brasil - Modulo 04 - Saude Mental Trauma e Substancias",
+	"prompts": {
+		"audio": "Conversa sobria e baseada em evidencias (RAPS Portaria MS 3.088/2011, LENAD/UNIFESP, Fiocruz e OPAS) sobre saude mental, privacao de sono, trauma e uso de alcool e outras substancias na situacao de rua, diferenciando urgencia (SAMU 192 / UPA) de cuidado continuo em CAPS e CAPS AD.",
+		"video": "Video explicativo sobrio em portugues brasileiro sobre a relacao entre privacao na rua, trauma psicossocial e uso de substancias, destacando o funcionamento da RAPS (CAPS, CAPS AD, Consultorio na Rua e SAMU 192).",
+		"slide-deck": "Apresentacao didatica completa do Modulo 4 (Saude Mental, Trauma e Uso de Substancias na Rua) com fluxo de atendimento RAPS e orientacoes de emergencia baseadas em Portaria MS 3.088/2011, LENAD e OPAS.",
+		"infographic": "Fluxograma claro da RAPS (Portaria MS 3.088/2011) para atuacao em situacao de rua: porta aberta territorial (UBS, eCR, CAPS, CAPS AD) vs urgencia medica aguda (SAMU 192, UPA, hospital geral).",
+		"mind-map": "Estruturar os conceitos do Modulo 4: hipervigilancia e privacao de sono, bidirecionalidade uso de substancias e rua, erro de rotular tudo como vicio, fluxos CAPS/CAPS AD e emergencia SAMU 192.",
+		"flashcards": "Cartoes de revisao sobre privacao de sono e crises psiquicas, papel do CAPS AD na RAPS e prioridade clinica em emergencias.",
+		"quiz": "Questoes de compreensao sobre RAPS, atuacao do CAPS AD, evidencias LENAD/Fiocruz sobre alcool/substancias e conduta diante de crise aguda."
+	},
+	"sources": [
+		{
+			"title": "Portaria MS nº 3.088/2011 (RAPS), Evidências LENAD/UNIFESP, Fiocruz e OPAS",
+			"type": "file",
+			"url": "scripts/fabrica_formacao/mod04_saude_mental_e_substancias/portaria_ms_3088_raps_lenad_opas.md"
+		},
+		{
+			"title": "Dados Oficiais Auditáveis — Campinas/SP (IBGE 3509502, 15 CAPS CNES/MS)",
+			"type": "file",
+			"url": "scripts/fabrica_formacao/mod01_o_estar_na_rua/dados_oficiais_campinas_3509502.md"
+		},
+		{
+			"title": "Roteiro Autoral Caminhos Brasil — Módulo 04 (Saúde Mental e Substâncias)",
+			"type": "file",
+			"url": "scripts/fabrica_formacao/mod04_saude_mental_e_substancias/roteiro_autoral_mod04.md"
+		}
+	]
+}

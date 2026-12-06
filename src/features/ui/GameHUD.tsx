@@ -22,6 +22,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useGameContext } from "@/contexts/GameContext";
+import { useNarration } from "@/contexts/NarrationContext";
 import { useAudioSystem } from "@/hooks/useAudioSystem";
 import { CofreDrawer } from "./CofreDrawer";
 import { InteractiveStatus } from "./InteractiveStatus";
@@ -41,17 +42,26 @@ export function GameHUD({
 	const [isMuted, setIsMuted] = useState(false);
 	const [isCofreOpen, setIsCofreOpen] = useState(false);
 	const { setVolume, initAudio } = useAudioSystem();
+	const { clearNarrationQueue } = useNarration();
 
-	// 🔊 AUDIO FIRST: Inicializar estado mute do localStorage
+	// 🔊 AUDIO FIRST: Inicializar estado mute do localStorage e sincronizar com o narrador
 	useEffect(() => {
 		if (typeof window === "undefined") return;
-		const savedMute = localStorage.getItem("caminhos_audio_muted");
-		if (savedMute === "true") {
-			setIsMuted(true);
-			setVolume(0);
-		} else {
-			initAudio(); // Inicializa áudio se não estiver mudo
-		}
+		const syncFromStorage = () => {
+			const muted = localStorage.getItem("caminhos_audio_muted") === "true";
+			setIsMuted(muted);
+			if (muted) {
+				setVolume(0);
+			} else {
+				setVolume(0.18);
+				initAudio();
+			}
+		};
+		syncFromStorage();
+		window.addEventListener("caminhos-audio-mute-change", syncFromStorage);
+		return () => {
+			window.removeEventListener("caminhos-audio-mute-change", syncFromStorage);
+		};
 	}, [setVolume, initAudio]);
 
 	// 🔊 AUDIO FIRST: Toggle mute e persistir
@@ -60,8 +70,13 @@ export function GameHUD({
 		setIsMuted(newMuted);
 		setVolume(newMuted ? 0 : 0.18);
 		localStorage.setItem("caminhos_audio_muted", String(newMuted));
-		if (!newMuted) {
+		if (newMuted) {
+			clearNarrationQueue();
+		} else {
 			initAudio(); // Garante inicialização do áudio ao desmutar
+		}
+		if (typeof window !== "undefined") {
+			window.dispatchEvent(new Event("caminhos-audio-mute-change"));
 		}
 	};
 

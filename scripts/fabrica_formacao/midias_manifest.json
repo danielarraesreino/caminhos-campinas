@@ -62,6 +62,68 @@
       "audioUrl": "/formacao-midias/o-estar-na-rua/podcast.m4a",
       "slidesUrl": "/formacao-midias/o-estar-na-rua/slides_mod01.pdf",
       "videoUrl": "/formacao-midias/o-estar-na-rua/video_mod01.mp4"
+    },
+    "retrato-real-brasil": {
+      "statusMidia": "disponivel",
+      "files": [
+        {
+          "filename": "flashcards_mod02.json",
+          "size_bytes": 26692,
+          "sha256": "25989816e55e23011ccc42e4a838c02f5af0904af8144135c991b22e46058491",
+          "valid": false
+        },
+        {
+          "filename": "infografico_mod02.png",
+          "size_bytes": 4579735,
+          "sha256": "d2a9c0bdf8f1cc3c04b51af70dc8412eac2b8ca5c06888da385b8b6f8885a72a",
+          "valid": true
+        },
+        {
+          "filename": "mapa_mental_mod02.json",
+          "size_bytes": 4069,
+          "sha256": "b3cafd6fa0a0c30f101b854ee802040d61fb8fe7b63299c70956675c5a8e6291",
+          "valid": false
+        },
+        {
+          "filename": "podcast.m4a",
+          "size_bytes": 7655332,
+          "sha256": "fcc5c0b3086596b1b361506b0d22cb7e78cddbe2151b40d0e1dc2e60a23b24d8",
+          "ffprobe_checked": true,
+          "valid": true,
+          "duration_seconds": 1217.82,
+          "codecs": [
+            "aac"
+          ]
+        },
+        {
+          "filename": "quiz_mod02.json",
+          "size_bytes": 15423,
+          "sha256": "4198be9787ea0fa44416c7f2d29a87fb3e4ee4ae1c1aefc95febce823973d89f",
+          "valid": false
+        },
+        {
+          "filename": "slides_mod02.pdf",
+          "size_bytes": 2221239,
+          "sha256": "3a257d96608b33a2c3298a8ba981531e85883ff677acfb3f0c2d52b637d69e85",
+          "valid": true
+        },
+        {
+          "filename": "video_mod02.mp4",
+          "size_bytes": 7133924,
+          "sha256": "3fe03c070e03a5b9964d4553b4c4c21bef182d90436b816e6f1d4b6d3a2f933a",
+          "ffprobe_checked": true,
+          "valid": true,
+          "duration_seconds": 391.08,
+          "codecs": [
+            "h264",
+            "aac"
+          ]
+        }
+      ],
+      "infograficoUrl": "/formacao-midias/retrato-real-brasil/infografico_mod02.png",
+      "audioUrl": "/formacao-midias/retrato-real-brasil/podcast.m4a",
+      "slidesUrl": "/formacao-midias/retrato-real-brasil/slides_mod02.pdf",
+      "videoUrl": "/formacao-midias/retrato-real-brasil/video_mod02.mp4"
     }
   }
 }

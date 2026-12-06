@@ -1,0 +1,31 @@
+{
+	"module_number": "02",
+	"module_slug": "retrato-real-brasil",
+	"notebook_title": "Caminhos Brasil - Modulo 02 - O Retrato Real no Brasil",
+	"prompts": {
+		"audio": "Conversa sobria e educativa em portugues brasileiro comparando dados oficiais auditaveis (IBGE, CadUnico Sagicad-MDS, IPEA e Censo FEAC 2024 Campinas: 1557 pessoas, 74,9% trabalho formal previo, 71,5% conflitos familiares, 67,8% pretas ou pardas) contra mitos e preconceitos comuns sobre a populacao em situacao de rua.",
+		"video": "Video explicativo sobrio em portugues brasileiro contrastando mitos e evidencias oficiais (IBGE 3509502, CadUnico/MDS, IPEA, CNES/MS e Censo FEAC 2024), explicando diferenca entre censo noturno e CadUnico, subnotificacao de mulheres e etica LGPD.",
+		"slide-deck": "Apresentacao didatica completa do Modulo 2 (O Retrato Real no Brasil — Dados Oficiais vs Mitos) para educadores sociais e gestores publicos, com graficos conceituais claros e fontes verificadas IBGE, IPEA, MDS e FEAC 2024.",
+		"infographic": "Infografico comparativo em portugues brasileiro (Mitos vs Dados Reais — IBGE 3509502 / FEAC 2024 / IPEA / CadUnico MDS) destacando trabalho previo (74,9%), rupturas familiares (71,5%), recorte racial (67,8%), cobertura de vagas e protecao LGPD.",
+		"mind-map": "Estruturar os conceitos do Modulo 2: diferenca metodologica censo noturno vs CadUnico, desconstrucao de mitos, indicadores auditaveis IBGE 3509502, CNES/MS e IPEA, subnotificacao feminina e etica LGPD.",
+		"flashcards": "Cartoes de revisao sobre leitura critica de dados censitarios, CadUnico, indicadores FEAC 2024, chave IBGE e LGPD.",
+		"quiz": "Questoes objetivas sobre Censo FEAC 2024, CadUnico, chave IBGE 7 digitos, IPEA Mapa das OSCs e subnotificacao de mulheres."
+	},
+	"sources": [
+		{
+			"title": "Dossiê Oficial IBGE, IPEA, CadÚnico Sagicad-MDS e CNES/MS — Módulo 02",
+			"type": "file",
+			"url": "scripts/fabrica_formacao/mod02_retrato_real_brasil/dossie_ibge_ipea_cadunico_mds.md"
+		},
+		{
+			"title": "Dados Oficiais Auditáveis — Campinas/SP (IBGE 3509502, CNES/MS e IPEA)",
+			"type": "file",
+			"url": "scripts/fabrica_formacao/mod01_o_estar_na_rua/dados_oficiais_campinas_3509502.md"
+		},
+		{
+			"title": "Roteiro Autoral Caminhos Brasil — Módulo 02 (Dados Oficiais vs. Mitos)",
+			"type": "file",
+			"url": "scripts/fabrica_formacao/mod02_retrato_real_brasil/roteiro_autoral_mod02.md"
+		}
+	]
+}

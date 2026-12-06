@@ -1,0 +1,31 @@
+{
+	"module_number": "03",
+	"module_slug": "politicas-publicas-suas-sus",
+	"notebook_title": "Caminhos Brasil - Modulo 03 - Politicas Publicas SUAS e SUS",
+	"prompts": {
+		"audio": "Conversa sobria e pratica em portugues brasileiro explicando como funcionam SUAS e SUS para a populacao em situacao de rua: Decreto 7.053/2009, ADPF 976 do STF (proibicao de confisco de bens e remocao forcada), Portaria MS 940/2011 (atendimento sem comprovante de endereco), Centro POP, SEAS, Abrigos e Consultorio na Rua.",
+		"video": "Video explicativo sobrio em portugues brasileiro mapeando direitos e equipamentos publicos: Decreto 7.053/2009, ADPF 976 (STF), Portaria MS 940/2011, diferenca entre Centro POP, CRAS, CREAS, Abrigo e Consultorio na Rua.",
+		"slide-deck": "Apresentacao didatica completa do Modulo 3 (Politicas Publicas na Pratica: SUAS e SUS) para educadores sociais com fluxos praticos de encaminhamento e marcos legais.",
+		"infographic": "Mapa visual claro dos equipamentos SUAS e SUS (SEAS, Centro POP, Abrigo, Consultorio na Rua, UBS, CAPS, UPA) com base no Decreto 7.053/2009, ADPF 976 e Portaria MS 940/2011.",
+		"mind-map": "Estruturar os conceitos do Modulo 3: Decreto 7.053/2009, ADPF 976, Portaria MS 940/2011, rede SUAS (Centro POP, SEAS, Abrigo) e rede SUS (eCR, UBS, CAPS, UPA).",
+		"flashcards": "Cartoes de revisao sobre ADPF 976, Portaria MS 940/2011, diferenca Centro POP vs Abrigo e papel do Consultorio na Rua.",
+		"quiz": "Questoes praticas de entendimento sobre dispensa de comprovante de residencia no SUS, atuacao do Consultorio na Rua e vedacoes da ADPF 976."
+	},
+	"sources": [
+		{
+			"title": "Decreto Federal nº 7.053/2009 — Política Nacional Pop Rua (Câmara / Senado)",
+			"type": "file",
+			"url": "scripts/fabrica_formacao/mod01_o_estar_na_rua/decreto_7053_2009_camara_senado.md"
+		},
+		{
+			"title": "Marco Normativo ADPF 976 (STF), Portaria MS nº 940/2011 e Fluxo SUAS/SUS",
+			"type": "file",
+			"url": "scripts/fabrica_formacao/mod03_politicas_publicas_suas_sus/marco_adpf_976_portaria_ms_940_suas_sus.md"
+		},
+		{
+			"title": "Roteiro Autoral Caminhos Brasil — Módulo 03 (SUAS e SUS na Prática)",
+			"type": "file",
+			"url": "scripts/fabrica_formacao/mod03_politicas_publicas_suas_sus/roteiro_autoral_mod03.md"
+		}
+	]
+}

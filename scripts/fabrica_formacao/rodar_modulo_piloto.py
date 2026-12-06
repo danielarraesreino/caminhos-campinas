@@ -146,15 +146,37 @@ GENERATION_SPECS: list[tuple[str, list[str]]] = [
 	),
 ]
 
-DOWNLOAD_TARGETS: list[tuple[str, str, list[str]]] = [
-	("audio", "podcast.m4a", []),
-	("video", "video_mod01.mp4", []),
-	("slide-deck", "slides_mod01.pdf", ["--format", "pdf"]),
-	("infographic", "infografico_mod01.png", []),
-	("mind-map", "mapa_mental_mod01.json", []),
-	("flashcards", "flashcards_mod01.json", ["--format", "json"]),
-	("quiz", "quiz_mod01.json", ["--format", "json"]),
-]
+def build_generation_specs(manifest: dict[str, Any] | None = None) -> list[tuple[str, list[str]]]:
+	"""Monta os prompts de geração por módulo mantendo as flags padrão em pt_BR."""
+	custom_prompts = manifest.get("prompts") if isinstance(manifest, dict) else None
+	specs: list[tuple[str, list[str]]] = []
+	for kind, base_args in GENERATION_SPECS:
+		prompt_override = (
+			custom_prompts.get(kind) if isinstance(custom_prompts, dict) else None
+		)
+		if isinstance(prompt_override, str) and prompt_override.strip():
+			args = [*base_args[:-2], prompt_override.strip(), base_args[-1]]
+		else:
+			args = list(base_args)
+		specs.append((kind, args))
+	return specs
+
+
+def build_download_targets(module_tag: str = "mod01") -> list[tuple[str, str, list[str]]]:
+	"""Define os nomes de arquivos baixados para cada módulo (`mod01`..`mod08`)."""
+	tag = module_tag.strip() or "mod01"
+	return [
+		("audio", "podcast.m4a", []),
+		("video", f"video_{tag}.mp4", []),
+		("slide-deck", f"slides_{tag}.pdf", ["--format", "pdf"]),
+		("infographic", f"infografico_{tag}.png", []),
+		("mind-map", f"mapa_mental_{tag}.json", []),
+		("flashcards", f"flashcards_{tag}.json", ["--format", "json"]),
+		("quiz", f"quiz_{tag}.json", ["--format", "json"]),
+	]
+
+
+DOWNLOAD_TARGETS: list[tuple[str, str, list[str]]] = build_download_targets("mod01")
 
 
 def _run_nlm(
@@ -227,7 +249,7 @@ def build_execution_plan(
 	plan.append(
 		[nlm_bin, "--profile", profile, "source", "list", "-n", "<NOTEBOOK_ID>", "--json"]
 	)
-	for _, gen_args in GENERATION_SPECS:
+	for _, gen_args in build_generation_specs(manifest):
 		plan.append([nlm_bin, "--profile", profile, *gen_args, "-n", "<NOTEBOOK_ID>"])
 	return plan
 
@@ -241,6 +263,7 @@ def download_artifacts(
 	strip_logo: bool = True,
 	optimize_media: bool = True,
 	video_delivery_dir: Path | None = None,
+	module_tag: str = "mod01",
 ) -> dict[str, Any]:
 	"""Aguarda artefatos pendentes no NotebookLM, remove selo (M2+), otimiza mídias, baixa e audita com ffprobe."""
 	out_dir.mkdir(parents=True, exist_ok=True)
@@ -277,7 +300,7 @@ def download_artifacts(
 			)
 
 	downloads: dict[str, Any] = {}
-	for art_type, filename, extra_flags in DOWNLOAD_TARGETS:
+	for art_type, filename, extra_flags in build_download_targets(module_tag):
 		dest = out_dir / filename
 		cmd = [
 			"download",
@@ -379,13 +402,13 @@ def main() -> int:
 	)
 	parser.add_argument(
 		"--out-dir",
-		default=str(DEFAULT_MEDIA_OUT),
-		help="Diretório de saída das mídias baixadas",
+		default=None,
+		help="Diretório de saída das mídias baixadas (padrão: public/formacao-midias/<module_slug>)",
 	)
 	parser.add_argument(
 		"--video-delivery-dir",
-		default=str(DEFAULT_VIDEO_DELIVERY_DIR),
-		help="Pasta central de entrega de vídeos na máquina do Dan",
+		default=None,
+		help="Pasta central de entrega de vídeos na máquina do Dan (padrão: OUTPUTS_VIDEOS_CENTRAL/caminhos_brasil/modXX_<slug>)",
 	)
 	parser.add_argument(
 		"--keep-notebooklm-logo",
@@ -399,8 +422,30 @@ def main() -> int:
 	)
 	args = parser.parse_args()
 
-	out_dir = Path(args.out_dir)
-	video_delivery_dir = Path(args.video_delivery_dir)
+	manifest_path = Path(args.manifest)
+	manifest: dict[str, Any] = {}
+	if manifest_path.exists():
+		manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+
+	module_slug = str(manifest.get("module_slug") or "o-estar-na-rua")
+	module_num = str(manifest.get("module_number") or "01").zfill(2)
+	module_tag = f"mod{module_num}"
+	out_dir = (
+		Path(args.out_dir)
+		if args.out_dir
+		else (PROJECT_ROOT / "public" / "formacao-midias" / module_slug)
+	)
+	video_delivery_dir = (
+		Path(args.video_delivery_dir)
+		if args.video_delivery_dir
+		else (
+			Path.home()
+			/ "Área de trabalho"
+			/ "OUTPUTS_VIDEOS_CENTRAL"
+			/ "caminhos_brasil"
+			/ f"{module_tag}_{module_slug.replace('-', '_')}"
+		)
+	)
 	strip_logo = not args.keep_notebooklm_logo
 	optimize_media = not args.skip_optimize
 
@@ -417,12 +462,13 @@ def main() -> int:
 			strip_logo=strip_logo,
 			optimize_media=optimize_media,
 			video_delivery_dir=video_delivery_dir,
+			module_tag=module_tag,
 		)
 		print(json.dumps(dl_report, ensure_ascii=False, indent=2))
 		return 0
 
-	manifest_path = Path(args.manifest)
-	manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+	if not manifest:
+		manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
 
 	ok, report = validate_sources_payload(manifest)
 	if not ok:
@@ -530,7 +576,7 @@ def main() -> int:
 			return 1
 
 	artifacts: dict[str, Any] = {}
-	for artifact_kind, gen_args in GENERATION_SPECS:
+	for artifact_kind, gen_args in build_generation_specs(manifest):
 		proc = _run_nlm(args.nlm_bin, args.profile, [*gen_args, "-n", notebook_id])
 		artifacts[artifact_kind] = {
 			"ok": proc.returncode == 0,
@@ -550,10 +596,13 @@ def main() -> int:
 			strip_logo=strip_logo,
 			optimize_media=optimize_media,
 			video_delivery_dir=video_delivery_dir,
+			module_tag=module_tag,
 		)
 
+	run_out_path = manifest_path.parent / "notebook_run.json"
 	run_record = {
-		"module_slug": manifest.get("module_slug", "o-estar-na-rua"),
+		"module_number": module_num,
+		"module_slug": module_slug,
 		"notebook_id": notebook_id,
 		"notebook_title": title,
 		"profile": args.profile,
@@ -562,15 +611,15 @@ def main() -> int:
 		"artifacts": artifacts,
 		"download_summary": download_summary,
 		"next_steps": [
-			f"Baixar e auditar quando prontos: python3 scripts/fabrica_formacao/rodar_modulo_piloto.py --download-only {notebook_id}",
+			f"Baixar e auditar quando prontos: python3 scripts/fabrica_formacao/rodar_modulo_piloto.py --manifest {manifest_path} --download-only {notebook_id}",
 			"Fazer revisão humana das peças antes de alterar statusMidia no formacaoCatalog.ts",
 		],
 	}
-	DEFAULT_RUN_OUT.write_text(
+	run_out_path.write_text(
 		json.dumps(run_record, ensure_ascii=False, indent=2) + "\n",
 		encoding="utf-8",
 	)
-	print(f"📄 Registro salvo em {DEFAULT_RUN_OUT}")
+	print(f"📄 Registro salvo em {run_out_path}")
 	return 0
 
 

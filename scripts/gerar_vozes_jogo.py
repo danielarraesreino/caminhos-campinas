@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
 """
 gerar_vozes_jogo.py — Gera narrações em voz neural PT-BR gratuita (`edge-tts`)
-para dilemas do jogo, convertidas para MP3 mono leve (`48 kbps`, `24 kHz`)
-em `public/audio/dilemas/<id>.mp3`.
+para dilemas (com opções), desfechos e ações de turno do jogo em MP3 mono leve
+(`48 kbps`, `24 kHz`) dentro de `public/audio/`.
 """
 
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
 import json
 import subprocess
 import tempfile
+import time
 from pathlib import Path
 from typing import Any
 
@@ -20,6 +22,30 @@ DEFAULT_DILEMMAS = PROJECT_ROOT / "src" / "data" / "dilemmas-campinas.json"
 DEFAULT_OUT_DIR = PROJECT_ROOT / "public" / "audio" / "dilemas"
 EDGE_TTS_BIN = Path.home() / ".local" / "bin" / "edge-tts"
 DEFAULT_VOICE = "pt-BR-AntonioNeural"
+
+ACTION_OPTION_AUDIO_SCRIPTS: dict[str, str] = {
+	"bom_prato": "Opção de alimentação: Bom Prato. Refeição quente a preço popular, recupera 30 de fome em 2 horas.",
+	"doacao": "Opção de alimentação: Buscar Marmita ou Doação solidária na região, recupera 18 de fome em 2 horas.",
+	"carrinho": "Opção de trabalho: Fazer Corre com carrinho de reciclagem, rende 18 reais em 2 horas com 25 por cento de risco de imprevisto.",
+	"bico": "Opção de trabalho: Fazer Corre ou Bico em reciclagem e diária, rende 14 reais em 2 horas com 25 por cento de risco de imprevisto.",
+	"centro_pop": "Opção de rede pública: Ir ao Centro POP ou SUS para acolhimento técnico, recupera 12 de dignidade e 10 de saúde em 2 horas.",
+	"upa_noturno": "Opção de rede pública: Buscar UPA 24 horas ou apoio de plantão noturno, recupera 12 de saúde em 2 horas.",
+	"chuva_exposta": "Opção de descanso: Descansar sob chuva fora de abrigo, recupera 16 de energia mas pode afetar a saúde.",
+	"pernoite": "Opção de descanso: Pernoite noturno para recuperar 28 de energia e 10 de sanidade em 6 horas.",
+	"pausa": "Opção de descanso: Pausa restauradora para recuperar 28 de energia e 10 de sanidade em 4 horas.",
+}
+
+ACTION_OUTCOME_AUDIO_SCRIPTS: dict[str, str] = {
+	"alimentacao_bom_prato": "Refeição quente no Bom Prato renova sua saciedade e disposição.",
+	"alimentacao_doacao": "Você percorreu a região e garantiu uma marmita solidária para segurar a fome.",
+	"trabalho_fail": "Imprevisto na rua atrapalhou o turno: só entraram 4 reais e o cansaço pesou.",
+	"trabalho_ok_carrinho": "Corre finalizado com carrinho: mais 18 reais no caixa para alimento e proteção.",
+	"trabalho_ok_bico": "Corre finalizado: mais 14 reais no caixa para alimento e proteção.",
+	"rede_centro_pop": "Acolhimento técnico no Centro POP e SUS avançou seus direitos e sua saúde.",
+	"rede_upa_noturno": "Atendimento na UPA 24 horas e rede de plantão estabilizou seu corpo.",
+	"descanso_chuva": "Chuva e umidade sem abrigo completo reduziram o descanso e afetaram sua saúde.",
+	"descanso_ok": "Descanso recuperou parte da energia e trouxe alívio à mente.",
+}
 
 PILOT_DILEMMA_IDS = [
 	"intro_acordar_praca",
@@ -66,65 +92,93 @@ def _probe_audio(path: Path) -> dict[str, Any]:
 	return json.loads(proc.stdout or "{}")
 
 
-def synthesize_dilemma_voice(
-	dilemma: dict[str, Any],
-	out_dir: Path,
+def build_dilemma_voice_text(dilemma: dict[str, Any]) -> str:
+	title = str(dilemma.get("title") or "").strip()
+	desc = str(dilemma.get("description") or "").strip()
+	options = dilemma.get("options") or []
+	opt_parts = [
+		f"Opção {i + 1}: {str(o.get('label') or '').strip()}."
+		for i, o in enumerate(options)
+		if str(o.get("label") or "").strip()
+	]
+	options_text = (" Suas opções são: " + " ".join(opt_parts)) if opt_parts else ""
+	return f"{title}. {desc}{options_text}".strip()
+
+
+def synthesize_text_to_mp3(
+	item_id: str,
+	text: str,
+	dest: Path,
 	*,
 	voice: str = DEFAULT_VOICE,
 	edge_bin: Path = EDGE_TTS_BIN,
+	skip_existing: bool = False,
+	retries: int = 2,
 ) -> dict[str, Any]:
-	dilemma_id = str(dilemma["id"])
-	title = str(dilemma.get("title") or "").strip()
-	desc = str(dilemma.get("description") or "").strip()
-	text = f"{title}. {desc}".strip()
-	out_dir.mkdir(parents=True, exist_ok=True)
-	dest = out_dir / f"{dilemma_id}.mp3"
+	dest.parent.mkdir(parents=True, exist_ok=True)
+	if skip_existing and dest.exists() and dest.stat().st_size > 1000:
+		probe = _probe_audio(dest)
+		fmt = probe.get("format") or {}
+		return {
+			"id": item_id,
+			"path": str(dest),
+			"size_bytes": dest.stat().st_size,
+			"duration_sec": round(float(fmt.get("duration") or 0.0), 2),
+			"bit_rate": int(fmt.get("bit_rate") or 0),
+			"voice": voice,
+			"skipped": True,
+		}
 
-	with tempfile.TemporaryDirectory(prefix="edge_voice_") as tmp:
-		raw_mp3 = Path(tmp) / f"{dilemma_id}_raw.mp3"
-		tts_cmd = [
-			str(edge_bin),
-			"--voice",
-			voice,
-			"--text",
-			text,
-			"--write-media",
-			str(raw_mp3),
-		]
-		tts_proc = subprocess.run(tts_cmd, capture_output=True, text=True, check=False)
-		if tts_proc.returncode != 0:
-			raise RuntimeError(
-				f"edge-tts falhou para {dilemma_id}: {tts_proc.stderr or tts_proc.stdout}"
-			)
+	last_err = ""
+	for attempt in range(retries + 1):
+		with tempfile.TemporaryDirectory(prefix="edge_voice_") as tmp:
+			raw_mp3 = Path(tmp) / f"{item_id}_raw.mp3"
+			tts_cmd = [
+				str(edge_bin),
+				"--voice",
+				voice,
+				"--text",
+				text,
+				"--write-media",
+				str(raw_mp3),
+			]
+			tts_proc = subprocess.run(tts_cmd, capture_output=True, text=True, check=False)
+			if tts_proc.returncode != 0 or not raw_mp3.exists() or raw_mp3.stat().st_size == 0:
+				last_err = tts_proc.stderr or tts_proc.stdout or "edge-tts falhou"
+				if attempt < retries:
+					time.sleep(1.0 * (attempt + 1))
+					continue
+				raise RuntimeError(f"edge-tts falhou para {item_id}: {last_err}")
 
-		ff_cmd = [
-			"ffmpeg",
-			"-y",
-			"-v",
-			"error",
-			"-i",
-			str(raw_mp3),
-			"-vn",
-			"-c:a",
-			"libmp3lame",
-			"-b:a",
-			"48k",
-			"-ac",
-			"1",
-			"-ar",
-			"24000",
-			str(dest),
-		]
-		ff_proc = subprocess.run(ff_cmd, capture_output=True, text=True, check=False)
-		if ff_proc.returncode != 0:
-			raise RuntimeError(
-				f"ffmpeg falhou ao comprimir voz {dilemma_id}: {ff_proc.stderr or ff_proc.stdout}"
-			)
+			ff_cmd = [
+				"ffmpeg",
+				"-y",
+				"-v",
+				"error",
+				"-i",
+				str(raw_mp3),
+				"-vn",
+				"-c:a",
+				"libmp3lame",
+				"-b:a",
+				"48k",
+				"-ac",
+				"1",
+				"-ar",
+				"24000",
+				str(dest),
+			]
+			ff_proc = subprocess.run(ff_cmd, capture_output=True, text=True, check=False)
+			if ff_proc.returncode != 0:
+				raise RuntimeError(
+					f"ffmpeg falhou ao comprimir voz {item_id}: {ff_proc.stderr or ff_proc.stdout}"
+				)
+			break
 
 	probe = _probe_audio(dest)
 	fmt = probe.get("format") or {}
 	return {
-		"id": dilemma_id,
+		"id": item_id,
 		"path": str(dest),
 		"size_bytes": dest.stat().st_size,
 		"duration_sec": round(float(fmt.get("duration") or 0.0), 2),
@@ -133,9 +187,30 @@ def synthesize_dilemma_voice(
 	}
 
 
+def synthesize_dilemma_voice(
+	dilemma: dict[str, Any],
+	out_dir: Path,
+	*,
+	voice: str = DEFAULT_VOICE,
+	edge_bin: Path = EDGE_TTS_BIN,
+	skip_existing: bool = False,
+) -> dict[str, Any]:
+	dilemma_id = str(dilemma["id"])
+	text = build_dilemma_voice_text(dilemma)
+	dest = out_dir / f"{dilemma_id}.mp3"
+	return synthesize_text_to_mp3(
+		dilemma_id,
+		text,
+		dest,
+		voice=voice,
+		edge_bin=edge_bin,
+		skip_existing=skip_existing,
+	)
+
+
 def main() -> int:
 	parser = argparse.ArgumentParser(
-		description="Gera narrações em voz neural edge-tts para dilemas do Caminhos Brasil."
+		description="Gera narrações em voz neural edge-tts para dilemas, desfechos e ações do Caminhos Brasil."
 	)
 	parser.add_argument(
 		"--dilemmas",
@@ -155,7 +230,7 @@ def main() -> int:
 	parser.add_argument(
 		"--ids",
 		nargs="*",
-		help="Lista opcional de IDs de dilemas (padrão: lote piloto de 5)",
+		help="Lista opcional de IDs de dilemas (padrão: lote piloto de 20)",
 	)
 	parser.add_argument(
 		"--all",
@@ -166,6 +241,27 @@ def main() -> int:
 		"--skip-existing",
 		action="store_true",
 		help="Pula arquivos .mp3 já existentes no diretório de saída",
+	)
+	parser.add_argument(
+		"--force-dilemmas",
+		action="store_true",
+		help="Força regeração dos MP3 principais dos dilemas mesmo com --skip-existing",
+	)
+	parser.add_argument(
+		"--include-consequences",
+		action="store_true",
+		help="Gera MP3s de todos os desfechos e reveses em public/audio/dilemas/desfechos/",
+	)
+	parser.add_argument(
+		"--include-actions",
+		action="store_true",
+		help="Gera MP3s de opções e resultados das ações de turno em public/audio/acoes/",
+	)
+	parser.add_argument(
+		"--workers",
+		type=int,
+		default=6,
+		help="Quantidade de workers paralelos para edge-tts (padrão: 6)",
 	)
 	args = parser.parse_args()
 
@@ -189,27 +285,93 @@ def main() -> int:
 		raise SystemExit(f"IDs de dilemas não encontrados: {missing}")
 
 	out_dir = Path(args.out_dir)
-	results = []
+	audio_root = out_dir.parent
+	jobs: list[tuple[str, str, Path, bool]] = []
+
 	for did in target_ids:
-		dest = out_dir / f"{did}.mp3"
-		if args.skip_existing and dest.exists() and dest.stat().st_size > 0:
-			probe = _probe_audio(dest)
-			fmt = probe.get("format") or {}
-			results.append(
-				{
-					"id": did,
-					"path": str(dest),
-					"size_bytes": dest.stat().st_size,
-					"duration_sec": round(float(fmt.get("duration") or 0.0), 2),
-					"bit_rate": int(fmt.get("bit_rate") or 0),
-					"voice": args.voice,
-					"skipped": True,
-				}
+		d = by_id[did]
+		skip_main = bool(args.skip_existing and not args.force_dilemmas)
+		jobs.append((did, build_dilemma_voice_text(d), out_dir / f"{did}.mp3", skip_main))
+
+		if args.include_consequences:
+			conseq_dir = out_dir / "desfechos"
+			for opt_idx, opt in enumerate(d.get("options") or []):
+				ok_text = str(
+					opt.get("consequence") or opt.get("consequence_success") or ""
+				).strip()
+				if not ok_text and str(opt.get("label") or "").strip():
+					ok_text = f"Decisão registrada: {str(opt['label']).strip()}."
+				if ok_text:
+					jobs.append(
+						(
+							f"{did}__opt{opt_idx}_ok",
+							ok_text,
+							conseq_dir / f"{did}__opt{opt_idx}_ok.mp3",
+							args.skip_existing,
+						)
+					)
+				fail_text = str(opt.get("consequence_failure") or "").strip()
+				if fail_text:
+					jobs.append(
+						(
+							f"{did}__opt{opt_idx}_fail",
+							fail_text,
+							conseq_dir / f"{did}__opt{opt_idx}_fail.mp3",
+							args.skip_existing,
+						)
+					)
+
+	if args.include_actions:
+		opts_dir = audio_root / "acoes" / "opcoes"
+		for key, text in ACTION_OPTION_AUDIO_SCRIPTS.items():
+			jobs.append(
+				(
+					f"acao_opt__{key}",
+					text,
+					opts_dir / f"{key}.mp3",
+					args.skip_existing,
+				)
 			)
-			continue
-		results.append(synthesize_dilemma_voice(by_id[did], out_dir, voice=args.voice))
-	print(json.dumps({"generated": results}, ensure_ascii=False, indent=2))
-	return 0
+		outcomes_dir = audio_root / "acoes"
+		for key, text in ACTION_OUTCOME_AUDIO_SCRIPTS.items():
+			jobs.append(
+				(
+					f"acao_out__{key}",
+					text,
+					outcomes_dir / f"{key}.mp3",
+					args.skip_existing,
+				)
+			)
+
+	results: list[dict[str, Any]] = []
+	errors: list[dict[str, str]] = []
+	workers = max(1, int(args.workers))
+	with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as executor:
+		future_map = {
+			executor.submit(
+				synthesize_text_to_mp3,
+				item_id,
+				text,
+				dest,
+				voice=args.voice,
+				skip_existing=skip_flag,
+			): item_id
+			for item_id, text, dest, skip_flag in jobs
+		}
+		for fut in concurrent.futures.as_completed(future_map):
+			item_id = future_map[fut]
+			try:
+				results.append(fut.result())
+			except Exception as exc:
+				errors.append({"id": item_id, "error": str(exc)})
+
+	summary = {
+		"total_jobs": len(jobs),
+		"generated_or_kept": len(results),
+		"errors": errors,
+	}
+	print(json.dumps(summary, ensure_ascii=False, indent=2))
+	return 0 if not errors else 1
 
 
 if __name__ == "__main__":

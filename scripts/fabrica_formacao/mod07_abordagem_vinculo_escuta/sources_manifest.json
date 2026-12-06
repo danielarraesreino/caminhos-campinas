@@ -1,0 +1,31 @@
+{
+	"module_number": "07",
+	"module_slug": "abordagem-vinculo-escuta",
+	"notebook_title": "Caminhos Brasil - Modulo 07 - Abordagem Vinculo e Escuta Qualificada",
+	"prompts": {
+		"audio": "Conversa sobria e pratica em portugues brasileiro para educadores sociais (CBO 5153-05 / Caderno SEAS MDS) sobre abordagem respeitosa na calcada, escuta qualificada, a regra de nunca prometer o que nao pode cumprir e cuidados com a equipe de campo.",
+		"video": "Video explicativo sobrio em portugues brasileiro demonstrando principios tecnicos da abordagem social na rua (SEAS/MDS e CBO 5153-05): aproximacao frontal sem invadir, nivelamento do olhar, escuta sem julgamento, combinados transparentes e trabalho em rede.",
+		"slide-deck": "Apresentacao didatica completa do Modulo 7 (Abordagem, Construcao de Vinculo e Escuta Qualificada) baseada na CBO 5153-05 (MTE) e Caderno SEAS (MDS).",
+		"infographic": "Guia pratico ilustrativo de abordagem respeitosa na rua (SEAS MDS / CBO 5153-05): o que fazer (anunciar-se de frente, nivelar olhar, cumprir pequenos combinados) e o que evitar (surpreender quem dorme, gravar sem autorizacao, fazer promessas vazias).",
+		"mind-map": "Estruturar os conceitos do Modulo 7: CBO 5153-05 Educador Social, aproximacao etica na calcada, escuta qualificada freireana, transparencia nos combinados e cuidado da equipe.",
+		"flashcards": "Cartoes de revisao sobre postura fisica na abordagem, regra de ouro sobre promessas de vaga e papel da CBO 5153-05.",
+		"quiz": "Questoes situacionais sobre conduta etica ao abordar alguem na calcada, transparencia diante de abrigo lotado e funcao do Educador Social."
+	},
+	"sources": [
+		{
+			"title": "CBO 5153-05 (MTE) — Educador Social e Caderno SEAS (MDS)",
+			"type": "file",
+			"url": "scripts/fabrica_formacao/mod07_abordagem_vinculo_escuta/cbo_5153_05_mte_caderno_seas_mds.md"
+		},
+		{
+			"title": "Decreto Federal nº 7.053/2009 — Diretrizes Pop Rua (Câmara / Senado)",
+			"type": "file",
+			"url": "scripts/fabrica_formacao/mod01_o_estar_na_rua/decreto_7053_2009_camara_senado.md"
+		},
+		{
+			"title": "Roteiro Autoral Caminhos Brasil — Módulo 07 (Abordagem, Vínculo e Escuta)",
+			"type": "file",
+			"url": "scripts/fabrica_formacao/mod07_abordagem_vinculo_escuta/roteiro_autoral_mod07.md"
+		}
+	]
+}

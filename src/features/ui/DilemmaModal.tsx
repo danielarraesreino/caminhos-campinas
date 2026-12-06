@@ -16,6 +16,13 @@ import type {
 	Dilemma,
 	DilemmaOption,
 } from "@/features/game-loop/dilemma-types";
+import {
+	buildDilemmaCaption,
+	buildDilemmaVoiceLines,
+	getDilemmaAudioUrl,
+	getDilemmaConsequenceAudioUrl,
+	getDilemmaOptionOutcomeText,
+} from "@/features/game-loop/narrationHelpers";
 import { useAudioSystem } from "@/hooks/useAudioSystem";
 import { useHaptics } from "@/hooks/useHaptics";
 import { useImpactLogger } from "@/hooks/useImpactLogger";
@@ -100,13 +107,7 @@ export function DilemmaModal({
 	const { auditResolution } = useImpactLogger();
 	const riskTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-	// Narration Context
-	const {
-		addToNarrationQueue,
-		playAudioFile,
-		clearNarrationQueue,
-		isNarrating,
-	} = useNarration();
+	const { playAudioFile, clearNarrationQueue, isNarrating } = useNarration();
 
 	// A11y States
 	const [zoomLevel, setZoomLevel] = useState(1);
@@ -116,10 +117,6 @@ export function DilemmaModal({
 			? dilemma.options[selectedOption]
 			: null
 		: null;
-
-	const buildDilemmaSpeechLines = useCallback((d: Dilemma): string[] => {
-		return [d.title, d.description];
-	}, []);
 
 	useEffect(() => {
 		return () => {
@@ -133,25 +130,39 @@ export function DilemmaModal({
 	const toggleSpeech = useCallback(() => {
 		if (isNarrating) {
 			clearNarrationQueue();
-		} else if (currentOption && !isRollingRisk) {
-			const text =
-				outcome === "failure" && currentOption.consequence_failure
-					? currentOption.consequence_failure
-					: currentOption.consequence;
-			addToNarrationQueue(text);
+		} else if (
+			dilemma &&
+			currentOption &&
+			outcome &&
+			selectedOption !== null &&
+			!isRollingRisk
+		) {
+			const text = getDilemmaOptionOutcomeText(currentOption, outcome);
+			playAudioFile(
+				getDilemmaConsequenceAudioUrl(dilemma, selectedOption, outcome),
+				[text],
+				{
+					speaker:
+						outcome === "failure" ? "Narrador • Revés" : "Narrador • Desfecho",
+					caption: text,
+				},
+			);
 		} else if (dilemma) {
 			playAudioFile(
-				`/audio/dilemas/${dilemma.id}.mp3`,
-				buildDilemmaSpeechLines(dilemma),
+				getDilemmaAudioUrl(dilemma.id),
+				buildDilemmaVoiceLines(dilemma),
+				{
+					speaker: dilemma.narrator || "Narrador • Dilema",
+					caption: buildDilemmaCaption(dilemma),
+				},
 			);
 		}
 	}, [
 		isNarrating,
 		clearNarrationQueue,
-		addToNarrationQueue,
 		playAudioFile,
-		buildDilemmaSpeechLines,
 		currentOption,
+		selectedOption,
 		isRollingRisk,
 		outcome,
 		dilemma,
@@ -163,7 +174,7 @@ export function DilemmaModal({
 
 	const hasAutoPlayedRef = useRef<string | null>(null);
 
-	// 🔊 AUDIO FIRST: Efeitos sonoros e narração quando o dilema aparece
+	// 🔊 AUDIO FIRST: Efeitos sonoros e narração quando o dilema aparece (inclui todas as opções)
 	useEffect(() => {
 		if (dilemma && hasAutoPlayedRef.current !== dilemma.id) {
 			hasAutoPlayedRef.current = dilemma.id;
@@ -183,8 +194,12 @@ export function DilemmaModal({
 
 			const ttsTimer = setTimeout(() => {
 				playAudioFile(
-					`/audio/dilemas/${dilemma.id}.mp3`,
-					buildDilemmaSpeechLines(dilemma),
+					getDilemmaAudioUrl(dilemma.id),
+					buildDilemmaVoiceLines(dilemma),
+					{
+						speaker: dilemma.narrator || "Narrador • Dilema",
+						caption: buildDilemmaCaption(dilemma),
+					},
 				);
 			}, 350);
 
@@ -202,29 +217,42 @@ export function DilemmaModal({
 		playAmbience,
 		stopAmbience,
 		playAudioFile,
-		buildDilemmaSpeechLines,
 		clearNarrationQueue,
 	]);
 
-	// Auto-play TTS for Consequences (Outcome)
+	// Auto-play MP3 neural (com fallback PT-BR) para o desfecho da escolha
 	useEffect(() => {
-		if (outcome && currentOption && !isRollingRisk) {
+		if (
+			dilemma &&
+			outcome &&
+			currentOption &&
+			selectedOption !== null &&
+			!isRollingRisk
+		) {
 			const consequenceTimer = setTimeout(() => {
 				clearNarrationQueue();
-				const text =
-					outcome === "failure" && currentOption.consequence_failure
-						? currentOption.consequence_failure
-						: currentOption.consequence;
-				addToNarrationQueue(text);
+				const text = getDilemmaOptionOutcomeText(currentOption, outcome);
+				const consequenceUrl = getDilemmaConsequenceAudioUrl(
+					dilemma,
+					selectedOption,
+					outcome,
+				);
+				playAudioFile(consequenceUrl, [text], {
+					speaker:
+						outcome === "failure" ? "Narrador • Revés" : "Narrador • Desfecho",
+					caption: text,
+				});
 			}, 300);
 			return () => clearTimeout(consequenceTimer);
 		}
 	}, [
+		dilemma,
 		outcome,
 		currentOption,
+		selectedOption,
 		isRollingRisk,
 		clearNarrationQueue,
-		addToNarrationQueue,
+		playAudioFile,
 	]);
 
 	if (!dilemma) return null;
@@ -300,11 +328,7 @@ export function DilemmaModal({
 
 	let feedbackText = "";
 	if (currentOption) {
-		if (outcome === "failure" && currentOption.consequence_failure) {
-			feedbackText = currentOption.consequence_failure;
-		} else {
-			feedbackText = currentOption.consequence;
-		}
+		feedbackText = getDilemmaOptionOutcomeText(currentOption, outcome);
 	} else {
 		feedbackText = dilemma.description;
 	}
@@ -333,7 +357,19 @@ export function DilemmaModal({
 			<DialogContent
 				showCloseButton={false}
 				accessibleTitle={dilemma.title || "Dilema de Sobrevivência"}
-				className="sm:max-w-[540px] max-h-[88vh] flex flex-col border border-slate-800 bg-slate-950 text-slate-300 rounded-2xl p-0 overflow-hidden shadow-2xl shadow-black z-[var(--z-modal-queue)]"
+				onPointerDownOutside={(e) => {
+					const target = e.target as HTMLElement | null;
+					if (target?.closest("[data-narrator-bar='true']")) {
+						e.preventDefault();
+					}
+				}}
+				onInteractOutside={(e) => {
+					const target = e.target as HTMLElement | null;
+					if (target?.closest("[data-narrator-bar='true']")) {
+						e.preventDefault();
+					}
+				}}
+				className="sm:max-w-[540px] max-h-[82vh] mt-6 flex flex-col border border-slate-800 bg-slate-950 text-slate-300 rounded-2xl p-0 overflow-hidden shadow-2xl shadow-black z-[var(--z-modal-queue)]"
 			>
 				{/* Header decorativo técnico */}
 				<div className="h-1 w-full bg-slate-900 shrink-0" />

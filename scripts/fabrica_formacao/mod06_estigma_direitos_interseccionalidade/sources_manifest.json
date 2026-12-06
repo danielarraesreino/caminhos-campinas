@@ -1,0 +1,31 @@
+{
+	"module_number": "06",
+	"module_slug": "estigma-direitos-interseccionalidade",
+	"notebook_title": "Caminhos Brasil - Modulo 06 - Estigma Direitos Humanos Raca e Genero",
+	"prompts": {
+		"audio": "Conversa sobria e firme em portugues brasileiro sobre aporofobia, racismo estrutural (67,8% de pessoas pretas e pardas em Campinas), vulnerabilidades de mulheres e populacao LGBTQIA+ na rua, respeito ao nome social e acionamento de Disque 100 (MDHC), Defensoria Publica e Ministerio Publico.",
+		"video": "Video explicativo sobrio em portugues brasileiro examinando estigma e interseccionalidade nas ruas: aporofobia, recorte racial, pobreza menstrual, acolhimento LGBTQIA+ (CNAS/MDS) e canais oficiais Disque 100, Defensoria Publica e Ministerio Publico.",
+		"slide-deck": "Apresentacao didatica completa do Modulo 6 (Estigma, Direitos Humanos, Raca e Genero) com conceitos de aporofobia, dados raciais, protecao a mulheres e LGBTQIA+ e fluxo de denuncia institucional.",
+		"infographic": "Mapa visual de Direitos Humanos na Rua (MDHC Disque 100 / CNAS / IPEA): interseccionalidade (raca, genero, aporofobia), postura antiestigmatizante no balcao e canais formais Disque 100, Defensoria e Ministerio Publico.",
+		"mind-map": "Estruturar os conceitos do Modulo 6: aporofobia e racismo estrutural, pobreza menstrual e mulheres na rua, identidade de genero no SUAS (CNAS), atendimento digno pelo nome escolhido e Disque 100 / Defensoria / MP.",
+		"flashcards": "Cartoes de revisao sobre aporofobia, funcionamento do Disque 100 (MDHC) e pobreza menstrual no trabalho de rua.",
+		"quiz": "Questoes sobre orgaos de defesa de direitos (Disque 100, Defensoria, MP), recorte racial na situacao de rua e postura etica no atendimento."
+	},
+	"sources": [
+		{
+			"title": "MDHC Disque 100, Diretrizes CNAS/MDS de Gênero e Direitos Humanos na Rua",
+			"type": "file",
+			"url": "scripts/fabrica_formacao/mod06_estigma_direitos_interseccionalidade/mdhc_disque_100_cnas_direitos_humanos.md"
+		},
+		{
+			"title": "Dados Oficiais Auditáveis — Campinas/SP (IBGE 3509502, Censo FEAC 2024 e IPEA)",
+			"type": "file",
+			"url": "scripts/fabrica_formacao/mod01_o_estar_na_rua/dados_oficiais_campinas_3509502.md"
+		},
+		{
+			"title": "Roteiro Autoral Caminhos Brasil — Módulo 06 (Estigma, Direitos, Raça e Gênero)",
+			"type": "file",
+			"url": "scripts/fabrica_formacao/mod06_estigma_direitos_interseccionalidade/roteiro_autoral_mod06.md"
+		}
+	]
+}

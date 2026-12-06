@@ -6,6 +6,13 @@ import type { Dilemma } from "@/features/game-loop/dilemma-types";
 import { GAME_DILEMMAS } from "@/features/game-loop/dilemmas";
 import { checkGameOver } from "@/features/game-loop/gameOverConditions";
 import {
+	buildDilemmaVoiceScript,
+	getDilemmaAudioUrl,
+	getDilemmaConsequenceAudioUrl,
+} from "@/features/game-loop/narrationHelpers";
+import {
+	ACTION_OPTION_AUDIO_SCRIPTS,
+	ACTION_OUTCOME_AUDIO_SCRIPTS,
 	getDailyMission,
 	getDayPeriod,
 	getTurnActions,
@@ -491,5 +498,208 @@ describe("Turnos Ativos, Conclusão 72h, Paisagem Sonora e Cloudflare R2", () =>
 		expect(resolveFormacaoMediaUrl("https://cdn.example.org/custom.mp4")).toBe(
 			"https://cdn.example.org/custom.mp4",
 		);
+	});
+});
+
+describe("Robô Simulador 72h — Auditoria Integral de Áudio (Opções, Intermediários e Desfechos)", () => {
+	const publicDir = path.join(process.cwd(), "public");
+	const toDiskPath = (urlPath: string) =>
+		path.join(publicDir, urlPath.replace(/^\/+/, ""));
+
+	it("garante 100% de cobertura em disco dos 91 dilemas (com opções), 193 desfechos e 18 áudios de ação", () => {
+		const missing: string[] = [];
+
+		for (const dilemma of GAME_DILEMMAS) {
+			const script = buildDilemmaVoiceScript(dilemma);
+			expect(script).toContain(dilemma.title);
+			expect(script).toContain(dilemma.description);
+			for (let idx = 0; idx < dilemma.options.length; idx++) {
+				const opt = dilemma.options[idx];
+				expect(script).toContain(`Opção ${idx + 1}: ${opt.label}`);
+
+				const okPath = toDiskPath(
+					getDilemmaConsequenceAudioUrl(dilemma, idx, "success"),
+				);
+				if (!fs.existsSync(okPath) || fs.statSync(okPath).size <= 1000) {
+					missing.push(okPath);
+				}
+
+				if (opt.consequence_failure) {
+					const failPath = toDiskPath(
+						getDilemmaConsequenceAudioUrl(dilemma, idx, "failure"),
+					);
+					if (!fs.existsSync(failPath) || fs.statSync(failPath).size <= 1000) {
+						missing.push(failPath);
+					}
+				}
+			}
+
+			const dilemmaAudio = toDiskPath(getDilemmaAudioUrl(dilemma.id));
+			if (
+				!fs.existsSync(dilemmaAudio) ||
+				fs.statSync(dilemmaAudio).size <= 2000
+			) {
+				missing.push(dilemmaAudio);
+			}
+		}
+
+		for (const variant of Object.keys(ACTION_OPTION_AUDIO_SCRIPTS)) {
+			const optAudio = path.join(
+				publicDir,
+				"audio",
+				"acoes",
+				"opcoes",
+				`${variant}.mp3`,
+			);
+			if (!fs.existsSync(optAudio) || fs.statSync(optAudio).size <= 1000) {
+				missing.push(optAudio);
+			}
+		}
+
+		for (const outcomeKey of Object.keys(ACTION_OUTCOME_AUDIO_SCRIPTS)) {
+			const outcomeAudio = path.join(
+				publicDir,
+				"audio",
+				"acoes",
+				`${outcomeKey}.mp3`,
+			);
+			if (
+				!fs.existsSync(outcomeAudio) ||
+				fs.statSync(outcomeAudio).size <= 1000
+			) {
+				missing.push(outcomeAudio);
+			}
+		}
+
+		expect(missing).toEqual([]);
+	});
+
+	it("robô percorre 72h entre ações de turno (Bom Prato/trabalho/rede/descanso) e dilemas auditando áudio e opções", () => {
+		const mgr = new DilemmaManager(GAME_DILEMMAS);
+		const resolved = new Set<string>();
+		const missingAudioPaths: string[] = [];
+		let audioAudited = 0;
+
+		let hourTotal = 8;
+		let step = 0;
+		while (hourTotal < 80) {
+			const day = 1 + Math.floor(hourTotal / 24);
+			const time = hourTotal % 24;
+			const weather =
+				step % 6 === 3
+					? { condition: "RAIN" as const, temperature: 17, durationHours: 2 }
+					: { condition: "CLEAR" as const, temperature: 25, durationHours: 2 };
+
+			const actions = getTurnActions({
+				time,
+				money: 15,
+				weather,
+				isAtShelter: step % 5 === 0,
+				workTool: {
+					type: step % 2 === 0 ? "CARRINHO_RECICLAGEM" : null,
+					condition: 100,
+					capacity: 30,
+					riskFactor: 0,
+					isConfiscated: false,
+				},
+				energy: 65,
+			});
+
+			for (const act of actions) {
+				const optFile = toDiskPath(act.optionAudioUrl);
+				if (!fs.existsSync(optFile) || fs.statSync(optFile).size <= 1000) {
+					missingAudioPaths.push(optFile);
+				} else {
+					audioAudited++;
+				}
+			}
+
+			const chosenAction = actions[step % actions.length];
+			const resolution = resolveTurnAction(
+				chosenAction,
+				{
+					time,
+					money: 15,
+					weather,
+					isAtShelter: step % 5 === 0,
+					workTool: {
+						type: step % 2 === 0 ? "CARRINHO_RECICLAGEM" : null,
+						condition: 100,
+						capacity: 30,
+						riskFactor: 0,
+						isConfiscated: false,
+					},
+					energy: 65,
+					pdu: {
+						isActive: step >= 4,
+						objective: step >= 4 ? "TRABALHO" : null,
+						currentStageId: "",
+						completedStages: [],
+						stressLevel: 0,
+					},
+				},
+				() => (step % 4 === 1 ? 0.1 : 0.9),
+			);
+
+			expect(resolution.summary.length).toBeGreaterThan(10);
+			const resAudio = toDiskPath(resolution.audioUrl);
+			if (!fs.existsSync(resAudio) || fs.statSync(resAudio).size <= 1000) {
+				missingAudioPaths.push(resAudio);
+			} else {
+				audioAudited++;
+			}
+
+			mgr.updateResolved(Array.from(resolved));
+			const triggered = mgr.findTriggeredDilemma(
+				makeState({
+					day,
+					time,
+					weather,
+					hunger: step % 5 === 0 ? 18 : 65,
+					hygiene: step % 7 === 0 ? 25 : 70,
+					socialStigma: step > 10 ? 82 : 20,
+					userPosition: [-22.9055, -47.0608],
+					resolvedDilemmas: Array.from(resolved),
+				}),
+			);
+
+			if (triggered) {
+				const script = buildDilemmaVoiceScript(triggered);
+				for (let idx = 0; idx < triggered.options.length; idx++) {
+					expect(script).toContain(`Opção ${idx + 1}:`);
+				}
+				const mainFile = toDiskPath(getDilemmaAudioUrl(triggered.id));
+				if (!fs.existsSync(mainFile) || fs.statSync(mainFile).size <= 2000) {
+					missingAudioPaths.push(mainFile);
+				} else {
+					audioAudited++;
+				}
+
+				if (triggered.options.length > 0) {
+					const optOutcome =
+						step % 2 === 0 && triggered.options[0].consequence_failure
+							? "failure"
+							: "success";
+					const conseqFile = toDiskPath(
+						getDilemmaConsequenceAudioUrl(triggered, 0, optOutcome),
+					);
+					if (
+						!fs.existsSync(conseqFile) ||
+						fs.statSync(conseqFile).size <= 1000
+					) {
+						missingAudioPaths.push(conseqFile);
+					} else {
+						audioAudited++;
+					}
+				}
+				resolved.add(triggered.id);
+			}
+
+			hourTotal += resolution.hoursAdvance;
+			step++;
+		}
+
+		expect(missingAudioPaths).toEqual([]);
+		expect(audioAudited).toBeGreaterThanOrEqual(20);
 	});
 });

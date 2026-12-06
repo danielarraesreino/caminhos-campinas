@@ -72,6 +72,23 @@ OFFICIAL_MARKERS: tuple[str, ...] = (
 	"senado",
 	"ibge",
 	"cnes",
+	"adpf_976",
+	"portaria_ms",
+	"cbo_5153",
+	"cadunico",
+	"ipea",
+	"fiocruz",
+	"mdhc",
+	"cnas",
+	"stf",
+	"loas",
+	"disque_100",
+	"lei_13484",
+	"unifesp",
+	"unodc",
+	"issup",
+	"suas",
+	"sus",
 )
 
 

@@ -1,0 +1,31 @@
+{
+	"module_number": "08",
+	"module_slug": "plano-autonomia-e-jogo",
+	"notebook_title": "Caminhos Brasil - Modulo 08 - Plano de Autonomia CadUnico e Jogo",
+	"prompts": {
+		"audio": "Conversa pratica e conclusiva em portugues brasileiro sobre reconstrucao documental gratuita (2a via de certidao via Centro POP/CRAS/Defensoria, CPF, RG), CadUnico sem endereco fixo (MDS), acesso a Bolsa Familia e BPC/LOAS e uso do Serious Game Caminhos Brasil em oficinas formativas.",
+		"video": "Video explicativo sobrio em portugues brasileiro detalhando o roteiro pratico de autonomia: 2a via gratuita de certidao (Lei 13.484), CadUnico pelo endereco do Centro POP, BPC/LOAS e Bolsa Familia, encerrando com o uso pedagogico do simulador Caminhos Brasil.",
+		"slide-deck": "Apresentacao didatica completa do Modulo 8 (Plano de Autonomia, CadUnico e Laboratorio no Serious Game) com passo a passo documental e protocolo de oficina de formacao.",
+		"infographic": "Passo a passo visual da reconstrucao da cidadania documental (1. Requisicao Centro POP/Defensoria -> 2. Certidao gratuita -> 3. CPF/RG -> 4. CadUnico sem endereco fixo -> 5. Bolsa Familia / BPC LOAS).",
+		"mind-map": "Estruturar os conceitos do Modulo 8: gratuidade registral (Lei 13.484), CadUnico com endereco de referencia do Centro POP (MDS), BPC/LOAS e Bolsa Familia, e laboratorio pedagogico no Serious Game.",
+		"flashcards": "Cartoes de revisao sobre ordem dos documentos gratuitos, cadastro no CadUnico sem casa e finalidade do simulador em oficinas.",
+		"quiz": "Questoes praticas sobre registro no CadUnico usando endereco do Centro POP, obtencao gratuita de 2a via de certidao e natureza livre da declaracao da Escola Aberta."
+	},
+	"sources": [
+		{
+			"title": "Documentação Gratuita (Lei 13.484), CadÚnico MDS sem Endereço Fixo e BPC/LOAS",
+			"type": "file",
+			"url": "scripts/fabrica_formacao/mod08_plano_autonomia_e_jogo/lei_13484_cadunico_mds_bpc_loas.md"
+		},
+		{
+			"title": "Decreto Federal nº 7.053/2009 — Política Nacional Pop Rua (Câmara / Senado)",
+			"type": "file",
+			"url": "scripts/fabrica_formacao/mod01_o_estar_na_rua/decreto_7053_2009_camara_senado.md"
+		},
+		{
+			"title": "Roteiro Autoral Caminhos Brasil — Módulo 08 (Autonomia, CadÚnico e Jogo)",
+			"type": "file",
+			"url": "scripts/fabrica_formacao/mod08_plano_autonomia_e_jogo/roteiro_autoral_mod08.md"
+		}
+	]
+}

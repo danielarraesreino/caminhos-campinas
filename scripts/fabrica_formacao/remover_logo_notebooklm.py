@@ -35,10 +35,10 @@ def compute_image_logo_box(
 		y1 = int(height * 0.966)
 		y2 = min(height - 2, int(height * 0.992))
 	elif preset == "infographic":
-		x1 = int(width * 0.916)
+		x1 = int(width * 0.892)
 		x2 = min(width - 2, int(width * 0.998))
-		y1 = int(height * 0.974)
-		y2 = min(height - 2, int(height * 0.995))
+		y1 = int(height * 0.958)
+		y2 = min(height - 2, int(height * 0.998))
 	else:
 		raise ValueError(f"Preset de imagem desconhecido: {preset}")
 

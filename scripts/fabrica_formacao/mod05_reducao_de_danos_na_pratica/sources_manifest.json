@@ -1,0 +1,31 @@
+{
+	"module_number": "05",
+	"module_slug": "reducao-de-danos-na-pratica",
+	"notebook_title": "Caminhos Brasil - Modulo 05 - Principios e Pratica da Reducao de Danos",
+	"prompts": {
+		"audio": "Conversa sobria e educativa em portugues brasileiro sobre reducao de danos no SUS (Portaria MS 1.028/2005 e padroes OMS/UNODC/ISSUP): cuidado centrado na preservacao da vida sem exigir abstinencia previa, hidratacao, prevencao de infeccoes, alerta para abstinencia alcoolica grave (SAMU 192) e limites eticos do educador social.",
+		"video": "Video explicativo sobrio em portugues brasileiro explicando os principios e praticas da reducao de danos em campo: Portaria MS 1.028/2005, hidratacao e alimentacao, prevencao de lesoes labiais e infeccoes, e reconhecimento de emergencia por abstinencia grave.",
+		"slide-deck": "Apresentacao didatica completa do Modulo 5 (Principios e Pratica da Reducao de Danos) para educadores sociais e agentes de saude com praticas de campo e limites eticos.",
+		"infographic": "Guia visual de reducao de danos em territorio (Portaria MS 1.028/2005 / OMS): hidratacao e alimentacao, nao compartilhamento de insumos, vinculo sem julgamento e sinais vermelhos de emergencia clinica (SAMU 192).",
+		"mind-map": "Estruturar os conceitos do Modulo 5: preservacao da vida vs abstinencia obrigatoria, cuidados praticos (agua, nutricao, prevencao de infeccoes), emergencia na abstinencia alcoolica grave e limites eticos.",
+		"flashcards": "Cartoes de revisao sobre conceito de reducao de danos, risco fatal de abstinencia alcoolica sem medico e prevencao de transmissoes por compartilhamento.",
+		"quiz": "Questoes praticas sobre principios da reducao de danos no SUS, conduta diante de abstinencia severa e medidas diarias em campo."
+	},
+	"sources": [
+		{
+			"title": "Portaria MS nº 1.028/2005 — Redução de Danos no SUS e Padrões OMS / UNODC / ISSUP",
+			"type": "file",
+			"url": "scripts/fabrica_formacao/mod05_reducao_de_danos_na_pratica/portaria_ms_1028_reducao_danos_oms_unodc.md"
+		},
+		{
+			"title": "Dados Oficiais Auditáveis — Campinas/SP (IBGE 3509502, CAPS AD e RAPS CNES/MS)",
+			"type": "file",
+			"url": "scripts/fabrica_formacao/mod01_o_estar_na_rua/dados_oficiais_campinas_3509502.md"
+		},
+		{
+			"title": "Roteiro Autoral Caminhos Brasil — Módulo 05 (Redução de Danos na Prática)",
+			"type": "file",
+			"url": "scripts/fabrica_formacao/mod05_reducao_de_danos_na_pratica/roteiro_autoral_mod05.md"
+		}
+	]
+}

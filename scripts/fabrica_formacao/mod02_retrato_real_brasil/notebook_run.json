@@ -1,0 +1,246 @@
+{
+  "module_number": "02",
+  "module_slug": "retrato-real-brasil",
+  "notebook_id": "c339beb2-6540-48b6-b244-34651faec062",
+  "notebook_title": "Caminhos Brasil - Modulo 02 - O Retrato Real no Brasil",
+  "profile": "saidaepicurista",
+  "executed_at": "2026-12-06T17:12:38.118340+00:00",
+  "sources_added": [
+    {
+      "title": "Dossiê Oficial IBGE, IPEA, CadÚnico Sagicad-MDS e CNES/MS — Módulo 02",
+      "type": "file",
+      "source_id": "b755f855-367f-4c1f-90e5-2903e143eabd",
+      "ok": true,
+      "wait_ok": true,
+      "output": "{\n  \"source\": {\n    \"id\": \"b755f855-367f-4c1f-90e5-2903e143eabd\",\n    \"title\": \"Dossiê Oficial IBGE, IPEA, CadÚnico Sagicad-MDS e CNES/MS — Módulo 02\",\n    \"type\": \"unknown\",\n    \"url\": null\n  }\n}",
+      "wait_output": "{\n  \"source_id\": \"b755f855-367f-4c1f-90e5-2903e143eabd\",\n  \"title\": \"Dossiê Oficial IBGE, IPEA, CadÚnico Sagicad-MDS e CNES/MS — Módulo 02\",\n  \"status\": \"ready\",\n  \"status_code\": 2\n}"
+    },
+    {
+      "title": "Dados Oficiais Auditáveis — Campinas/SP (IBGE 3509502, CNES/MS e IPEA)",
+      "type": "file",
+      "source_id": "45fa788f-f4f7-4a0c-84c2-8c728523bfe8",
+      "ok": true,
+      "wait_ok": true,
+      "output": "{\n  \"source\": {\n    \"id\": \"45fa788f-f4f7-4a0c-84c2-8c728523bfe8\",\n    \"title\": \"Dados Oficiais Auditáveis — Campinas/SP (IBGE 3509502, CNES/MS e IPEA)\",\n    \"type\": \"unknown\",\n    \"url\": null\n  }\n}",
+      "wait_output": "{\n  \"source_id\": \"45fa788f-f4f7-4a0c-84c2-8c728523bfe8\",\n  \"title\": \"dados_oficiais_campinas_3509502.md\",\n  \"status\": \"ready\",\n  \"status_code\": 2\n}"
+    },
+    {
+      "title": "Roteiro Autoral Caminhos Brasil — Módulo 02 (Dados Oficiais vs. Mitos)",
+      "type": "file",
+      "source_id": "9f56927d-b109-44ca-8906-dbee74564e35",
+      "ok": true,
+      "wait_ok": true,
+      "output": "{\n  \"source\": {\n    \"id\": \"9f56927d-b109-44ca-8906-dbee74564e35\",\n    \"title\": \"Roteiro Autoral Caminhos Brasil — Módulo 02 (Dados Oficiais vs. Mitos)\",\n    \"type\": \"unknown\",\n    \"url\": null\n  }\n}",
+      "wait_output": "{\n  \"source_id\": \"9f56927d-b109-44ca-8906-dbee74564e35\",\n  \"title\": \"roteiro_autoral_mod02.md\",\n  \"status\": \"ready\",\n  \"status_code\": 2\n}"
+    }
+  ],
+  "artifacts": {
+    "audio": {
+      "ok": true,
+      "artifact_id": "49d7fb56-f27b-43e8-bbfa-94b9abe4a1aa",
+      "output": "{\n  \"task_id\": \"49d7fb56-f27b-43e8-bbfa-94b9abe4a1aa\",\n  \"status\": \"pending\"\n}"
+    },
+    "video": {
+      "ok": true,
+      "artifact_id": "029933b6-fa52-47a6-812f-4297d0ddddc8",
+      "output": "{\n  \"task_id\": \"029933b6-fa52-47a6-812f-4297d0ddddc8\",\n  \"status\": \"pending\"\n}"
+    },
+    "slide-deck": {
+      "ok": true,
+      "artifact_id": "b2ea2381-8bb9-4d5e-a5b2-6e848c68f23f",
+      "output": "{\n  \"task_id\": \"b2ea2381-8bb9-4d5e-a5b2-6e848c68f23f\",\n  \"status\": \"pending\"\n}"
+    },
+    "infographic": {
+      "ok": true,
+      "artifact_id": "ef4da50f-8d82-4fb8-9112-943be231a9d5",
+      "output": "{\n  \"task_id\": \"ef4da50f-8d82-4fb8-9112-943be231a9d5\",\n  \"status\": \"pending\"\n}"
+    },
+    "mind-map": {
+      "ok": true,
+      "artifact_id": null,
+      "output": "{\n  \"mind_map\": {\n    \"name\": \"Módulo 2: O Retrato Real no Brasil\",\n    \"children\": [\n      {\n        \"name\": \"Diferença Metodológica de Contagem\",\n        \"children\": [\n          {\n            \"name\": \"Contagem Municipal Noturna\",\n            \"children\": [\n              {\n                \"name\": \"Campinas 2024: 1.557 pessoas\"\n              },\n              {\n                \"name\": \"Campinas 2021: 932 pessoas\"\n              },\n              {\n                \"name\": \"População geral IBGE 2022: 1.139.047 habitantes\"\n              },\n              {\n                \"name\": \"Fotografia de campo em noites determinadas\"\n              }\n            ]\n          },\n          {\n            \"name\": \"CadÚnico e Registros Contínuos\",\n            \"children\": [\n              {\n                \"name\": \"Captura circulação ao longo do ano\"\n              },\n              {\n                \"name\": \"Atendimentos no Centro POP\"\n              },\n              {\n                \"name\": \"Estimativa de coletivos: Cerca de 3.000 pessoas\"\n              }\n            ]\n          },\n          {\n            \"name\": \"Regra de Integridade Técnica\",\n            \"children\": [\n              {\n                \"name\": \"Proibido somar estimativas de coletivos com censos\"\n              },\n              {\n                \"name\": \"Declaração explícita de fonte e ano\"\n              }\n            ]\n          }\n        ]\n      },\n      {\n        \"name\": \"Desconstrução de Mitos\",\n        \"children\": [\n          {\n            \"name\": \"Mito do Trabalho\",\n            \"children\": [\n              {\n                \"name\": \"Trabalho formal prévio: 74,9%\"\n              },\n              {\n                \"name\": \"Presença contínua de trabalho informal\"\n              }\n            ]\n          },\n          {\n            \"name\": \"Mito da Escolha Isolada\",\n            \"children\": [\n              {\n                \"name\": \"Conflitos ou rompimentos familiares: 71,5%\"\n              },\n              {\n                \"name\": \"Fatores associados: Desemprego e aluguel\"\n              }\n            ]\n          },\n          {\n            \"name\": \"Perfil Étnico-Racial\",\n            \"children\": [\n              {\n                \"name\": \"População preta ou parda: 67,8%\"\n              },\n              {\n                \"name\": \"Desigualdade estrutural histórica\"\n              }\n            ]\n          }\n        ]\n      },\n      {\n        \"name\": \"Subnotificação e Proteção\",\n        \"children\": [\n          {\n            \"name\": \"Subnotificação Feminina\",\n            \"children\": [\n              {\n                \"name\": \"Estratégias de autoproteção longe do centro\"\n              },\n              {\n                \"name\": \"Temor de violência de gênero\"\n              },\n              {\n                \"name\": \"Medo de perda da guarda de filhos\"\n              }\n            ]\n          },\n          {\n            \"name\": \"Ética LGPD\",\n            \"children\": [\n              {\n                \"name\": \"Proibição de expor nomes ou prontuários\"\n              },\n              {\n                \"name\": \"Zero coordenadas geográficas individuais\"\n              },\n              {\n                \"name\": \"Objetivo: Acesso a direitos e monitoramento\"\n              }\n            ]\n          }\n        ]\n      },\n      {\n        \"name\": \"Indicadores Auditáveis (Campinas 3509502)\",\n        \"children\": [\n          {\n            \"name\": \"Rede Pública de Saúde (CNES/MS)\",\n            \"children\": [\n              {\n                \"name\": \"Estabelecimentos mapeados: 43 totais\"\n              },\n              {\n                \"name\": \"CAPS: 15 unidades\"\n              },\n              {\n                \"name\": \"UBS: 20 unidades\"\n              },\n              {\n                \"name\": \"UPAs: 8 unidades\"\n              }\n            ]\n          },\n          {\n            \"name\": \"Sociedade Civil (IPEA)\",\n            \"children\": [\n              {\n                \"name\": \"Organizações da Sociedade Civil: 5.437 OSCs\"\n              }\n            ]\n          },\n          {\n            \"name\": \"Acolhimento Institucional\",\n            \"children\": [\n              {\n                \"name\": \"Vagas de referência histórica: 362 vagas\"\n              },\n              {\n                \"name\": \"Cobertura teórica estimada: 23,3%\"\n              }\n            ]\n          }\n        ]\n      }\n    ]\n  },\n  \"note_id\": \"021e304c-dab8-4cc0-acd0-0a94cc6cc7b3\",\n  \"kind\": \"interactive\"\n}"
+    },
+    "flashcards": {
+      "ok": true,
+      "artifact_id": "4a458d8a-e378-4f66-a210-2bf6a1426546",
+      "output": "{\n  \"task_id\": \"4a458d8a-e378-4f66-a210-2bf6a1426546\",\n  \"status\": \"pending\"\n}"
+    },
+    "quiz": {
+      "ok": true,
+      "artifact_id": "f95d93fc-c183-4331-836c-889afb44d4ba",
+      "output": "{\n  \"task_id\": \"f95d93fc-c183-4331-836c-889afb44d4ba\",\n  \"status\": \"pending\"\n}"
+    }
+  },
+  "download_summary": {
+    "waited": [
+      {
+        "artifact_id": "f95d93fc-c183-4331-836c-889afb44d4ba",
+        "ok": true,
+        "output": "{\n  \"artifact_id\": \"f95d93fc-c183-4331-836c-889afb44d4ba\",\n  \"status\": \"completed\",\n  \"url\": null,\n  \"error\": null\n}"
+      },
+      {
+        "artifact_id": "b2ea2381-8bb9-4d5e-a5b2-6e848c68f23f",
+        "ok": true,
+        "output": "{\n  \"artifact_id\": \"b2ea2381-8bb9-4d5e-a5b2-6e848c68f23f\",\n  \"status\": \"completed\",\n  \"url\": \"https://contribution.usercontent.google.com/download?c=Cgpub3RlYm9va2xtEkYSD2FydGlmYWN0c19tZWRpYRozCiQwZWNlNTI0OS1lM2M1LTQwYzctYWZmZi1iNmU3NDE3OTdkNDUSCxIHEMTU5qL1EBgB&filename=Retrato_Real_da_População_de_Rua.pdf&opi=96797242\",\n  \"error\": null\n}"
+      },
+      {
+        "artifact_id": "4a458d8a-e378-4f66-a210-2bf6a1426546",
+        "ok": true,
+        "output": "{\n  \"artifact_id\": \"4a458d8a-e378-4f66-a210-2bf6a1426546\",\n  \"status\": \"completed\",\n  \"url\": null,\n  \"error\": null\n}"
+      },
+      {
+        "artifact_id": "029933b6-fa52-47a6-812f-4297d0ddddc8",
+        "ok": true,
+        "output": "{\n  \"artifact_id\": \"029933b6-fa52-47a6-812f-4297d0ddddc8\",\n  \"status\": \"completed\",\n  \"url\": \"https://lh3.googleusercontent.com/notebooklm/ABzcPv0EIB9o9vFm-6jG0BAS6ii3-oheYOwJw6-geRunkdMFVfrCTnYhwFn0UBsbKLbjvJCFFDcljdiF7zny9UH2ahMQpObbPgfN1tgt449ldpvJpNFccYkLM_fLdLn3jt_UL3nXBQMsO6S9TO2-TxSfY1vxnpoJdNw=m22-dv\",\n  \"error\": null\n}"
+      },
+      {
+        "artifact_id": "ef4da50f-8d82-4fb8-9112-943be231a9d5",
+        "ok": true,
+        "output": "{\n  \"artifact_id\": \"ef4da50f-8d82-4fb8-9112-943be231a9d5\",\n  \"status\": \"completed\",\n  \"url\": \"https://lh3.googleusercontent.com/notebooklm/ABzcPv292Hh9VR0WN1RTi1vWtp9_B53zrQ1AzxkDJgpIywIJyUQyVR_fmYCbsTB-HFhD6egpStGHR_tMCXkKtgqWoz6IwAiDM31pagGFCpRh_iFozZiX8CSwC4vSlb5J-ysvgWpIUoyM8po0v_ksP5fHpcQ2_k79Dw=w2752-d-h1536-mp2\",\n  \"error\": null\n}"
+      },
+      {
+        "artifact_id": "49d7fb56-f27b-43e8-bbfa-94b9abe4a1aa",
+        "ok": true,
+        "output": "{\n  \"artifact_id\": \"49d7fb56-f27b-43e8-bbfa-94b9abe4a1aa\",\n  \"status\": \"completed\",\n  \"url\": \"https://lh3.googleusercontent.com/notebooklm/ABzcPv1rLKHNo2DlyzQb8RDdxhINTpzzd-FVUwLoWHr8FKcOlmFIP21VpKnCDGzQwOAVGaKToEUgHLRuz1hvUId66t3qP4KXp_hjlqWOl9wNQqTdB7Yldhupcm-1PKZ3YXd3hxs2-m19Pnr_eDDDpSLW2eBL-JAA6Q=dv-mp2\",\n  \"error\": null\n}"
+      }
+    ],
+    "downloads": {
+      "audio": {
+        "ok": true,
+        "path": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/retrato-real-brasil/podcast.m4a",
+        "output": "{\n  \"operation\": \"download_single\",\n  \"artifact\": {\n    \"id\": \"49d7fb56-f27b-43e8-bbfa-94b9abe4a1aa\",\n    \"title\": \"Quem vive nas ruas de Campinas\",\n    \"selection_reason\": \"only artifact\"\n  },\n  \"output_path\": \"/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/retrato-real-brasil/podcast.m4a\",\n  \"status\": \"downloaded\"\n}"
+      },
+      "video": {
+        "ok": true,
+        "path": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/retrato-real-brasil/video_mod02.mp4",
+        "output": "{\n  \"operation\": \"download_single\",\n  \"artifact\": {\n    \"id\": \"029933b6-fa52-47a6-812f-4297d0ddddc8\",\n    \"title\": \"Dados Oficiais vs. Mitos\",\n    \"selection_reason\": \"only artifact\"\n  },\n  \"output_path\": \"/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/retrato-real-brasil/video_mod02.mp4\",\n  \"status\": \"downloaded\"\n}"
+      },
+      "slide-deck": {
+        "ok": true,
+        "path": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/retrato-real-brasil/slides_mod02.pdf",
+        "output": "{\n  \"operation\": \"download_single\",\n  \"artifact\": {\n    \"id\": \"b2ea2381-8bb9-4d5e-a5b2-6e848c68f23f\",\n    \"title\": \"Retrato Real da População de Rua\",\n    \"selection_reason\": \"only artifact\"\n  },\n  \"output_path\": \"/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/retrato-real-brasil/slides_mod02.pdf\",\n  \"status\": \"downloaded\"\n}"
+      },
+      "infographic": {
+        "ok": true,
+        "path": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/retrato-real-brasil/infografico_mod02.png",
+        "output": "{\n  \"operation\": \"download_single\",\n  \"artifact\": {\n    \"id\": \"ef4da50f-8d82-4fb8-9112-943be231a9d5\",\n    \"title\": \"População de Rua em Campinas\",\n    \"selection_reason\": \"only artifact\"\n  },\n  \"output_path\": \"/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/retrato-real-brasil/infografico_mod02.png\",\n  \"status\": \"downloaded\"\n}"
+      },
+      "mind-map": {
+        "ok": true,
+        "path": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/retrato-real-brasil/mapa_mental_mod02.json",
+        "output": "{\n  \"operation\": \"download_single\",\n  \"artifact\": {\n    \"id\": \"021e304c-dab8-4cc0-acd0-0a94cc6cc7b3\",\n    \"title\": \"Homelessness Statistics Mindmap\",\n    \"selection_reason\": \"only artifact\"\n  },\n  \"output_path\": \"/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/retrato-real-brasil/mapa_mental_mod02.json\",\n  \"status\": \"downloaded\"\n}"
+      },
+      "flashcards": {
+        "ok": true,
+        "path": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/retrato-real-brasil/flashcards_mod02.json",
+        "output": "{\n  \"operation\": \"download_single\",\n  \"artifact\": {\n    \"id\": \"4a458d8a-e378-4f66-a210-2bf6a1426546\",\n    \"title\": \"População de Rua Flashcards\",\n    \"selection_reason\": \"only artifact\"\n  },\n  \"output_path\": \"/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/retrato-real-brasil/flashcards_mod02.json\",\n  \"status\": \"downloaded\"\n}"
+      },
+      "quiz": {
+        "ok": true,
+        "path": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/retrato-real-brasil/quiz_mod02.json",
+        "output": "{\n  \"operation\": \"download_single\",\n  \"artifact\": {\n    \"id\": \"f95d93fc-c183-4331-836c-889afb44d4ba\",\n    \"title\": \"População Rua Quiz\",\n    \"selection_reason\": \"only artifact\"\n  },\n  \"output_path\": \"/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/retrato-real-brasil/quiz_mod02.json\",\n  \"status\": \"downloaded\"\n}"
+      }
+    },
+    "logo_cleanup": {
+      "skipped": false,
+      "media_dir": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/retrato-real-brasil",
+      "processed": [
+        {
+          "path": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/retrato-real-brasil/video_mod02.mp4",
+          "kind": "video",
+          "width": 1280,
+          "height": 720,
+          "codec": "h264",
+          "box": [
+            1139,
+            688,
+            135,
+            25
+          ],
+          "ok": true
+        },
+        {
+          "path": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/retrato-real-brasil/infografico_mod02.png",
+          "kind": "image",
+          "preset": "infographic",
+          "mode": "RGBA",
+          "width": 2752,
+          "height": 1536,
+          "box": [
+            2520,
+            1496,
+            2746,
+            1528
+          ],
+          "ok": true
+        },
+        {
+          "path": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/retrato-real-brasil/slides_mod02.pdf",
+          "kind": "pdf",
+          "pages": 15,
+          "dpi": 72,
+          "box": [
+            1254,
+            741,
+            1370,
+            761
+          ],
+          "ok": true
+        }
+      ]
+    },
+    "media_optimization": {
+      "skipped": false,
+      "media_dir": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/retrato-real-brasil",
+      "processed": [
+        {
+          "ok": true,
+          "kind": "video",
+          "src": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/retrato-real-brasil/video_mod02.mp4",
+          "dest": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/retrato-real-brasil/video_mod02.mp4",
+          "size_before": 14438833,
+          "size_after": 7133924,
+          "reduction_pct": 50.59,
+          "kept_original": false,
+          "duration": 391.083333,
+          "width": 1280,
+          "height": 720,
+          "bit_rate": 145931
+        },
+        {
+          "ok": true,
+          "kind": "audio",
+          "src": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/retrato-real-brasil/podcast.m4a",
+          "dest": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/retrato-real-brasil/podcast.m4a",
+          "size_before": 14850972,
+          "size_after": 7655332,
+          "reduction_pct": 48.45,
+          "kept_original": false,
+          "duration": 1217.817007,
+          "bit_rate": 50288
+        },
+        {
+          "ok": true,
+          "kind": "pdf",
+          "src": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/retrato-real-brasil/slides_mod02.pdf",
+          "dest": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/retrato-real-brasil/slides_mod02.pdf",
+          "size_before": 3217824,
+          "size_after": 2221239,
+          "reduction_pct": 30.97,
+          "kept_original": false,
+          "pages": 15,
+          "dpi": 72,
+          "quality": 82
+        }
+      ]
+    },
+    "media_manifest": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/scripts/fabrica_formacao/midias_manifest.json",
+    "copied_videos": [
+      "/home/dan/Área de trabalho/OUTPUTS_VIDEOS_CENTRAL/caminhos_brasil/mod02_retrato_real_brasil/video_mod02.mp4"
+    ]
+  },
+  "next_steps": [
+    "Baixar e auditar quando prontos: python3 scripts/fabrica_formacao/rodar_modulo_piloto.py --manifest scripts/fabrica_formacao/mod02_retrato_real_brasil/sources_manifest.json --download-only c339beb2-6540-48b6-b244-34651faec062",
+    "Fazer revisão humana das peças antes de alterar statusMidia no formacaoCatalog.ts"
+  ]
+}

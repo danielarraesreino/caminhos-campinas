@@ -11,6 +11,8 @@ export interface TurnAction {
 	costMoney: number;
 	risk: number;
 	effectBadge: string;
+	optionAudioUrl: string;
+	optionSpeechText: string;
 }
 
 export interface StatDelta {
@@ -26,7 +28,49 @@ export interface TurnActionResolution {
 	moneyDelta: number;
 	statDeltas: StatDelta[];
 	shouldInitPdu?: boolean;
+	audioKey: string;
+	audioUrl: string;
 }
+
+export const ACTION_OPTION_AUDIO_SCRIPTS: Record<string, string> = {
+	bom_prato:
+		"Opção de alimentação: Bom Prato. Refeição quente a preço popular, recupera 30 de fome em 2 horas.",
+	doacao:
+		"Opção de alimentação: Buscar Marmita ou Doação solidária na região, recupera 18 de fome em 2 horas.",
+	carrinho:
+		"Opção de trabalho: Fazer Corre com carrinho de reciclagem, rende 18 reais em 2 horas com 25 por cento de risco de imprevisto.",
+	bico: "Opção de trabalho: Fazer Corre ou Bico em reciclagem e diária, rende 14 reais em 2 horas com 25 por cento de risco de imprevisto.",
+	centro_pop:
+		"Opção de rede pública: Ir ao Centro POP ou SUS para acolhimento técnico, recupera 12 de dignidade e 10 de saúde em 2 horas.",
+	upa_noturno:
+		"Opção de rede pública: Buscar UPA 24 horas ou apoio de plantão noturno, recupera 12 de saúde em 2 horas.",
+	chuva_exposta:
+		"Opção de descanso: Descansar sob chuva fora de abrigo, recupera 16 de energia mas pode afetar a saúde.",
+	pernoite:
+		"Opção de descanso: Pernoite noturno para recuperar 28 de energia e 10 de sanidade em 6 horas.",
+	pausa:
+		"Opção de descanso: Pausa restauradora para recuperar 28 de energia e 10 de sanidade em 4 horas.",
+};
+
+export const ACTION_OUTCOME_AUDIO_SCRIPTS: Record<string, string> = {
+	alimentacao_bom_prato:
+		"Refeição quente no Bom Prato renova sua saciedade e disposição.",
+	alimentacao_doacao:
+		"Você percorreu a região e garantiu uma marmita solidária para segurar a fome.",
+	trabalho_fail:
+		"Imprevisto na rua atrapalhou o turno: só entraram 4 reais e o cansaço pesou.",
+	trabalho_ok_carrinho:
+		"Corre finalizado com carrinho: mais 18 reais no caixa para alimento e proteção.",
+	trabalho_ok_bico:
+		"Corre finalizado: mais 14 reais no caixa para alimento e proteção.",
+	rede_centro_pop:
+		"Acolhimento técnico no Centro POP e SUS avançou seus direitos e sua saúde.",
+	rede_upa_noturno:
+		"Atendimento na UPA 24 horas e rede de plantão estabilizou seu corpo.",
+	descanso_chuva:
+		"Chuva e umidade sem abrigo completo reduziram o descanso e afetaram sua saúde.",
+	descanso_ok: "Descanso recuperou parte da energia e trouxe alívio à mente.",
+};
 
 export interface DayPeriodInfo {
 	label: "Madrugada" | "Manhã" | "Almoço" | "Tarde" | "Noite";
@@ -157,6 +201,8 @@ export function getTurnActions(
 				costMoney: bomPrato.cost,
 				risk: 0,
 				effectBadge: "+30 Fome",
+				optionAudioUrl: "/audio/acoes/opcoes/bom_prato.mp3",
+				optionSpeechText: ACTION_OPTION_AUDIO_SCRIPTS.bom_prato,
 			}
 		: {
 				id: "alimentacao",
@@ -167,52 +213,67 @@ export function getTurnActions(
 				costMoney: 0,
 				risk: 0,
 				effectBadge: "+18 Fome",
+				optionAudioUrl: "/audio/acoes/opcoes/doacao.mp3",
+				optionSpeechText: ACTION_OPTION_AUDIO_SCRIPTS.doacao,
 			};
 
 	const hasActiveCart =
 		state.workTool?.type === "CARRINHO_RECICLAGEM" &&
 		!state.workTool?.isConfiscated;
 	const workReward = hasActiveCart ? 18 : 14;
+	const workVariant = hasActiveCart ? "carrinho" : "bico";
 	const trabalhoAction: TurnAction = {
 		id: "trabalho",
-		variant: hasActiveCart ? "carrinho" : "bico",
+		variant: workVariant,
 		label: "Fazer Corre / Bico",
 		subtitle: hasActiveCart ? "Coleta com carrinho" : "Reciclagem e diária",
 		hours: 2,
 		costMoney: 0,
 		risk: 25,
 		effectBadge: `+R$ ${workReward}`,
+		optionAudioUrl: `/audio/acoes/opcoes/${workVariant}.mp3`,
+		optionSpeechText: ACTION_OPTION_AUDIO_SCRIPTS[workVariant],
 	};
 
 	const isBusinessHours = hour >= 8 && hour < 17;
+	const redeVariant = isBusinessHours ? "centro_pop" : "upa_noturno";
 	const redeAction: TurnAction = isBusinessHours
 		? {
 				id: "rede",
-				variant: "centro_pop",
+				variant: redeVariant,
 				label: "Ir ao Centro POP / SUS",
 				subtitle: "Atendimento e vínculo",
 				hours: 2,
 				costMoney: 0,
 				risk: 0,
 				effectBadge: "+12 Dignidade",
+				optionAudioUrl: `/audio/acoes/opcoes/${redeVariant}.mp3`,
+				optionSpeechText: ACTION_OPTION_AUDIO_SCRIPTS[redeVariant],
 			}
 		: {
 				id: "rede",
-				variant: "upa_noturno",
+				variant: redeVariant,
 				label: "Buscar UPA 24h / Apoio",
 				subtitle: "Plantão noturno / urgência",
 				hours: 2,
 				costMoney: 0,
 				risk: 0,
 				effectBadge: "+12 Saúde",
+				optionAudioUrl: `/audio/acoes/opcoes/${redeVariant}.mp3`,
+				optionSpeechText: ACTION_OPTION_AUDIO_SCRIPTS[redeVariant],
 			};
 
 	const { isNight } = getDayPeriod(hour);
 	const rainExposed = state.weather?.condition === "RAIN" && !state.isAtShelter;
 	const restHours = isNight ? 6 : 4;
+	const restVariant = rainExposed
+		? "chuva_exposta"
+		: isNight
+			? "pernoite"
+			: "pausa";
 	const descansoAction: TurnAction = {
 		id: "descanso",
-		variant: rainExposed ? "chuva_exposta" : isNight ? "pernoite" : "pausa",
+		variant: restVariant,
 		label: "Descansar / Pernoite",
 		subtitle: rainExposed
 			? "Chuva fora de abrigo"
@@ -223,6 +284,8 @@ export function getTurnActions(
 		costMoney: 0,
 		risk: 0,
 		effectBadge: rainExposed ? "+16 Energia" : "+28 Energia",
+		optionAudioUrl: `/audio/acoes/opcoes/${restVariant}.mp3`,
+		optionSpeechText: ACTION_OPTION_AUDIO_SCRIPTS[restVariant],
 	};
 
 	return [alimentacaoAction, trabalhoAction, redeAction, descansoAction];
@@ -239,6 +302,7 @@ export function resolveTurnAction(
 	switch (action.id) {
 		case "alimentacao": {
 			if (action.variant === "bom_prato" && state.money >= action.costMoney) {
+				const audioKey = "alimentacao_bom_prato";
 				return {
 					success: true,
 					summary:
@@ -249,8 +313,11 @@ export function resolveTurnAction(
 						{ stat: "hunger", label: "Fome", amount: 30 },
 						{ stat: "energy", label: "Energia", amount: 10 },
 					],
+					audioKey,
+					audioUrl: `/audio/acoes/${audioKey}.mp3`,
 				};
 			}
+			const audioKey = "alimentacao_doacao";
 			return {
 				success: true,
 				summary:
@@ -261,6 +328,8 @@ export function resolveTurnAction(
 					{ stat: "hunger", label: "Fome", amount: 18 },
 					{ stat: "energy", label: "Energia", amount: -6 },
 				],
+				audioKey,
+				audioUrl: `/audio/acoes/${audioKey}.mp3`,
 			};
 		}
 
@@ -272,6 +341,7 @@ export function resolveTurnAction(
 			const failed = action.risk > 0 && rng() * 100 < action.risk;
 
 			if (failed) {
+				const audioKey = "trabalho_fail";
 				return {
 					success: false,
 					summary:
@@ -283,9 +353,14 @@ export function resolveTurnAction(
 						{ stat: "hygiene", label: "Higiene", amount: -10 },
 						{ stat: "dignity", label: "Dignidade", amount: -5 },
 					],
+					audioKey,
+					audioUrl: `/audio/acoes/${audioKey}.mp3`,
 				};
 			}
 
+			const audioKey = hasActiveCart
+				? "trabalho_ok_carrinho"
+				: "trabalho_ok_bico";
 			return {
 				success: true,
 				summary: `Corre finalizado: +R$ ${reward} no caixa para alimento e proteção.`,
@@ -295,11 +370,14 @@ export function resolveTurnAction(
 					{ stat: "energy", label: "Energia", amount: -12 },
 					{ stat: "hygiene", label: "Higiene", amount: -8 },
 				],
+				audioKey,
+				audioUrl: `/audio/acoes/${audioKey}.mp3`,
 			};
 		}
 
 		case "rede": {
 			if (action.variant === "centro_pop") {
+				const audioKey = "rede_centro_pop";
 				return {
 					success: true,
 					summary:
@@ -311,8 +389,11 @@ export function resolveTurnAction(
 						{ stat: "health", label: "Saúde", amount: 10 },
 					],
 					shouldInitPdu: !state.pdu.isActive,
+					audioKey,
+					audioUrl: `/audio/acoes/${audioKey}.mp3`,
 				};
 			}
+			const audioKey = "rede_upa_noturno";
 			return {
 				success: true,
 				summary:
@@ -323,6 +404,8 @@ export function resolveTurnAction(
 					{ stat: "health", label: "Saúde", amount: 12 },
 					{ stat: "energy", label: "Energia", amount: -6 },
 				],
+				audioKey,
+				audioUrl: `/audio/acoes/${audioKey}.mp3`,
 			};
 		}
 
@@ -330,6 +413,7 @@ export function resolveTurnAction(
 			const rainExposed =
 				state.weather?.condition === "RAIN" && !state.isAtShelter;
 			if (rainExposed) {
+				const audioKey = "descanso_chuva";
 				return {
 					success: true,
 					summary:
@@ -341,8 +425,11 @@ export function resolveTurnAction(
 						{ stat: "sanity", label: "Sanidade", amount: 4 },
 						{ stat: "health", label: "Saúde", amount: -6 },
 					],
+					audioKey,
+					audioUrl: `/audio/acoes/${audioKey}.mp3`,
 				};
 			}
+			const audioKey = "descanso_ok";
 			return {
 				success: true,
 				summary: "Descanso recuperou parte da energia e trouxe alívio à mente.",
@@ -352,6 +439,8 @@ export function resolveTurnAction(
 					{ stat: "energy", label: "Energia", amount: 28 },
 					{ stat: "sanity", label: "Sanidade", amount: 10 },
 				],
+				audioKey,
+				audioUrl: `/audio/acoes/${audioKey}.mp3`,
 			};
 		}
 	}
