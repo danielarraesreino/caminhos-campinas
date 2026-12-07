@@ -3,6 +3,7 @@
 import {
 	BarChart3,
 	BookOpen,
+	Building2,
 	ChevronDown,
 	Database,
 	Gamepad2,
@@ -137,6 +138,14 @@ export function Navbar() {
 								aria-hidden="true"
 							/>
 							Guia de Rua
+						</Link>
+
+						<Link href="/municipios" className={navLinkCls("/municipios")}>
+							<Building2
+								className="w-3.5 h-3.5 text-sky-400"
+								aria-hidden="true"
+							/>
+							Municípios
 						</Link>
 
 						<Link href="/formacao" className={navLinkCls("/formacao")}>
@@ -340,6 +349,14 @@ export function Navbar() {
 							>
 								<MapPin className="w-4 h-4 text-[#2BB673]" />
 								Guia de Rua (Sua Cidade)
+							</Link>
+							<Link
+								href="/municipios"
+								onClick={() => setIsOpen(false)}
+								className="flex items-center gap-3 px-4 py-3.5 rounded-xl bg-[#121722] border border-sky-400/30 text-sm font-semibold text-[#F5F3EE]"
+							>
+								<Building2 className="w-4 h-4 text-sky-400" />
+								Municípios (Oferta & Dados)
 							</Link>
 							<Link
 								href="/formacao"

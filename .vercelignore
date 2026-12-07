@@ -10,6 +10,7 @@ public/formacao-midias
 *.odt
 *.log
 docs_estrategicos
+data_build
 caminhoscampinas-*.json
 client_secret_*.json
 .env*

@@ -49,3 +49,4 @@ client_secret_*.json
 src/data/cities/*/open-data-snapshot.json
 public/formacao-midias/
 docs_estrategicos/
+data_build/

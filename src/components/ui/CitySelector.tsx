@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useServices } from "@/contexts/ServicesContext";
+import { normalizeSearchText } from "@/data/cities";
 import type { CityMetadata } from "@/lib/cities/types";
 
 const REGIOES = [
@@ -21,6 +22,8 @@ const REGIOES = [
 	"Nordeste",
 	"Norte",
 ] as const;
+
+const MAX_RENDERED_CITIES = 40;
 
 interface CitySelectorProps {
 	variant?: "compact" | "card";
@@ -42,8 +45,17 @@ export function CitySelector({
 	const [open, setOpen] = useState(false);
 	const [query, setQuery] = useState("");
 	const [regiao, setRegiao] = useState<string>("Todas");
+	const [ufFilter, setUfFilter] = useState<string>("Todas");
 	const [locating, setLocating] = useState(false);
 	const containerRef = useRef<HTMLDivElement>(null);
+
+	const availableUfs = useMemo(
+		() =>
+			Array.from(
+				new Set(availableCities.map((c) => c.uf).filter(Boolean)),
+			).sort((a, b) => a.localeCompare(b)),
+		[availableCities],
+	);
 
 	useEffect(() => {
 		if (!open) return;
@@ -67,17 +79,31 @@ export function CitySelector({
 	}, [open]);
 
 	const filteredCities = useMemo(() => {
-		const q = query.trim().toLowerCase();
-		return availableCities.filter((city) => {
+		const q = normalizeSearchText(query);
+		const matches = availableCities.filter((city) => {
 			if (regiao !== "Todas" && city.regiao !== regiao) return false;
+			if (ufFilter !== "Todas" && city.uf !== ufFilter) return false;
 			if (!q) return true;
 			return (
-				city.nome.toLowerCase().includes(q) ||
-				city.uf.toLowerCase().includes(q) ||
+				normalizeSearchText(city.nome).includes(q) ||
+				normalizeSearchText(city.uf).includes(q) ||
+				city.slug.includes(q) ||
 				city.codigo_ibge.includes(q)
 			);
 		});
-	}, [availableCities, query, regiao]);
+
+		return matches.sort((a, b) => {
+			const aTier = a.status === "pilot_active" ? 0 : a.is_capital ? 1 : 2;
+			const bTier = b.status === "pilot_active" ? 0 : b.is_capital ? 1 : 2;
+			if (aTier !== bTier) return aTier - bTier;
+			return (b.counts?.total_services ?? 0) - (a.counts?.total_services ?? 0);
+		});
+	}, [availableCities, query, regiao, ufFilter]);
+
+	const visibleCities = useMemo(
+		() => filteredCities.slice(0, MAX_RENDERED_CITIES),
+		[filteredCities],
+	);
 
 	const handleSelect = (city: CityMetadata) => {
 		setActiveCityIbge(city.codigo_ibge);
@@ -147,7 +173,7 @@ export function CitySelector({
 						</span>
 						<div className="min-w-0">
 							<p className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#9BA3B0]">
-								Território Ativo ({availableCities.length} cidades)
+								Território Ativo ({availableCities.length} municípios)
 							</p>
 							<p className="text-sm sm:text-base font-bold text-[#F5F3EE] truncate">
 								{activeCity.nome} — {activeCity.uf}
@@ -168,11 +194,11 @@ export function CitySelector({
 				<div
 					role="dialog"
 					aria-label="Selecionar cidade mapeada"
-					className="absolute right-0 sm:left-0 sm:right-auto mt-2 w-[310px] sm:w-[370px] z-[500] rounded-2xl bg-[#121722] border border-white/15 shadow-2xl p-3 space-y-3"
+					className="absolute right-0 sm:left-0 sm:right-auto mt-2 w-[310px] sm:w-[390px] z-[500] rounded-2xl bg-[#121722] border border-white/15 shadow-2xl p-3 space-y-3"
 				>
 					<div className="flex items-center justify-between gap-2">
 						<span className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#9BA3B0]">
-							Onda 1 · {availableCities.length} Municípios
+							{availableCities.length} Municípios · {availableUfs.length} UFs
 						</span>
 						<button
 							type="button"
@@ -184,15 +210,31 @@ export function CitySelector({
 						</button>
 					</div>
 
-					<div className="relative">
-						<Search className="w-4 h-4 text-[#9BA3B0] absolute left-3 top-1/2 -translate-y-1/2" />
-						<input
-							type="text"
-							value={query}
-							onChange={(e) => setQuery(e.target.value)}
-							placeholder="Buscar cidade, UF ou IBGE..."
-							className="w-full bg-[#0B0E14] border border-white/10 rounded-xl pl-9 pr-3 py-2 text-xs text-[#F5F3EE] placeholder:text-[#9BA3B0]/70 focus:outline-none focus:border-[#E5A93B]"
-						/>
+					<div className="flex gap-2">
+						<div className="relative flex-1">
+							<Search className="w-4 h-4 text-[#9BA3B0] absolute left-3 top-1/2 -translate-y-1/2" />
+							<input
+								type="text"
+								value={query}
+								onChange={(e) => setQuery(e.target.value)}
+								placeholder="Cidade, UF ou IBGE..."
+								aria-label="Buscar município por nome, UF ou IBGE"
+								className="w-full bg-[#0B0E14] border border-white/10 rounded-xl pl-9 pr-3 py-2 text-xs text-[#F5F3EE] placeholder:text-[#9BA3B0]/70 focus:outline-none focus:border-[#E5A93B]"
+							/>
+						</div>
+						<select
+							value={ufFilter}
+							onChange={(e) => setUfFilter(e.target.value)}
+							aria-label="Filtrar por estado (UF)"
+							className="bg-[#0B0E14] border border-white/10 rounded-xl px-2.5 py-2 text-xs font-mono text-[#F5F3EE] focus:outline-none focus:border-[#E5A93B]"
+						>
+							<option value="Todas">UF</option>
+							{availableUfs.map((uf) => (
+								<option key={uf} value={uf}>
+									{uf}
+								</option>
+							))}
+						</select>
 					</div>
 
 					<div className="flex flex-wrap gap-1">
@@ -229,12 +271,12 @@ export function CitySelector({
 					</button>
 
 					<div className="max-h-60 overflow-y-auto space-y-1 pr-1">
-						{filteredCities.length === 0 ? (
+						{visibleCities.length === 0 ? (
 							<p className="text-xs text-[#9BA3B0] text-center py-4">
-								Nenhuma cidade encontrada na Onda 1.
+								Nenhum município encontrado para este filtro.
 							</p>
 						) : (
-							filteredCities.map((city) => {
+							visibleCities.map((city) => {
 								const isSelected = city.codigo_ibge === activeCity.codigo_ibge;
 								return (
 									<button
@@ -260,6 +302,11 @@ export function CitySelector({
 														Piloto
 													</span>
 												)}
+												{city.is_capital && city.status !== "pilot_active" && (
+													<span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300">
+														Capital
+													</span>
+												)}
 											</div>
 											<p className="text-[10px] text-[#9BA3B0] font-mono mt-0.5">
 												{countTotal(city)} serviços ·{" "}
@@ -275,6 +322,13 @@ export function CitySelector({
 							})
 						)}
 					</div>
+
+					{filteredCities.length > MAX_RENDERED_CITIES && (
+						<p className="text-[10px] font-mono text-center text-[#9BA3B0]">
+							Mostrando {MAX_RENDERED_CITIES} de {filteredCities.length} —
+							digite o nome ou filtre por UF
+						</p>
+					)}
 				</div>
 			)}
 		</div>

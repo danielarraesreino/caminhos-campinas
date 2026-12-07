@@ -201,7 +201,7 @@ export default function ODSCoveragePage() {
 							status="PARCIAL"
 							statusColor="orange"
 							description="Meta 11.1 (habitação adequada e redução de déficit de acolhimento)."
-							coverage="Cálculo explícito do déficit estimado no piloto de Campinas e mapeamento das unidades de acolhimento do Censo SUAS 2024 nos 15 municípios."
+							coverage={`Cálculo explícito do déficit estimado no piloto de Campinas e mapeamento das unidades de acolhimento do Censo SUAS 2024 nos ${AVAILABLE_CITIES.length} municípios.`}
 							gap="Os 362 leitos citados para Campinas ainda aguardam confirmação primária formal da SMASDH/SAMIM; falta fila municipal de habitação social."
 						/>
 						<ODSCard
@@ -257,7 +257,7 @@ export default function ODSCoveragePage() {
 					<HighlightCard
 						icon={<Activity className="text-[#00e5a0]" />}
 						title="Áudio-Guia & PWA"
-						description="317 locuções em português para navegação por voz e cache offline dos 15 pacotes territoriais."
+						description={`317 locuções em português para navegação por voz e pacotes territoriais abertos para ${AVAILABLE_CITIES.length} municípios.`}
 					/>
 					<HighlightCard
 						icon={<ShieldCheck className="text-[#00e5a0]" />}

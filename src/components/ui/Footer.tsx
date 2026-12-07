@@ -2,6 +2,7 @@ import { Github, Instagram, MapPin, Shield } from "lucide-react";
 import NextImage from "next/image";
 import Link from "next/link";
 import { BrandLogo } from "@/components/ui/BrandLogo";
+import { AVAILABLE_CITIES, TOTAL_UFS_COVERED } from "@/data/cities";
 
 const CITACAO_OFICIAL = "Informação é a libertação real, única e verdadeira.";
 
@@ -43,6 +44,12 @@ export function Footer() {
 								className="text-[#9BA3B0] hover:text-[#2BB673] transition-colors py-1.5"
 							>
 								Guia de Rua
+							</Link>
+							<Link
+								href="/municipios"
+								className="text-[#9BA3B0] hover:text-[#E5A93B] transition-colors py-1.5"
+							>
+								Municípios ({AVAILABLE_CITIES.length})
 							</Link>
 							<Link
 								href="/formacao"
@@ -109,12 +116,12 @@ export function Footer() {
 					<div className="space-y-1.5">
 						<h3 className="font-bold text-[#F5F3EE] flex items-center gap-2 uppercase tracking-wider">
 							<MapPin size={14} className="text-[#E5A93B]" aria-hidden="true" />{" "}
-							Onda 1 • 15 Municípios
+							{AVAILABLE_CITIES.length} Municípios • {TOTAL_UFS_COVERED} UFs
 						</h3>
 						<p className="leading-relaxed">
 							Piloto #1 em Campinas/SP (Censo FEAC 2024) e guia aberto de
-							equipamentos públicos (IBGE, SUAS 2024, CNES, IPEA) em 15
-							municípios brasileiros.
+							equipamentos públicos (IBGE, SUAS 2024, CNES, IPEA e TSE 2024) em{" "}
+							{AVAILABLE_CITIES.length} municípios brasileiros.
 						</p>
 					</div>
 					<div className="space-y-1.5">

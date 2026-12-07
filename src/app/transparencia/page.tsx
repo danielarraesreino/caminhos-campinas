@@ -6,17 +6,26 @@ import {
 	Download,
 	FileText,
 	Heart,
+	Search,
 	Users,
 	Wallet,
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { useMemo, useState } from "react";
 import { AudioReader } from "@/components/ui/AudioReader";
 import { contarBibliotecaCatalogo } from "@/data/bibliotecaCatalog";
-import { AVAILABLE_CITIES, WAVE1_TOTAL_SERVICES } from "@/data/cities";
+import {
+	AVAILABLE_CITIES,
+	getAvailableUfs,
+	normalizeSearchText,
+	TOTAL_UFS_COVERED,
+	WAVE1_TOTAL_SERVICES,
+} from "@/data/cities";
 import FINANCIAL_DATA from "@/data/financial-goals.json";
 import FINANCIAL_REPORTS from "@/data/financial-reports.json";
 import { FORMACAO_MODULOS, TOTAL_HORAS_FORMACAO } from "@/data/formacaoCatalog";
+import { resolveCityDataUrl } from "@/lib/formacaoMediaUrl";
 
 const ICON_MAP = {
 	Users,
@@ -64,6 +73,28 @@ function triggerFileDownload(
 
 export default function TransparenciaPage() {
 	const bibliotecaCount = contarBibliotecaCatalogo().disponiveis;
+	const [cityQuery, setCityQuery] = useState("");
+	const [cityUf, setCityUf] = useState("Todas");
+	const [cityLimit, setCityLimit] = useState(18);
+	const availableUfs = useMemo(() => getAvailableUfs(), []);
+
+	const filteredCities = useMemo(() => {
+		const q = normalizeSearchText(cityQuery);
+		return AVAILABLE_CITIES.filter((city) => {
+			if (cityUf !== "Todas" && city.uf !== cityUf) return false;
+			if (!q) return true;
+			return (
+				normalizeSearchText(city.nome).includes(q) ||
+				normalizeSearchText(city.uf).includes(q) ||
+				city.codigo_ibge.includes(q)
+			);
+		});
+	}, [cityQuery, cityUf]);
+
+	const visibleCities = useMemo(
+		() => filteredCities.slice(0, cityLimit),
+		[filteredCities, cityLimit],
+	);
 
 	const handleDownloadJson = () => {
 		const payload = {
@@ -415,20 +446,67 @@ export default function TransparenciaPage() {
 
 				{/* Snapshots JSON públicos de dados abertos */}
 				<section className="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 space-y-4">
-					<h2 className="text-xl font-bold text-white flex items-center gap-2">
-						<Database className="text-sky-400 w-5 h-5" />
-						Pacotes Territoriais Abertos (JSON com SHA-256)
-					</h2>
-					<p className="text-sm text-slate-400">
-						Baixe diretamente os pacotes municipais coletados de IBGE, Censo
-						SUAS 2024, CNES/SUS e Mapa das OSCs (IPEA):
-					</p>
+					<div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+						<div>
+							<h2 className="text-xl font-bold text-white flex items-center gap-2">
+								<Database className="text-sky-400 w-5 h-5" />
+								Pacotes Territoriais Abertos ({AVAILABLE_CITIES.length}{" "}
+								Municípios · {TOTAL_UFS_COVERED} UFs)
+							</h2>
+							<p className="text-sm text-slate-400 mt-1">
+								Baixe diretamente do Cloudflare R2 os pacotes municipais de
+								IBGE, Censo SUAS 2024, CNES/SUS, IPEA, Ipeadata e TSE 2024 com
+								hash SHA-256:
+							</p>
+						</div>
+						<Link
+							href="/municipios"
+							className="text-xs font-semibold text-emerald-400 hover:underline shrink-0"
+						>
+							Explorar diretório municipal →
+						</Link>
+					</div>
+
+					<div className="flex flex-col sm:flex-row gap-2">
+						<div className="relative flex-1">
+							<Search className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+							<input
+								type="text"
+								value={cityQuery}
+								onChange={(e) => {
+									setCityQuery(e.target.value);
+									setCityLimit(18);
+								}}
+								placeholder="Filtrar cidade, UF ou IBGE..."
+								aria-label="Filtrar pacotes municipais por cidade, UF ou IBGE"
+								className="w-full bg-slate-950 border border-slate-800 rounded-xl pl-9 pr-3 py-2 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-emerald-500"
+							/>
+						</div>
+						<select
+							value={cityUf}
+							onChange={(e) => {
+								setCityUf(e.target.value);
+								setCityLimit(18);
+							}}
+							aria-label="Filtrar pacotes municipais por UF"
+							className="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500"
+						>
+							<option value="Todas">Todas as UFs</option>
+							{availableUfs.map((uf) => (
+								<option key={uf} value={uf}>
+									{uf}
+								</option>
+							))}
+						</select>
+					</div>
+
 					<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-						{AVAILABLE_CITIES.map((city) => (
+						{visibleCities.map((city) => (
 							<a
 								key={city.codigo_ibge}
-								href={`/data/cities/${city.codigo_ibge}.json`}
-								download
+								href={resolveCityDataUrl(city.codigo_ibge)}
+								target="_blank"
+								rel="noopener noreferrer"
 								className="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-emerald-500/50 text-xs transition-colors"
 							>
 								<div>
@@ -444,6 +522,21 @@ export default function TransparenciaPage() {
 							</a>
 						))}
 					</div>
+
+					{cityLimit < filteredCities.length && (
+						<div className="flex items-center justify-between pt-2">
+							<span className="text-xs font-mono text-slate-400">
+								Exibindo {visibleCities.length} de {filteredCities.length}
+							</span>
+							<button
+								type="button"
+								onClick={() => setCityLimit((prev) => prev + 18)}
+								className="rounded-xl bg-slate-950 border border-slate-700 hover:border-emerald-500/50 px-4 py-2 text-xs font-semibold text-emerald-400 transition-colors"
+							>
+								Ver mais ({filteredCities.length - cityLimit} restantes)
+							</button>
+						</div>
+					)}
 				</section>
 			</div>
 		</main>

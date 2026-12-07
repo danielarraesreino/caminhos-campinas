@@ -1,14 +1,16 @@
 import type { MetadataRoute } from "next";
+import { AVAILABLE_CITIES } from "@/data/cities";
 import { FORMACAO_MODULOS } from "@/data/formacaoCatalog";
 import { SITE_URL } from "@/lib/siteConfig";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-	const lastModified = new Date("2026-12-06T00:00:00-03:00");
+	const lastModified = new Date("2026-12-07T00:00:00-03:00");
 
 	const staticRoutes = [
 		"",
 		"/jogar",
 		"/recursos",
+		"/municipios",
 		"/formacao",
 		"/biblioteca",
 		"/impacto",
@@ -33,7 +35,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
 		priority:
 			route === ""
 				? 1
-				: ["/jogar", "/recursos", "/formacao", "/biblioteca"].includes(route)
+				: [
+							"/jogar",
+							"/recursos",
+							"/municipios",
+							"/formacao",
+							"/biblioteca",
+						].includes(route)
 					? 0.9
 					: 0.7,
 	}));
@@ -47,5 +55,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
 		}),
 	);
 
-	return [...staticEntries, ...moduleEntries];
+	const municipalityEntries: MetadataRoute.Sitemap = AVAILABLE_CITIES.map(
+		(city) => ({
+			url: `${SITE_URL}/municipios/${city.slug}`,
+			lastModified,
+			changeFrequency: "monthly",
+			priority: city.status === "pilot_active" || city.is_capital ? 0.85 : 0.7,
+		}),
+	);
+
+	return [...staticEntries, ...moduleEntries, ...municipalityEntries];
 }

@@ -21,7 +21,11 @@ import {
 	POPULACAO_CENSO_2024,
 	VAGAS_ACOLHIMENTO,
 } from "@/data/census-reality";
-import { DEFAULT_CITY_IBGE, WAVE1_TOTAL_SERVICES } from "@/data/cities";
+import {
+	DEFAULT_CITY_IBGE,
+	TOTAL_UFS_COVERED,
+	WAVE1_TOTAL_SERVICES,
+} from "@/data/cities";
 import { STORY_ARCS } from "@/data/story-arcs";
 
 export function LandingPage() {
@@ -62,8 +66,8 @@ export function LandingPage() {
 						<div className="lg:col-span-7 space-y-6">
 							<div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#121722] border border-white/10 text-[11px] font-mono uppercase tracking-[0.18em] text-[#E5A93B]">
 								<span className="w-2 h-2 rounded-full bg-[#2BB673]" />
-								Dados Públicos Abertos • {availableCities.length} municípios
-								mapeados • Piloto #1: Campinas/SP
+								{availableCities.length} municípios • {TOTAL_UFS_COVERED} UFs •
+								Piloto #1: Campinas/SP
 							</div>
 
 							<h1
@@ -77,12 +81,9 @@ export function LandingPage() {
 							</h1>
 
 							<p className="text-base sm:text-lg text-[#9BA3B0] max-w-2xl leading-relaxed">
-								Consulte endereços reais do{" "}
-								<strong className="text-[#F5F3EE]">
-									Centro POP, CRAS, CREAS, Acolhimento, CAPS, UBS e UPA
-								</strong>{" "}
-								na sua cidade, jogue a simulação de 72 horas na pele de quem
-								vive na rua e gere auditoria social baseada em dados oficiais.
+								Endereços reais por necessidade imediata (comer, dormir, saúde,
+								documentos, banho e trabalho) com rede SUAS/SUS, dados públicos
+								e simulação de 72 horas.
 							</p>
 
 							<div className="flex flex-wrap items-center gap-3 pt-2">
@@ -186,17 +187,45 @@ export function LandingPage() {
 									)}
 								</div>
 
+								<div className="flex flex-wrap gap-1.5 pt-1">
+									{[
+										{ id: "alimentacao", label: "Comer" },
+										{ id: "acolhimento", label: "Dormir" },
+										{ id: "saude", label: "Saúde" },
+										{ id: "documentos", label: "Documentos" },
+										{ id: "trabalho_renda", label: "Trabalho" },
+									].map((shortcut) => (
+										<Link
+											key={shortcut.id}
+											href={`/recursos?cidade=${activeCity.codigo_ibge}&need=${shortcut.id}`}
+											className="px-2.5 py-1.5 rounded-lg bg-[#0B0E14] hover:bg-[#19202e] border border-white/10 hover:border-[#2BB673]/50 text-[11px] font-semibold text-[#F5F3EE] transition-colors"
+										>
+											{shortcut.label}
+										</Link>
+									))}
+								</div>
+
 								<div className="flex items-center justify-between gap-3 pt-1">
-									<span className="text-[10px] font-mono text-[#9BA3B0]">
-										IBGE {activeCity.codigo_ibge} · SHA{" "}
-										{activeCitySummary.raw_snapshot_sha256.slice(0, 8)}
-									</span>
 									<Link
-										href="/impacto"
-										className="text-xs font-semibold text-[#E5A93B] hover:underline inline-flex items-center gap-1"
+										href={`/municipios/${activeCity.slug}`}
+										className="text-xs font-semibold text-[#2BB673] hover:underline inline-flex items-center gap-1"
 									>
-										Painel completo <ArrowRight className="w-3.5 h-3.5" />
+										Oferta de {activeCity.nome}
 									</Link>
+									<div className="flex items-center gap-3">
+										<Link
+											href="/municipios"
+											className="text-xs font-semibold text-[#9BA3B0] hover:text-[#F5F3EE]"
+										>
+											Ver {availableCities.length} cidades
+										</Link>
+										<Link
+											href="/impacto"
+											className="text-xs font-semibold text-[#E5A93B] hover:underline inline-flex items-center gap-1"
+										>
+											Painel <ArrowRight className="w-3.5 h-3.5" />
+										</Link>
+									</div>
 								</div>
 							</div>
 						</div>
@@ -380,8 +409,9 @@ export function LandingPage() {
 								</h3>
 								<p className="text-xs text-[#9BA3B0] leading-relaxed">
 									{WAVE1_TOTAL_SERVICES.toLocaleString("pt-BR")} equipamentos
-									públicos georreferenciados (IBGE, SUAS 2024, CNES e IPEA) nas{" "}
-									{availableCities.length} cidades da Onda 1.
+									públicos georreferenciados (IBGE, SUAS 2024, CNES, IPEA e TSE
+									2024) em {availableCities.length} municípios (
+									{TOTAL_UFS_COVERED} UFs).
 								</p>
 							</div>
 							<span className="text-xs font-semibold text-[#2BB673] inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
