@@ -24,7 +24,6 @@ import { SITE_NAME, SITE_URL } from "@/lib/siteConfig";
 const jakartaDisplay = Plus_Jakarta_Sans({
 	variable: "--font-display",
 	subsets: ["latin"],
-	weight: ["500", "600", "700", "800"],
 });
 
 const interSans = Inter({
