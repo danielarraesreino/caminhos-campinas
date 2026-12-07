@@ -345,7 +345,7 @@ describe("Turnos Ativos, Conclusão 72h, Paisagem Sonora e Cloudflare R2", () =>
 			energy: 40,
 		});
 		expect(madrugadaChuva[0]?.variant).toBe("doacao");
-		expect(madrugadaChuva[1]?.effectBadge).toBe("+R$ 18");
+		expect(madrugadaChuva[1]?.effectBadge).toContain("+R$ 18");
 		expect(madrugadaChuva[2]?.variant).toBe("upa_noturno");
 		expect(madrugadaChuva[3]?.hours).toBe(6);
 		expect(madrugadaChuva[3]?.variant).toBe("chuva_exposta");

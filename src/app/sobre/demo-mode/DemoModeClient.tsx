@@ -229,7 +229,7 @@ export default function DemoModeClient() {
 							className="inline-flex items-center gap-2 bg-purple-500 hover:bg-purple-400 text-white font-bold px-8 py-4 rounded-full transition-all shadow-lg hover:shadow-purple-500/20 transform hover:-translate-y-1"
 						>
 							<Gamepad2 size={20} />
-							Jogar Caminhos Campinas
+							Jogar Caminhos Brasil
 						</Link>
 
 						<Link

@@ -17,10 +17,11 @@ import { CitySelector } from "@/components/ui/CitySelector";
 import { useServices } from "@/contexts/ServicesContext";
 import {
 	CENSUS_REALITY,
+	NOTA_VAGAS_ACOLHIMENTO,
 	POPULACAO_CENSO_2024,
 	VAGAS_ACOLHIMENTO,
 } from "@/data/census-reality";
-import { DEFAULT_CITY_IBGE } from "@/data/cities";
+import { DEFAULT_CITY_IBGE, WAVE1_TOTAL_SERVICES } from "@/data/cities";
 import { STORY_ARCS } from "@/data/story-arcs";
 
 export function LandingPage() {
@@ -61,7 +62,8 @@ export function LandingPage() {
 						<div className="lg:col-span-7 space-y-6">
 							<div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#121722] border border-white/10 text-[11px] font-mono uppercase tracking-[0.18em] text-[#E5A93B]">
 								<span className="w-2 h-2 rounded-full bg-[#2BB673]" />
-								Rede Cívica Nacional • {availableCities.length} cidades mapeadas
+								Dados Públicos Abertos • {availableCities.length} municípios
+								mapeados • Piloto #1: Campinas/SP
 							</div>
 
 							<h1
@@ -107,7 +109,7 @@ export function LandingPage() {
 							<div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-xs text-[#9BA3B0]">
 								<span className="inline-flex items-center gap-1.5">
 									<ShieldCheck className="w-3.5 h-3.5 text-[#2BB673]" />
-									Telemetria anônima & LGPD
+									Sem cadastro obrigatório • LGPD
 								</span>
 								<span className="inline-flex items-center gap-1.5 font-mono">
 									<Compass className="w-3.5 h-3.5 text-[#E5A93B]" />
@@ -173,10 +175,15 @@ export function LandingPage() {
 										</span>
 										<strong className="font-mono text-[#E5A93B]">
 											{isCampinas
-												? `${POPULACAO_CENSO_2024} pessoas (${VAGAS_ACOLHIMENTO} vagas)`
+												? `${POPULACAO_CENSO_2024} pessoas (${VAGAS_ACOLHIMENTO} vagas*)`
 												: "Em mapeamento"}
 										</strong>
 									</div>
+									{isCampinas && (
+										<p className="text-[10px] text-[#9BA3B0]/80 pt-1">
+											*{NOTA_VAGAS_ACOLHIMENTO}
+										</p>
+									)}
 								</div>
 
 								<div className="flex items-center justify-between gap-3 pt-1">
@@ -372,8 +379,9 @@ export function LandingPage() {
 									Guia Territorial
 								</h3>
 								<p className="text-xs text-[#9BA3B0] leading-relaxed">
-									Mapa e lista de Centros POP, CRAS, CREAS, Acolhimento, CAPS,
-									UBS e UPAs nas 15 cidades da Onda 1.
+									{WAVE1_TOTAL_SERVICES.toLocaleString("pt-BR")} equipamentos
+									públicos georreferenciados (IBGE, SUAS 2024, CNES e IPEA) nas{" "}
+									{availableCities.length} cidades da Onda 1.
 								</p>
 							</div>
 							<span className="text-xs font-semibold text-[#2BB673] inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">

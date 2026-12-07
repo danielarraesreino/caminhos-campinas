@@ -17,7 +17,7 @@ export function UnifiedDashboard() {
 				<div className="max-w-6xl mx-auto flex items-center justify-between">
 					<div>
 						<h1 className="text-2xl font-black uppercase tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400">
-							Campinas Invisível{" "}
+							Caminhos Brasil{" "}
 							<span className="text-slate-500 text-sm">| Auditoria</span>
 						</h1>
 						<p className="text-slate-400 text-xs mt-1">
@@ -151,8 +151,9 @@ export function UnifiedDashboard() {
 							A Cidade Muda
 						</h3>
 						<p className="text-slate-400 text-sm leading-relaxed">
-							Usamos esses registros para pressionar por políticas públicas
-							reais e integrar dados ao ecossistema Wikimedia.
+							Publicamos pacotes abertos auditáveis (IBGE, SUAS 2024, CNES e
+							IPEA) com proveniência SHA-256 para controle social de políticas
+							públicas.
 						</p>
 					</div>
 				</section>

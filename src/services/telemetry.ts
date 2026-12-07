@@ -211,6 +211,32 @@ class TelemetryService {
 			console.error("Failed to mark synced:", error);
 		}
 	}
+
+	public async exportToJson(): Promise<number> {
+		const events = await this.getAllEvents(false);
+		if (typeof window === "undefined" || typeof document === "undefined") {
+			return events.length;
+		}
+		const payload = {
+			schemaVersion: "1.0",
+			source: "Caminhos Brasil (IndexedDB local)",
+			exportedAt: new Date().toISOString(),
+			totalEvents: events.length,
+			events,
+		};
+		const blob = new Blob([JSON.stringify(payload, null, 2)], {
+			type: "application/json;charset=utf-8",
+		});
+		const url = URL.createObjectURL(blob);
+		const a = document.createElement("a");
+		a.href = url;
+		a.download = `caminhos-brasil-telemetria-${new Date().toISOString().slice(0, 10)}.json`;
+		document.body.appendChild(a);
+		a.click();
+		document.body.removeChild(a);
+		URL.revokeObjectURL(url);
+		return events.length;
+	}
 }
 
 export const telemetryService = TelemetryService.getInstance();

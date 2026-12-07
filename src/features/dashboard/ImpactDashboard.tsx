@@ -192,13 +192,13 @@ export function ImpactDashboard() {
 							size={18}
 							className="group-hover:rotate-12 transition-transform"
 						/>
-						DADOS ANONIMIZADOS (K-5)
+						DADOS ANONIMIZADOS (LGPD)
 						<HelpCircle size={16} className="opacity-50" />
 					</button>
-					<div className="flex gap-2 text-[10px] uppercase font-mono font-bold text-slate-600 tracking-wider">
+					<div className="flex gap-2 text-[10px] uppercase font-mono font-bold text-slate-500 tracking-wider">
 						<span>Status:</span>
-						<span className="text-emerald-500 animate-pulse">
-							COLETANDO EM TEMPO REAL
+						<span className="text-emerald-400">
+							TELEMETRIA AGREGADA DE SESSÃO
 						</span>
 					</div>
 				</div>

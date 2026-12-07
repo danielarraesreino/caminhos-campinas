@@ -20,6 +20,7 @@ import {
 	COBERTURA_ACOLHIMENTO_PCT,
 	DEFICIT_ACOLHIMENTO,
 	FONTE_CENSO_2024,
+	NOTA_VAGAS_ACOLHIMENTO,
 	POPULACAO_CENSO_2024,
 	VAGAS_ACOLHIMENTO,
 } from "@/data/census-reality";
@@ -219,34 +220,34 @@ export default function ImpactPage() {
 						title="Déficit Habitacional"
 						value={String(DEFICIT_ACOLHIMENTO)}
 						icon={<Home className="text-red-400" />}
-						desc={`${POPULACAO_CENSO_2024} pessoas − ${VAGAS_ACOLHIMENTO} vagas (SAMIM)`}
+						desc={`${POPULACAO_CENSO_2024} pessoas − ${VAGAS_ACOLHIMENTO} vagas (${NOTA_VAGAS_ACOLHIMENTO})`}
 						alert
 					/>
 					<KpiCard
 						title="Risco de Fome"
 						value={`${CENSUS_REALITY.odsScorecard.ods2.value}`}
 						icon={<Utensils className="text-orange-400" />}
-						desc={`Alertas Hoje: ${socialThermometer.fome}`}
+						desc={`Alertas na sessão: ${socialThermometer.fome}`}
 					/>
 					<KpiCard
 						title="Crise Sanitária"
 						value={`${stats.sanitationCrisis}%`}
 						icon={<Droplets className="text-purple-400" />}
-						desc={`Alertas Hoje: ${socialThermometer.higiene}`}
+						desc={`Alertas na sessão: ${socialThermometer.higiene}`}
 						alert
 					/>
 					<KpiCard
 						title="Violência Estatal"
 						value={`${CENSUS_REALITY.violenceSource.publicAgents}%`}
 						icon={<Shield className="text-pink-400" />}
-						desc={`Alertas Hoje: ${socialThermometer.violencia}`}
+						desc={`Alertas na sessão: ${socialThermometer.violencia}`}
 						alert
 					/>
 					<KpiCard
-						title="Saúde Pop Rua"
-						value="3 Equipes"
+						title="Rede SUS (CNES)"
+						value={`${activeCitySummary.counts.cnes_total} unid.`}
 						icon={<Heart className="text-emerald-400" />}
-						desc={`Alertas Hoje: ${socialThermometer.saude}`}
+						desc={`${activeCitySummary.counts.caps} CAPS · ${activeCitySummary.counts.ubs} UBS · ${activeCitySummary.counts.upa} UPAs em ${activeCitySummary.nome}`}
 					/>
 				</div>
 
@@ -407,21 +408,27 @@ export default function ImpactPage() {
 								casos).
 							</li>
 							<li className="flex gap-3">
-								<span className="text-green-500 font-bold">OPORTUNIDADE:</span>O
-								"Consultório na Rua" é o serviço mais eficaz para reduzir danos,
-								mas opera com apenas 3 equipes para {POPULACAO_CENSO_2024}{" "}
-								pessoas.
+								<span className="text-green-500 font-bold">REDE CNES/SUS:</span>
+								Em {activeCitySummary.nome}, a rede mapeada no CNES soma{" "}
+								{activeCitySummary.counts.caps} CAPS,{" "}
+								{activeCitySummary.counts.ubs} UBS e{" "}
+								{activeCitySummary.counts.upa} UPAs; o acesso efetivo depende de
+								acolhimento sem exigência de endereço fixo.
 							</li>
 						</ul>
 					</div>
 				</div>
 
-				{/* TERMÔMETRO SOCIAL: Alertas Críticos (Solicitado: Prompt 3) */}
-				<div className="mb-12">
-					<h2 className="text-xl font-bold mb-6 flex items-center gap-2">
+				{/* TERMÔMETRO SOCIAL: Alertas da sessão */}
+				<div className="mb-12 mt-12">
+					<h2 className="text-xl font-bold mb-2 flex items-center gap-2">
 						<AlertTriangle className="w-5 h-5 text-red-500 animate-pulse" />
-						Termômetro Social: O que a rua está dizendo hoje?
+						Termômetro da Sessão Local
 					</h2>
+					<p className="text-xs text-slate-400 mb-6">
+						Contadores locais do seu navegador nesta sessão (registre
+						ocorrências pelo megafone dentro de <code>/jogar</code>).
+					</p>
 					<div className="grid grid-cols-1 md:grid-cols-3 gap-6">
 						<ThermometerCard
 							label="Fome / Segurança Alimentar"
@@ -589,20 +596,20 @@ export default function ImpactPage() {
 									</div>
 								</div>
 
-								<div className="bg-slate-800/30 p-4 rounded-xl border border-slate-800 opacity-70">
+								<div className="bg-slate-800/30 p-4 rounded-xl border border-slate-800 opacity-85">
 									<div className="flex justify-between items-center mb-2">
-										{/* slate-400 -> slate-300 */}
-										<span className="text-sm font-bold text-slate-300">
-											Álcool/Drogas
+										<span className="text-sm font-bold text-slate-200">
+											Drogas ilícitas ({CENSUS_REALITY.causes.drugs}%) · Álcool
+											({CENSUS_REALITY.causes.alcohol}%)
 										</span>
-										<span className="text-xl font-black text-slate-300">
-											~30%
+										<span className="text-xl font-black text-slate-200">
+											{CENSUS_REALITY.causes.drugs}%
 										</span>
 									</div>
 									<div className="w-full bg-slate-900 h-1.5 rounded-full overflow-hidden">
 										<div
-											style={{ width: "30%" }}
-											className="h-full bg-slate-600"
+											style={{ width: `${CENSUS_REALITY.causes.drugs}%` }}
+											className="h-full bg-slate-500"
 										/>
 									</div>
 								</div>
@@ -791,7 +798,7 @@ function ThermometerCard({
 				{/* slate-300 */}
 				<h4 className="text-slate-200 font-bold text-sm">{label}</h4>
 				{/* slate-500 -> slate-300 */}
-				<span className="text-xs text-slate-300">Relatos confirmados</span>
+				<span className="text-xs text-slate-300">Registros nesta sessão</span>
 			</div>
 			<div className="text-right">
 				<span className="text-2xl font-black text-white block">{count}</span>

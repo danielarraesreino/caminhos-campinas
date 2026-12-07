@@ -1,34 +1,15 @@
 {
+	"updatedAt": "2026-12-07",
+	"externalFundingReceived": 0,
+	"note": "Até dezembro de 2026, o Caminhos Brasil não recebeu doações financeiras, patrocínios privados nem recursos de editais públicos. Custos de domínio e manutenção da plataforma digital aberta são arcados diretamente pelo idealizador.",
 	"reports": [
 		{
-			"month": "2026-02",
-			"expenses": [
-				{
-					"category": "Infraestrutura",
-					"description": "Servidores Vercel/Railway",
-					"value": 150.0
-				},
-				{
-					"category": "Marketing",
-					"description": "Impulsionamento Instagram",
-					"value": 50.0
-				},
-				{
-					"category": "Administrativo",
-					"description": "Registro de Domínio",
-					"value": 80.0
-				}
-			],
-			"income": 0,
-			"balance": -280.0,
-			"status": "Em Aberto"
-		},
-		{
-			"month": "2026-01",
+			"month": "2026-12",
 			"expenses": [],
 			"income": 0,
 			"balance": 0,
-			"status": "Sem Movimentação"
+			"status": "Sem captação externa (R$ 0 movimentado)",
+			"notes": "Plataforma digital gratuita no ar em 15 municípios (dados abertos IBGE, SUAS 2024, CNES e IPEA). A Turma Piloto Presencial aguarda financiamento formal por edital ou convênio."
 		}
 	]
 }

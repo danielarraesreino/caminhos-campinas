@@ -2838,7 +2838,7 @@
 			},
 			{
 				"label": "Denunciar Arquitetura Hostil",
-				"consequence": "Você usa o Caminhos Campinas para fotografar. A foto vai para o Wikimedia Commons. Você ainda está com dor, mas agiu como cidadão.",
+				"consequence": "Você registra o local e a barreira no Caminhos Brasil com base na Lei nº 14.489/2022 (Lei Padre Júlio Lancellotti). Você ainda está com dor, mas documentou a arquitetura hostil como cidadão.",
 				"effect": {
 					"dignity": 30,
 					"sanity": 10

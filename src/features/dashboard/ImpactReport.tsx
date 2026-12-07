@@ -35,25 +35,28 @@ export function ImpactReport({ onRestart, gameOverResult }: ImpactReportProps) {
 	);
 	const workStatus = employed_formal ? "FORMAL" : "INFORMAL/DESEMPREGO";
 
-	const isChallengeVictory =
-		gameOverResult?.reason === "DESAFIO_72H_CONCLUIDO" ||
-		gameOverResult?.reason === "VITÓRIA_SOCIAL";
+	const is72hVictory = gameOverResult?.reason === "DESAFIO_72H_CONCLUIDO";
+	const isSocialVictory = gameOverResult?.reason === "VITÓRIA_SOCIAL";
 
 	return (
 		<div className="flex flex-col h-full bg-slate-950 text-slate-300 p-6 overflow-y-auto animate-in fade-in duration-1000">
-			{isChallengeVictory && (
+			{(is72hVictory || isSocialVictory) && (
 				<div className="mb-6 rounded-2xl border border-emerald-500/40 bg-emerald-950/40 p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
 					<div>
 						<span className="inline-block px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-mono text-xs font-bold uppercase tracking-wider mb-1">
-							72 HORAS COMPLETADAS
+							{is72hVictory
+								? "72 HORAS COMPLETADAS"
+								: "VITÓRIA SOCIAL • AUTONOMIA ALCANÇADA"}
 						</span>
 						<h2 className="text-lg font-bold text-white">
-							Jornada concluída com registro sociotécnico
+							{is72hVictory
+								? "Jornada de 72 horas concluída com registro sociotécnico"
+								: "Autonomia alcançada durante a simulação"}
 						</h2>
 					</div>
 					<div className="flex flex-wrap gap-2 text-xs font-mono">
 						<span className="px-2.5 py-1 rounded bg-slate-900 border border-slate-700 text-slate-200">
-							Dia: {Math.min(3, state.day)}/3
+							{state.day >= 4 ? "3/3 dias (72h)" : `Dia: ${state.day}/3`}
 						</span>
 						<span className="px-2.5 py-1 rounded bg-slate-900 border border-slate-700 text-emerald-300">
 							Caixa: R$ {state.money.toFixed(2).replace(".", ",")}

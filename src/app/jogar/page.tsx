@@ -32,8 +32,14 @@ function GamePageContent() {
 
 	useGameLoop();
 	useAudioDirector(); // [NEW] Immersive Audio System
-	const { activeDilemma, resolveDilemma, clearActiveDilemma, triggerDilemma } =
-		useEventEngine();
+	const {
+		activeDilemma,
+		applyDilemmaOutcome,
+		advanceDilemma,
+		resolveDilemma,
+		clearActiveDilemma,
+		triggerDilemma,
+	} = useEventEngine();
 	const gameState = useGameContext();
 	const { criticalHealth, sanity, resetGame, setActiveArc } = gameState;
 	const [gameOverResult, setGameOverResult] = useState<GameOverResult | null>(
@@ -83,15 +89,25 @@ function GamePageContent() {
 		}
 	}, [arcParam, gameState.activeArcId, setActiveArc]);
 
-	// [NEW] Process Modal Queue
+	// [NEW] Process Modal Queue (ignorando dilemas já resolvidos)
 	useEffect(() => {
 		if (!activeDilemma && canShowModal()) {
 			const nextDilemma = processQueue();
-			if (nextDilemma) {
+			if (
+				nextDilemma &&
+				(nextDilemma.repeatable ||
+					!gameState.resolvedDilemmas.includes(nextDilemma.id))
+			) {
 				triggerDilemma(nextDilemma);
 			}
 		}
-	}, [activeDilemma, canShowModal, processQueue, triggerDilemma]);
+	}, [
+		activeDilemma,
+		canShowModal,
+		processQueue,
+		triggerDilemma,
+		gameState.resolvedDilemmas,
+	]);
 
 	// [DEBUG] External Trigger for Dilemmas (e.g., from Console)
 	useEffect(() => {
@@ -262,6 +278,8 @@ Obrigado por jogar Caminhos.`,
 				<div className="fixed inset-0 z-50">
 					<DilemmaModal
 						dilemma={activeDilemma}
+						onApplyOutcome={applyDilemmaOutcome}
+						onAdvance={advanceDilemma}
 						onResolve={resolveDilemma}
 						onClose={clearActiveDilemma}
 						onOpenChat={() => setIsChatOpen(true)}

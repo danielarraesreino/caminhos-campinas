@@ -516,7 +516,7 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 		// Debounce save? For now, simple transition or just triggering on critical changes.
 		// The prompt asks for "autosave a cada alteração crítica".
 		// Using a timeout to debounce slightly is good practice.
-		const timeout = setTimeout(saveState, 1000);
+		const timeout = setTimeout(saveState, 150);
 		return () => clearTimeout(timeout);
 	}, [state, db, hasHydrated]);
 

@@ -10,6 +10,9 @@ import {
 import { Space_Mono, Syne } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
+import { contarBibliotecaCatalogo } from "@/data/bibliotecaCatalog";
+import { AVAILABLE_CITIES, WAVE1_TOTAL_SERVICES } from "@/data/cities";
+import { FORMACAO_MODULOS, TOTAL_HORAS_FORMACAO } from "@/data/formacaoCatalog";
 
 const syne = Syne({
 	subsets: ["latin"],
@@ -24,6 +27,8 @@ const spaceMono = Space_Mono({
 });
 
 export default function ODSCoveragePage() {
+	const bibliotecaCount = contarBibliotecaCatalogo().disponiveis;
+
 	return (
 		<div
 			className={`${syne.variable} ${spaceMono.variable} font-sans min-h-screen bg-[#0a0c10] text-[#e8eaf0] selection:bg-[#00e5a0]/30`}
@@ -43,26 +48,28 @@ export default function ODSCoveragePage() {
 				</div>
 
 				<div className="relative z-10 max-w-7xl mx-auto">
-					<Link
-						href="/impacto"
-						className="inline-flex items-center gap-2 text-[#00e5a0] font-mono text-xs uppercase tracking-widest mb-12 hover:gap-4 transition-all"
-					>
-						<ArrowLeft size={14} /> Voltar ao Painel
-					</Link>
+					<div className="flex flex-col items-start gap-6 mb-8">
+						<Link
+							href="/impacto"
+							className="inline-flex items-center gap-2 text-[#00e5a0] font-mono text-xs uppercase tracking-widest hover:gap-4 transition-all"
+						>
+							<ArrowLeft size={14} /> Voltar ao Painel
+						</Link>
 
-					<div className="inline-block px-3 py-1 border border-[#00e5a0]/30 rounded-sm font-mono text-[10px] tracking-[3px] text-[#00e5a0] mb-8 uppercase">
-						Avaliação de Impacto — Fevereiro 2026
+						<div className="inline-block px-3 py-1 border border-[#00e5a0]/30 rounded-sm font-mono text-[10px] tracking-[3px] text-[#00e5a0] uppercase">
+							Avaliação de Impacto — Dezembro 2026
+						</div>
 					</div>
 
 					<h1 className="text-5xl md:text-7xl font-extrabold leading-[1.1] mb-8 max-w-4xl tracking-tighter">
-						Caminhos Campinas <br />
+						Caminhos Brasil <br />
 						<span className="text-[#00e5a0]">×</span> ODS 2030
 					</h1>
 
-					<p className="font-mono text-[#5a6070] text-sm md:text-base max-w-2xl leading-relaxed">
-						Mapeamento de cobertura das metas dos Objetivos de Desenvolvimento
-						Sustentável pelo projeto — com base no Relatório Síntese do IPEA/ODS
-						Brasil.
+					<p className="font-mono text-[#9BA3B0] text-sm md:text-base max-w-2xl leading-relaxed">
+						Mapeamento realista das entregas em produção e das lacunas ainda
+						abertas frente aos Objetivos de Desenvolvimento Sustentável (ONU /
+						referência IPEA ODS Brasil).
 					</p>
 				</div>
 			</section>
@@ -71,20 +78,20 @@ export default function ODSCoveragePage() {
 			<section className="grid grid-cols-1 md:grid-cols-3 border-b border-[#1e2330]">
 				<div className="p-8 md:p-12 border-b md:border-b-0 md:border-r border-[#1e2330] group hover:bg-[#111318] transition-colors">
 					<div className="text-5xl font-extrabold text-[#00e5a0] mb-2">6</div>
-					<div className="font-mono text-[10px] tracking-[2px] text-[#5a6070] uppercase">
-						ODS com cobertura direta e forte
+					<div className="font-mono text-[10px] tracking-[2px] text-[#9BA3B0] uppercase">
+						ODS com entrega digital verificável hoje
 					</div>
 				</div>
 				<div className="p-8 md:p-12 border-b md:border-b-0 md:border-r border-[#1e2330] group hover:bg-[#111318] transition-colors">
 					<div className="text-5xl font-extrabold text-[#f5a623] mb-2">5</div>
-					<div className="font-mono text-[10px] tracking-[2px] text-[#5a6070] uppercase">
-						ODS com cobertura parcial / lacunas
+					<div className="font-mono text-[10px] tracking-[2px] text-[#9BA3B0] uppercase">
+						ODS com cobertura parcial e lacunas declaradas
 					</div>
 				</div>
 				<div className="p-8 md:p-12 group hover:bg-[#111318] transition-colors">
 					<div className="text-5xl font-extrabold text-[#ff4d6a] mb-2">3</div>
-					<div className="font-mono text-[10px] tracking-[2px] text-[#5a6070] uppercase">
-						ODS com oportunidade de expansão
+					<div className="font-mono text-[10px] tracking-[2px] text-[#9BA3B0] uppercase">
+						ODS em frente de expansão territorial
 					</div>
 				</div>
 			</section>
@@ -94,7 +101,7 @@ export default function ODSCoveragePage() {
 				<section className="mb-24">
 					<div className="flex items-center gap-4 mb-12">
 						<h2 className="font-mono text-xs tracking-[3px] uppercase text-[#00e5a0] whitespace-nowrap">
-							Cobertura Direta e Forte
+							Entregue Hoje com Cobertura Direta
 						</h2>
 						<div className="h-px w-full bg-[#1e2330]" />
 					</div>
@@ -103,50 +110,50 @@ export default function ODSCoveragePage() {
 						<ODSCard
 							num="01"
 							title="Erradicação da Pobreza"
-							status="COBERTO"
+							status="NO AR"
 							statusColor="green"
-							description="Meta 1.3 (sistemas de proteção social) e 1.4 (acesso a serviços básicos) são diretamente endereçadas. Status nacional: em análise / sem dados desagregados por situação de rua."
-							coverage="Mapa offline de serviços (Centro Pop, Bom Prato, Abrigos), Guia de Rua com requisitos em tempo real, Cofre Digital para documentos, conexão ao Auxílio Bolsa Família sem endereço fixo."
+							description="Metas 1.3 e 1.4 (proteção social e serviços básicos) em território urbano com alta subnotificação oficial."
+							coverage={`Guia offline-first com ${WAVE1_TOTAL_SERVICES.toLocaleString("pt-BR")} equipamentos em ${AVAILABLE_CITIES.length} cidades (Centro POP, CRAS, CREAS, Acolhimento, CNES e IPEA), módulo de CadÚnico sem endereço fixo e Cofre Digital local.`}
 						/>
 						<ODSCard
 							num="02"
 							title="Fome Zero"
-							status="COBERTO"
+							status="NO AR"
 							statusColor="green"
-							description="Meta 2.1 (acesso universal à alimentação adequada). O painel de impacto já expõe 'Risco de Fome' com dado do Censo Pop Rua 2024. Status nacional: piorando — insegurança alimentar ainda alta."
-							coverage="Dilema 'Fome Apertando' com mapeamento real do Bom Prato, distribuição de refeições e abordagem pelo SOS Rua. Indicador KPI exposto no Dashboard de Impacto."
+							description="Meta 2.1 (acesso universal à alimentação). Painel de impacto expõe insegurança alimentar do piloto e barreiras documentais."
+							coverage="Simulação 72h com horários reais do Bom Prato, rotas de refeição comunitária no Guia de Rua e registro de barreiras por falta de RG."
 						/>
 						<ODSCard
 							num="03"
 							title="Saúde e Bem-Estar"
-							status="COBERTO"
+							status="NO AR"
 							statusColor="green"
-							description="Metas 3.4 (saúde mental), 3.5 (dependência química), 3.8 (cobertura universal de saúde) e 3.b (acesso a medicamentos). Status nacional: lacuna crítica nos indicadores."
-							coverage="Dilemas sobre CAPS AD, Redução de Danos, Consultório na Rua, Dignidade Menstrual. Módulo de Saúde no curso 'Caminhos da Autonomia'."
+							description="Metas 3.4 (saúde mental), 3.5 (redução de danos) e 3.8 (acesso universal SUS)."
+							coverage="Unidades CAPS, UBS e UPAs georreferenciadas via CNES/SUS nos 15 municípios, somadas aos Módulos 4 e 5 da Escola Aberta sobre RAPS e Redução de Danos."
 						/>
 						<ODSCard
 							num="04"
 							title="Educação de Qualidade"
-							status="COBERTO"
+							status="NO AR"
 							statusColor="green"
-							description="Meta 4.3 (acesso a educação técnica), 4.4 (habilidades para emprego), 4.7 (educação para cidadania). Status nacional: alfabetização funcional = sem cobertura de dados."
-							coverage="Curso 'Caminhos da Autonomia' com 5 módulos (Direitos Humanos, Serviços, Advocacia, Projeto Final). Formação de 20 alunos por turma, bolsa-formação Mão Amiga."
+							description="Metas 4.4 e 4.7 (formação técnica e cidadania acessível sem barreiras financeiras)."
+							coverage={`Escola Aberta já ativa com ${FORMACAO_MODULOS.length} módulos (${TOTAL_HORAS_FORMACAO}h), áudio-guia, flashcards, quizzes, declaração gratuita (/formacao) e Biblioteca Técnica com ${bibliotecaCount} obras públicas (/biblioteca).`}
 						/>
 						<ODSCard
 							num="10"
 							title="Redução de Desigualdades"
-							status="COBERTO"
+							status="NO AR"
 							statusColor="green"
-							description="Meta 10.2 (inclusão social, econômica e política) e 10.3 (igualdade de oportunidades). Status nacional: indicadores de desigualdade racial = sem dados desagregados suficientes."
-							coverage="KPI 'ODS 18 — Equidade Racial', acolhimento explícito de identidades Trans/Travestis, dilemas sobre aporofobia, análise de 'Causa Raiz' no painel de inteligência social."
+							description="Metas 10.2 e 10.3 (inclusão sem discriminação de gênero, raça ou situação habitacional)."
+							coverage="Narrativas e criação de perfil contemplando identidades trans e travestis, estigma racial em abordagens e enfrentamento explícito à aporofobia (Lei nº 14.489/2022)."
 						/>
 						<ODSCard
 							num="16"
-							title="Paz, Justiça e Eficácia"
-							status="COBERTO"
+							title="Paz, Justiça e Instituições Eficazes"
+							status="NO AR"
 							statusColor="green"
-							description="Meta 16.3 (acesso à justiça), 16.6 (transparência), 16.b (políticas não discriminatórias). Status nacional: acesso à justiça para populações vulneráveis = em análise."
-							coverage="Dilema 'O Rapa' (violência institucional), módulo Advocacia contra violações, Módulo Direitos Humanos, Portal de Transparência financeira, denúncias no Jornal da Rua."
+							description="Metas 16.3 e 16.6 (acesso à justiça, direitos na abordagem e transparência financeira)."
+							coverage="Módulo 3 sobre Decreto 7.053/2009 e ADPF 976, Jornal da Rua (/jornal) e orçamento aberto item a item em /transparencia com exportação em JSON/CSV."
 						/>
 					</div>
 				</section>
@@ -155,7 +162,7 @@ export default function ODSCoveragePage() {
 				<section className="mb-24">
 					<div className="flex items-center gap-4 mb-12">
 						<h2 className="font-mono text-xs tracking-[3px] uppercase text-[#f5a623] whitespace-nowrap">
-							Cobertura Parcial — Oportunidades
+							Cobertura Parcial — Lacunas Abertas Reais
 						</h2>
 						<div className="h-px w-full bg-[#1e2330]" />
 					</div>
@@ -166,45 +173,45 @@ export default function ODSCoveragePage() {
 							title="Igualdade de Gênero"
 							status="PARCIAL"
 							statusColor="orange"
-							description="Meta 5.1 (eliminar discriminação), 5.2 (violência de gênero). Status nacional: violência contra mulheres na rua = sem monitoramento específico."
-							coverage="Dilema 'Dignidade Menstrual' e 'Assédio', avatar com identidade de gênero diversa. Apenas 11,6% da pop. rua é feminina — dado exposto."
-							gap="Falta mapeamento de abrigos femininos/LGBTQIA+, rota para delegacias da mulher, dados de violência doméstica como causa prioritária."
+							description="Metas 5.1 e 5.2 (enfrentamento à violência de gênero e proteção específica)."
+							coverage="Dilemas sobre dignidade menstrual e assédio e exposição de dados do Censo 2024 (17,8% mulheres registradas oficialmente em Campinas, com subnotificação declarada)."
+							gap="Ainda falta camada filtrável específica de delegacias da mulher e vagas femininas/LGBTQIA+ nas 14 cidades além do piloto."
 						/>
 						<ODSCard
 							num="06"
 							title="Água e Saneamento"
 							status="PARCIAL"
 							statusColor="orange"
-							description="Meta 6.1 (água) e 6.2 (higiene). Status nacional: cobertura em zona urbana informal = crítica, sem dados da população de rua."
-							coverage="Dilema 'Necessidade do Banho' com rota para Centro Pop. KPI 'Crise Sanitária' no painel. Categoria 'Higiene' no Guia de Rua."
-							gap="Falta mapeamento de banheiros públicos noturnos (citado no dilema Dignidade Menstrual, mas sem dado georreferenciado no mapa)."
+							description="Metas 6.1 e 6.2 (acesso à água potável e higiene sanitária 24h)."
+							coverage="Direcionamento a Centros POP e equipamentos com banho diurno, além de indicadores sanitários no painel e simulador."
+							gap="Falta inventário georreferenciado nacional de bebedouros e banheiros públicos com funcionamento noturno."
 						/>
 						<ODSCard
 							num="08"
-							title="Trabalho e Crescimento"
+							title="Trabalho e Renda"
 							status="PARCIAL"
 							statusColor="orange"
-							description="Meta 8.5 (emprego decente). Status nacional: informalidade e juventude vulnerável = indicadores em análise no ODS Brasil."
-							coverage="PDU com eixo Trabalho/Renda, parceiro Mão Amiga (qualificação + bolsa), dilema 'Carrinho de Reciclagem'. Módulo com CPAT Campinas."
-							gap="A 'Barreira do Endereço' (precisa de CEP para emprego) está no design doc mas ainda sem rota ou dilema implementado tecnicamente."
+							description="Meta 8.5 (emprego decente e enfrentamento à barreira de comprovante de residência)."
+							coverage="Conteúdo formativo sobre acesso a benefícios sem CEP fixo (Módulo 8) e pré-inscrição aberta para a Turma Piloto Presencial (/curso)."
+							gap="Turma presencial de 20 jovens com bolsa formativa (R$ 15.970) aguarda aprovação de edital público ou convênio formal."
 						/>
 						<ODSCard
 							num="11"
 							title="Cidades e Comunidades"
 							status="PARCIAL"
 							statusColor="orange"
-							description="Meta 11.1 (habitação adequada) — A mais crítica. Status nacional: déficit habitacional = desagregação por pop. de rua ausente."
-							coverage="KPI 'Déficit Habitacional (ODS 11)' no painel. PDU com eixo Moradia como objetivo final do jogo."
-							gap="Falta rota de auxílio-moradia, mapa de repúblicas conveniadas e dados de Campinas sobre fila de habitação social. Arco 4 em desenvolvimento."
+							description="Meta 11.1 (habitação adequada e redução de déficit de acolhimento)."
+							coverage="Cálculo explícito do déficit estimado no piloto de Campinas e mapeamento das unidades de acolhimento do Censo SUAS 2024 nos 15 municípios."
+							gap="Os 362 leitos citados para Campinas ainda aguardam confirmação primária formal da SMASDH/SAMIM; falta fila municipal de habitação social."
 						/>
 						<ODSCard
 							num="17"
-							title="Parcerias e Implementação"
-							status="PARCIAL"
-							statusColor="orange"
-							description="Meta 17.16 (parcerias multissetoriais). Status nacional: dados de parcerias para ODS = metodologia em construção."
-							coverage="Hub de Parceiros com 5 instituições (Cáritas, Toca de Assis, Haroldo, Rotaract, Mão Amiga). Portal de transparência financeira."
-							gap="Cadastro de parceiros ainda 'Em Breve'. Sem integração de APIs governamentais (SAMIM). Dados abertos não publicados em formato reutilizável."
+							title="Parcerias e Dados Abertos"
+							status="NO AR"
+							statusColor="green"
+							description="Meta 17.16 (dados públicos abertos e participação de organizações da ponta)."
+							coverage={`Dados abertos publicados em /data/cities/<ibge7>.json com SHA-256 (${AVAILABLE_CITIES.length} cidades), /hub com organizações de referência e cadastro ativo via /hub/cadastro com moderação.`}
+							gap="Parcerias presenciais com prefeituras e fundações seguem sem convênio formal assinado — nenhum parceiro institucional é simulado."
 						/>
 					</div>
 				</section>
@@ -213,7 +220,7 @@ export default function ODSCoveragePage() {
 				<section className="mb-24">
 					<div className="flex items-center gap-4 mb-12">
 						<h2 className="font-mono text-xs tracking-[3px] uppercase text-[#ff4d6a] whitespace-nowrap">
-							Oportunidades de Expansão
+							Frentes de Expansão Técnica
 						</h2>
 						<div className="h-px w-full bg-[#1e2330]" />
 					</div>
@@ -222,93 +229,48 @@ export default function ODSCoveragePage() {
 						<ExpansionCard
 							num="13"
 							title="Clima e Vulnerabilidade"
-							description="Meta 13.1 (adaptação a riscos climáticos). Dado de alta relevância e sem cobertura nacional."
-							opportunity="Expandir com o dilema 'Chuva e Doença' e eventos climáticos extremos (frio/calor) que afetam desproporcionalmente quem está na rua."
+							description="Meta 13.1 (risco climático em ondas de frio, calor extremo e enchentes)."
+							opportunity="Simulador já inclui clima dinâmico (chuva/frio/calor) alterando risco em campo; próximo passo é ligar alertas meteorológicos municipais."
 						/>
 						<ExpansionCard
 							num="09"
-							title="Inovação e Infraestrutura"
-							description="Meta 9.c (acesso universal à internet). Exclusão digital é um dado crítico sem monitoramento oficial."
-							opportunity="Publicar dados de uso do Modo Offline e Survival Radio como contribuição ao indicador de acesso digital para populações vulneráveis."
+							title="Infraestrutura Digital Acessível"
+							description="Meta 9.c (inclusão digital para grupos vulneráveis)."
+							opportunity="Service Worker e cache local no navegador já permitem consulta offline de recursos sem gasto contínuo de franquia móvel."
 						/>
 						<ExpansionCard
 							num="12"
-							title="Consumo Responsável"
-							description="Meta 12.5 (redução de resíduos). Catadores são fundamentais mas economicamente invisíveis."
-							opportunity="Expandir o dilema 'Carrinho de Reciclagem' com dados reais de cooperativas em Campinas, conectando a uma meta nacional sem cobertura."
+							title="Catadores e Reciclagem"
+							description="Meta 12.5 (redução e reciclagem de resíduos com reconhecimento de renda)."
+							opportunity="Mecanismo de carrinho de reciclagem e risco de confisco já ativo no simulador; mapear cooperativas formais nas 15 cidades."
 						/>
 					</div>
 				</section>
 
-				{/* UNIQUE DIFFERENTIATORS */}
-				<section className="mb-24 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+				{/* ENTREGUE HOJE VS LACUNAS */}
+				<section className="mb-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
 					<HighlightCard
 						icon={<MapIcon className="text-[#00e5a0]" />}
 						title="Serious Game Social"
-						description="Metodologia 'Sentir para Entender' baseada em dados reais do Censo 2024 para a Meta 4.7 (educação para cidadania)."
+						description="91 dilemas e 4 percalços no trajeto baseados em dados reais do Censo Pop Rua 2024 e legislação federal."
 					/>
 					<HighlightCard
 						icon={<Activity className="text-[#00e5a0]" />}
-						title="Modo Audio-First"
-						description="PWA com síntese de voz e modo offline-first como resposta direta à exclusão digital (ODS 9)."
+						title="Áudio-Guia & PWA"
+						description="317 locuções em português para navegação por voz e cache offline dos 15 pacotes territoriais."
 					/>
 					<HighlightCard
 						icon={<ShieldCheck className="text-[#00e5a0]" />}
 						title="Cofre Digital Local"
-						description="Armazenamento criptografado no cliente resolve a barreira documental para ODS 1, 8 e 16 sem servidores externos."
+						description="Armazenamento exclusivamente local no IndexedDB do navegador, sem envio das fotos de documentos a servidores externos."
 					/>
 					<HighlightCard
 						icon={<CheckCircle2 className="text-[#00e5a0]" />}
-						title="Telemetria Social"
-						description="23 propriedades coletadas criam um dataset inédito de comportamento e lacunas em serviços públicos."
+						title="Proveniência SHA-256"
+						description={`${WAVE1_TOTAL_SERVICES.toLocaleString("pt-BR")} serviços públicos de IBGE, Censo SUAS 2024, CNES e IPEA em JSON aberto.`}
 					/>
 				</section>
-
-				{/* ROADMAP SECTION */}
-				<section className="bg-[#111318] border border-[#1e2330] rounded-sm p-8 md:p-12">
-					<h2 className="text-3xl font-extrabold mb-12 tracking-tight">
-						Roadmap de <span className="text-[#00e5a0]">Alinhamento ODS</span>
-					</h2>
-
-					<div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-						<RoadmapItem
-							num="01"
-							title="Acesso à Renda (ODS 8)"
-							description="Implementar rota de Bolsa Família sem endereço e dilema da 'Barreira do Endereço'."
-						/>
-						<RoadmapItem
-							num="02"
-							title="Georreferenciamento (ODS 5/6)"
-							description="Adicionar banheiros noturnos ao services-campinas.json para o dilema Dignidade Menstrual."
-						/>
-						<RoadmapItem
-							num="03"
-							title="Arco 4 — Moradia (ODS 11)"
-							description="Incluir repúblicas e fila de habitação social como objetivo final da jornada do jogador."
-						/>
-						<RoadmapItem
-							num="04"
-							title="Telemetria Aberta (ODS 17)"
-							description="Transformar dados anônimos de gameplay em dataset aberto para contribuição em indicadores nacionais."
-						/>
-					</div>
-				</section>
 			</main>
-
-			<footer className="border-t border-[#1e2330] py-12 px-6 md:px-12 flex flex-col md:flex-row justify-between items-center gap-8 opacity-60">
-				<div className="font-mono text-[10px] tracking-widest uppercase">
-					Caminhos Campinas —{" "}
-					<span className="text-[#00e5a0]">caminhos-cps.social</span>
-				</div>
-				<div className="font-mono text-[10px] tracking-widest uppercase text-center md:text-right">
-					Referência:{" "}
-					<span className="text-[#00e5a0]">
-						odsbrasil.gov.br/relatorio/sintese
-					</span>{" "}
-					<br />
-					IPEA × Censo FEAC 2024
-				</div>
-			</footer>
 		</div>
 	);
 }
@@ -321,11 +283,18 @@ function ODSCard({
 	description,
 	coverage,
 	gap,
-}: any) {
-	const colorMap: any = {
+}: {
+	num: string;
+	title: string;
+	status: string;
+	statusColor: "green" | "orange";
+	description: string;
+	coverage: string;
+	gap?: string;
+}) {
+	const colorMap = {
 		green: "border-[#00e5a0] text-[#00e5a0]",
 		orange: "border-[#f5a623] text-[#f5a623]",
-		red: "border-[#ff4d6a] text-[#ff4d6a]",
 	};
 
 	return (
@@ -335,7 +304,7 @@ function ODSCard({
 			/>
 
 			<div className="flex justify-between items-start mb-6">
-				<span className="font-mono text-[10px] text-[#5a6070] tracking-widest">
+				<span className="font-mono text-[10px] text-[#9BA3B0] tracking-widest">
 					ODS {num}
 				</span>
 				<div
@@ -346,78 +315,80 @@ function ODSCard({
 			</div>
 
 			<h3 className="text-lg font-bold mb-4 tracking-tight">{title}</h3>
-			<p className="text-xs text-[#8892a4] leading-relaxed mb-6">
+			<p className="text-xs text-[#9BA3B0] leading-relaxed mb-6">
 				{description}
 			</p>
 
 			<div className="bg-[#0a0c10] border border-[#1e2330] p-4 rounded-sm mb-4">
 				<div className="font-mono text-[9px] text-[#00e5a0] uppercase tracking-widest mb-2">
-					Cobertura do Projeto
+					Entrega Auditável Hoje
 				</div>
-				<p className="text-[11px] text-[#6b7a90] leading-relaxed">{coverage}</p>
+				<p className="text-[11px] text-[#cbd5e1] leading-relaxed">{coverage}</p>
 			</div>
 
 			{gap && (
 				<div className="bg-[#ff4d6a]/5 border border-[#ff4d6a]/20 p-4 rounded-sm">
 					<div className="font-mono text-[9px] text-[#ff4d6a] uppercase tracking-widest mb-2">
-						Lacuna Identificada
+						Lacuna Declarada
 					</div>
-					<p className="text-[11px] text-[#8a6070] leading-relaxed">{gap}</p>
+					<p className="text-[11px] text-[#e2a5b0] leading-relaxed">{gap}</p>
 				</div>
 			)}
 		</div>
 	);
 }
 
-function ExpansionCard({ num, title, description, opportunity }: any) {
+function ExpansionCard({
+	num,
+	title,
+	description,
+	opportunity,
+}: {
+	num: string;
+	title: string;
+	description: string;
+	opportunity: string;
+}) {
 	return (
 		<div className="bg-[#111318] border border-[#1e2330] p-8 hover:bg-[#161a24] transition-all border-l-[#ff4d6a] border-l-[3px]">
 			<div className="flex justify-between items-start mb-6">
-				<span className="font-mono text-[10px] text-[#5a6070] tracking-widest">
+				<span className="font-mono text-[10px] text-[#9BA3B0] tracking-widest">
 					ODS {num}
 				</span>
 				<div className="font-mono text-[9px] px-2 py-0.5 border border-[#ff4d6a]/30 text-[#ff4d6a] rounded-sm tracking-widest uppercase">
-					OPORTUNIDADE
+					EXPANSÃO
 				</div>
 			</div>
 			<h3 className="text-lg font-bold mb-4 tracking-tight">{title}</h3>
-			<p className="text-xs text-[#8892a4] leading-relaxed mb-6">
+			<p className="text-xs text-[#9BA3B0] leading-relaxed mb-6">
 				{description}
 			</p>
 			<div className="font-mono text-[9px] text-[#ff4d6a] uppercase tracking-widest mb-2">
-				Como expandir
+				Próximo passo técnico
 			</div>
-			<p className="text-[11px] text-[#8a6070] leading-relaxed">
+			<p className="text-[11px] text-[#e2a5b0] leading-relaxed">
 				{opportunity}
 			</p>
 		</div>
 	);
 }
 
-function HighlightCard({ icon, title, description }: any) {
+function HighlightCard({
+	icon,
+	title,
+	description,
+}: {
+	icon: React.ReactNode;
+	title: string;
+	description: string;
+}) {
 	return (
 		<div className="bg-[#111318] border border-[#1e2330] border-t-[#00e5a0] border-t-2 p-6 hover:-translate-y-1 transition-all duration-300">
 			<div className="mb-4">{icon}</div>
 			<h3 className="text-sm font-bold text-[#00e5a0] mb-2 uppercase tracking-tight">
 				{title}
 			</h3>
-			<p className="text-xs text-[#8892a4] leading-relaxed">{description}</p>
-		</div>
-	);
-}
-
-function RoadmapItem({ num, title, description }: any) {
-	return (
-		<div className="flex gap-6 items-start">
-			<div className="font-mono text-3xl font-bold text-[#1e2330] leading-none">
-				{num}
-			</div>
-			<div>
-				<h4 className="text-sm font-bold text-[#f5a623] mb-1 uppercase tracking-tight">
-					{title}
-				</h4>
-				<p className="text-xs text-[#6b7a90] leading-relaxed">{description}</p>
-			</div>
+			<p className="text-xs text-[#9BA3B0] leading-relaxed">{description}</p>
 		</div>
 	);
 }

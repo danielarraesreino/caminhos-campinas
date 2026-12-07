@@ -17,8 +17,8 @@
 		"name": "Toca de Assis",
 		"address": "Rua Dr. Ricardo, 137 - Vila Industrial",
 		"contact": "(19) 3231-3140",
-		"description": "Irmandade católica que oferece alimentação noturna e acolhimento espiritual nas ruas.",
-		"services": ["Alimentação", "Acolhimento Espiritual"],
+		"description": "Irmandade católica que oferece alimentação noturna e acolhimento nas ruas.",
+		"services": ["Alimentação", "Acolhimento"],
 		"type": "RELIGIOSO",
 		"coordinates": {
 			"lat": -22.9152,
@@ -27,10 +27,10 @@
 	},
 	{
 		"id": "mao_amiga_campinas",
-		"name": "Programa Mão Amiga (Cáritas)",
+		"name": "Programa Mão Amiga (Campinas)",
 		"address": "Av. Campos Sales, 427 - Centro",
 		"contact": "(19) 3231-3030",
-		"description": "Programa municipal de bolsa-trabalho para qualificação profissional e reinserção social.",
+		"description": "Programa municipal de bolsa-trabalho voltado à qualificação profissional e reinserção social.",
 		"services": ["Bolsa-Trabalho", "Qualificação"],
 		"type": "PUBLICO",
 		"coordinates": {
@@ -42,9 +42,9 @@
 		"id": "anjos_da_madrugada",
 		"name": "Anjos da Madrugada",
 		"type": "COLETIVO",
-		"services": ["ALIMENTACAO", "COBERTOR"],
+		"services": ["Alimentação", "Cobertores"],
 		"address": "Centro / Praça da Catedral",
-		"contact": "facebook.com/anjosdamadrugada",
+		"website": "https://www.facebook.com/anjosdamadrugada",
 		"description": "Grupo voluntário que distribui marmitas e cobertores durante a noite.",
 		"coordinates": {
 			"lat": -22.905,
@@ -55,10 +55,9 @@
 		"id": "associacao_abba",
 		"name": "ABBA - Promoção Social",
 		"type": "ONG",
-		"services": ["EDUCACAO", "ESPORTE", "FAMILIA"],
+		"services": ["Educação", "Esporte", "Família"],
 		"address": "Jardim São Marcos",
-		"contact": "Tel: (19) 3000-0000",
-		"description": "Foco em prevenção e fortalecimento de vínculos familiares e comunitários.",
+		"description": "Organização comunitária com foco em prevenção e fortalecimento de vínculos familiares.",
 		"coordinates": {
 			"lat": -22.825,
 			"lng": -47.085
@@ -68,10 +67,10 @@
 		"id": "instituto_padre_haroldo",
 		"name": "Instituto Padre Haroldo",
 		"type": "ONG",
-		"services": ["REABILITACAO", "ACOLHIMENTO", "TRABALHO"],
+		"services": ["Saúde & Cuidado", "Acolhimento", "Trabalho"],
 		"address": "Rua Dr. João Quirino do Nascimento, 1601",
-		"contact": "padreharoldo.org.br",
-		"description": "Referência em reabilitação de dependência química, reinserção social e cursos profissionalizantes.",
+		"website": "https://padreharoldo.org.br",
+		"description": "Organização social com atuação em acolhimento, redução de danos, reinserção social e formação.",
 		"coordinates": {
 			"lat": -22.885,
 			"lng": -47.035

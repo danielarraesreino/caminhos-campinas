@@ -47,7 +47,7 @@ Você decide parar de lutar.
 
 Estatística do IBGE. Sem nome no jornal, sem túmulo, sem notícia.
 
-**${state.day} dias nas ruas de Campinas.**
+**${state.day} dias sobrevividos nas ruas.**
 
 *"A expectativa de vida da população de rua é de 45 anos."* - IPEA, 2020`,
 			statistics: {

@@ -57,11 +57,11 @@
 		},
 		{
 			"id": 3,
-			"title": "Previsão de Início",
-			"value": "Q1",
-			"target": "2026",
+			"title": "Previsão de Início Presencial",
+			"value": "Sob captação",
+			"target": "Piloto",
 			"icon": "Wallet",
-			"description": "Condicionado à captação de recursos"
+			"description": "Plataforma digital no ar; turma presencial aguarda edital ou convênio"
 		}
 	],
 	"breakdown": [

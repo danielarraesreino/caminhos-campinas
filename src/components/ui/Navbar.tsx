@@ -210,10 +210,10 @@ export function Navbar() {
 								<button
 									type="button"
 									onClick={async () => {
-										const { telemetry } = await import(
-											"@/services/TelemetryService"
+										const { telemetryService } = await import(
+											"@/services/telemetry"
 										);
-										telemetry.exportTelemetryToJson();
+										await telemetryService.exportToJson();
 									}}
 									className="flex items-center gap-3 w-full px-4 py-2 text-xs font-semibold text-[#DC5B4B] hover:bg-[#DC5B4B]/10 transition-colors border-t border-white/10 mt-1"
 								>
@@ -270,8 +270,15 @@ export function Navbar() {
 							</Button>
 						)}
 
-						<div
-							title={isOnline ? "Conectado" : "Modo Offline"}
+						<output
+							title={
+								isOnline ? "Internet ativa" : "Sem internet (Modo Offline)"
+							}
+							aria-label={
+								isOnline
+									? "Status da rede: internet ativa"
+									: "Status da rede: sem internet"
+							}
 							className={`ml-1 p-1.5 rounded-lg ${isOnline ? "text-[#2BB673]/70" : "bg-[#DC5B4B]/15 text-[#DC5B4B]"}`}
 						>
 							{isOnline ? (
@@ -279,7 +286,7 @@ export function Navbar() {
 							) : (
 								<WifiOff className="w-4 h-4" />
 							)}
-						</div>
+						</output>
 					</div>
 
 					{/* 3. MOBILE MENU BUTTON */}

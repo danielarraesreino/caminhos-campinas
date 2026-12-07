@@ -112,8 +112,9 @@ export function Footer() {
 							Onda 1 • 15 Municípios
 						</h3>
 						<p className="leading-relaxed">
-							Piloto #1 em Campinas/SP (Censo FEAC 2024) em expansão pelo Eixo
-							Paulista, Sul, Centro-Oeste, Nordeste e Norte do Brasil.
+							Piloto #1 em Campinas/SP (Censo FEAC 2024) e guia aberto de
+							equipamentos públicos (IBGE, SUAS 2024, CNES, IPEA) em 15
+							municípios brasileiros.
 						</p>
 					</div>
 					<div className="space-y-1.5">
@@ -121,8 +122,9 @@ export function Footer() {
 							Soberania & Offline-First
 						</h3>
 						<p className="leading-relaxed">
-							Acesso gratuito offline-first, telemetria anônima agregada e
-							respeito integral à LGPD — sem rastreamento individual.
+							Armazenamento local no aparelho, métricas técnicas agregadas de
+							estabilidade (Vercel Analytics) e respeito à LGPD — sem venda de
+							dados e sem identificação nominal.
 						</p>
 					</div>
 				</div>

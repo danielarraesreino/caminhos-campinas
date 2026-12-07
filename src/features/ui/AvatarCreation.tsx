@@ -6,7 +6,6 @@ import {
 	Camera,
 	CheckCircle2,
 	Info,
-	Loader2,
 	Shield,
 	Sparkles,
 	Target,
@@ -18,7 +17,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { type Avatar, useGameContext } from "@/contexts/GameContext";
-import { useToast } from "@/contexts/ToastContext";
+import { useServices } from "@/contexts/ServicesContext";
 import { STORY_ARCS } from "@/data/story-arcs";
 import { trackOdsEvent } from "@/lib/analyticsTracker";
 
@@ -27,60 +26,26 @@ interface AvatarCreationProps {
 	onBack: () => void;
 }
 
-// import { getAssetUrl } from "@/utils/getAssetUrl";
-
 const AVATAR_OPTIONS = [
 	{
 		id: "avatar_1",
-		image: "/avatars/avatar_sober_male.png", // "Realismo Sóbrio" - Male
+		image: "/avatars/avatar_sober_male.png",
 		label: "Retrato A",
 		gender: "masculino",
 		age: "maduro",
 	},
 	{
 		id: "avatar_2",
-		image: "/avatars/avatar_sober_female.png", // "Realismo Sóbrio" - Female
+		image: "/avatars/avatar_sober_female.png",
 		label: "Retrato B",
 		gender: "feminino",
 		age: "idoso",
 	},
 ];
 
-// Hugging Face AI Image Generation
-async function generateAIPortrait(prompt: string): Promise<string> {
-	try {
-		const response = await fetch(
-			"https://api-inference.huggingface.co/models/runwayml/stable-diffusion-v1-5",
-			{
-				method: "POST",
-				headers: {
-					"Content-Type": "application/json",
-					Authorization: `Bearer ${process.env.NEXT_PUBLIC_HF_TOKEN || ""}`,
-				},
-				body: JSON.stringify({ inputs: prompt }),
-			},
-		);
-
-		if (!response.ok) {
-			throw new Error("AI generation failed");
-		}
-
-		const blob = await response.blob();
-		return new Promise((resolve, reject) => {
-			const reader = new FileReader();
-			reader.onloadend = () => resolve(reader.result as string);
-			reader.onerror = reject;
-			reader.readAsDataURL(blob);
-		});
-	} catch (error) {
-		console.error("AI generation error:", error);
-		throw error;
-	}
-}
-
 export function AvatarCreation({ onComplete, onBack }: AvatarCreationProps) {
 	const { setAvatar, resetGame, setActiveArc } = useGameContext();
-	const { showToast } = useToast();
+	const { activeCity } = useServices();
 	const [step, setStep] = useState(1);
 	const [formData, setFormData] = useState<Avatar>({
 		name: "",
@@ -94,7 +59,6 @@ export function AvatarCreation({ onComplete, onBack }: AvatarCreationProps) {
 	const [activeArcId, setLocalActiveArcId] = useState<string | null>(null);
 
 	const [isSaving, setIsSaving] = useState(false);
-	const [isGeneratingAI, setIsGeneratingAI] = useState(false);
 	const [uploadedImage, setUploadedImage] = useState<string | null>(null);
 
 	const handleNext = async () => {
@@ -151,31 +115,6 @@ export function AvatarCreation({ onComplete, onBack }: AvatarCreationProps) {
 				updateField("avatarImage", reader.result as string);
 			};
 			reader.readAsDataURL(file);
-		}
-	};
-
-	const handleGenerateAIImage = async () => {
-		console.log("[AvatarCreation] Starting AI Generation...");
-		setIsGeneratingAI(true);
-		try {
-			const prompt = `A highly realistic, documentary-style portrait of a ${formData.ageRange} person who identifies as ${formData.gender.replace("_", " ")}, ${formData.ethnicity} ethnicity, living on the streets of Campinas, Brazil. Natural lighting, solemn expression, premium photography, shallow depth of field.`;
-			const imageUrl = await generateAIPortrait(prompt);
-			console.log(
-				"[AvatarCreation] AI Generation success, image size:",
-				imageUrl?.length,
-			);
-			setUploadedImage(imageUrl);
-			updateField("avatarImage", imageUrl);
-			showToast("Retrato gerado com sucesso!", "success");
-		} catch (error) {
-			console.warn("[AvatarCreation] Failed to generate AI image:", error);
-			showToast(
-				"Erro ao gerar retrato IA. Escolha uma foto da galeria ou envie sua própria imagem.",
-				"error",
-			);
-		} finally {
-			console.log("[AvatarCreation] AI Generation finished");
-			setIsGeneratingAI(false);
 		}
 	};
 
@@ -348,28 +287,9 @@ export function AvatarCreation({ onComplete, onBack }: AvatarCreationProps) {
 								/>
 								<Upload className="w-6 h-6 text-slate-500 group-hover:text-blue-400 transition-colors" />
 								<span className="text-[10px] font-bold text-slate-500 group-hover:text-blue-400 uppercase text-center px-2">
-									Carregar Foto
+									Carregar Foto Local
 								</span>
 							</label>
-
-							{/* AI GENERATION BUTTON */}
-							<button
-								type="button"
-								onClick={handleGenerateAIImage}
-								disabled={isGeneratingAI}
-								className={`relative aspect-square rounded-2xl overflow-hidden border-2 border-dashed border-slate-700 flex flex-col items-center justify-center gap-2 group hover:border-blue-500 transition-colors bg-slate-900/40
-									${isGeneratingAI ? "cursor-wait opacity-80" : "cursor-pointer"}
-								`}
-							>
-								{isGeneratingAI ? (
-									<Loader2 className="w-6 h-6 text-blue-400 animate-spin" />
-								) : (
-									<Sparkles className="w-6 h-6 text-slate-500 group-hover:text-blue-400 transition-colors" />
-								)}
-								<span className="text-[10px] font-bold text-slate-500 group-hover:text-blue-400 uppercase text-center px-2">
-									{isGeneratingAI ? "Gerando..." : "Criar com IA"}
-								</span>
-							</button>
 						</div>
 					</div>
 				)}
@@ -455,7 +375,7 @@ export function AvatarCreation({ onComplete, onBack }: AvatarCreationProps) {
 									<Target className="h-6 w-6 text-orange-500" />
 								</div>
 								<p className="text-sm text-blue-100/80 font-sans italic">
-									"Conheço cada marquise de Campinas, mas o corpo pede
+									"Conheço cada marquise de {activeCity.nome}, mas o corpo pede
 									descanso."
 								</p>
 								<div className="mt-6 flex gap-3">
@@ -545,9 +465,26 @@ export function AvatarCreation({ onComplete, onBack }: AvatarCreationProps) {
 												? STORY_ARCS[
 														activeArcId.toUpperCase().replace(/-/g, "_")
 													]?.name || activeArcId
-												: "Nenhum"
+												: "Automático"
 										}
 									/>
+								</div>
+								<div className="pt-3 border-t border-blue-500/20 flex flex-wrap gap-2 text-[11px] font-mono text-slate-200">
+									<span className="px-2 py-0.5 rounded bg-slate-900/80 border border-slate-700 text-emerald-300">
+										Saúde 100%
+									</span>
+									<span className="px-2 py-0.5 rounded bg-slate-900/80 border border-slate-700 text-violet-300">
+										Mente 80%
+									</span>
+									<span className="px-2 py-0.5 rounded bg-slate-900/80 border border-slate-700 text-amber-300">
+										Caixa R$ 10,00
+									</span>
+									<span className="px-2 py-0.5 rounded bg-slate-900/80 border border-slate-700 text-orange-300">
+										Fome 100%
+									</span>
+									<span className="px-2 py-0.5 rounded bg-slate-900/80 border border-slate-700 text-sky-300">
+										Dignidade 50%
+									</span>
 								</div>
 							</div>
 						</div>
@@ -556,10 +493,10 @@ export function AvatarCreation({ onComplete, onBack }: AvatarCreationProps) {
 								<Info className="h-6 w-6 text-yellow-400 shrink-0" />
 							</div>
 							<p className="text-sm text-yellow-200/80 leading-relaxed font-sans">
-								<strong>Importante:</strong> Suas características baseadas em
-								fatos sociológicos da Região de Campinas determinarão como
-								instituições (SOS Rua, Guarda Municipal) e cidadãos interagem
-								com você.
+								<strong>Importante:</strong> você inicia em {activeCity.nome}/
+								{activeCity.uf} com exatamente os medidores acima. Suas escolhas
+								e o perfil selecionado alteram abordagem, risco e energia ao
+								longo dos 3 dias (72h).
 							</p>
 						</div>
 					</div>

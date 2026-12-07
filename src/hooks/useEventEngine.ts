@@ -27,6 +27,7 @@ export function useEventEngine() {
 		setFlag,
 		activeArcId,
 		history,
+		resolvedDilemmas,
 	} = useGameContext();
 
 	const [activeDilemmaOverride, setActiveDilemmaOverride] =
@@ -37,48 +38,45 @@ export function useEventEngine() {
 			? activeDilemmaOverride
 			: GAME_DILEMMAS.find((d) => d.id === activeDilemmaId);
 
-	// [FIX] Refs to prevent re-entrancy and infinite loops
 	const isSettingDilemmaRef = useRef(false);
 	const lastProcessedDilemmaIdRef = useRef<string | null>(null);
+	const appliedOutcomeKeyRef = useRef<string | null>(null);
 
-	// [NEW] Force first dilemma of selected arc if new game
+	// Inicia o primeiro dilema do arco APENAS em sessão realmente nova (sem dilemas resolvidos e sem histórico)
 	useEffect(() => {
-		// GUARD 1: Prevent re-entrancy
 		if (isSettingDilemmaRef.current) return;
-
-		// GUARD 2: Already has active dilemma?
 		if (activeDilemmaId) return;
-
-		// GUARD 3: Already processed this arc?
 		if (lastProcessedDilemmaIdRef.current !== null) return;
+		if (resolvedDilemmas.length > 0 || history.length > 0) return;
 
-		if (activeArcId && history.length === 0) {
-			// Convert arc ID to STORY_ARCS key format
+		if (activeArcId) {
 			const arcKey = activeArcId.toUpperCase().replace(/-/g, "_");
 			const arc = STORY_ARCS[arcKey];
+			const firstDilemma = arc?.dilemmaSequence?.[0];
 
-			if (arc?.dilemmaSequence && arc.dilemmaSequence.length > 0) {
-				const firstDilemma = arc.dilemmaSequence[0];
+			if (firstDilemma && !resolvedDilemmas.includes(firstDilemma)) {
 				console.log(
 					`[EventEngine] Iniciando arco "${arc.name}" com primeiro dilema: ${firstDilemma}`,
 				);
 				isSettingDilemmaRef.current = true;
 				setActiveDilemma(firstDilemma);
 				lastProcessedDilemmaIdRef.current = firstDilemma;
-				// Release lock after state stabilizes
 				setTimeout(() => {
 					isSettingDilemmaRef.current = false;
 				}, 100);
 			}
 		}
-	}, [activeArcId, history.length, activeDilemmaId, setActiveDilemma]); // Removed setActiveDilemma
+	}, [
+		activeArcId,
+		history.length,
+		resolvedDilemmas,
+		activeDilemmaId,
+		setActiveDilemma,
+	]);
 
 	// Limpeza de Dilemas obsoletos ou IDs que não existem na versão atual
 	useEffect(() => {
-		// GUARD 1: Prevent re-entrancy
 		if (isSettingDilemmaRef.current) return;
-
-		// GUARD 2: Already processed this ID?
 		if (activeDilemmaId === lastProcessedDilemmaIdRef.current) return;
 
 		if (
@@ -93,12 +91,18 @@ export function useEventEngine() {
 			isSettingDilemmaRef.current = true;
 			setActiveDilemma(null);
 			lastProcessedDilemmaIdRef.current = activeDilemmaId;
-			// Release lock after state stabilizes
 			setTimeout(() => {
 				isSettingDilemmaRef.current = false;
 			}, 100);
 		}
-	}, [activeDilemmaId, activeDilemma, setActiveDilemma]); // Removed setActiveDilemma
+	}, [activeDilemmaId, activeDilemma, setActiveDilemma]);
+
+	// Limpa trava de aplicação ao trocar para um novo dilema
+	useEffect(() => {
+		if (!activeDilemmaId) {
+			appliedOutcomeKeyRef.current = null;
+		}
+	}, [activeDilemmaId]);
 
 	const lastTriggerRef = useRef<number>(0);
 
@@ -119,6 +123,7 @@ export function useEventEngine() {
 				return;
 			}
 			lastTriggerRef.current = now;
+			appliedOutcomeKeyRef.current = null;
 			if (typeof dilemmaOrId === "string") {
 				setActiveDilemmaOverride(null);
 			} else {
@@ -129,171 +134,190 @@ export function useEventEngine() {
 		[setActiveDilemma],
 	);
 
-	const resolveDilemma = useCallback(
+	const applyDilemmaOutcome = useCallback(
+		(optionIndex: number, outcome: "success" | "failure" = "success") => {
+			if (!activeDilemma) return;
+			const option = activeDilemma.options[optionIndex];
+			if (!option) return;
+
+			const guardKey = `${activeDilemma.id}:${optionIndex}:${outcome}`;
+			if (appliedOutcomeKeyRef.current === activeDilemma.id) {
+				return;
+			}
+			if (
+				!activeDilemma.repeatable &&
+				resolvedDilemmas.includes(activeDilemma.id)
+			) {
+				appliedOutcomeKeyRef.current = activeDilemma.id;
+				return;
+			}
+			appliedOutcomeKeyRef.current = activeDilemma.id;
+			void guardKey;
+
+			markDilemmaResolved(activeDilemma.id);
+
+			let effectToApply = option.effect || {};
+			if (outcome === "failure" && option.effect_failure) {
+				// biome-ignore lint/suspicious/noExplicitAny: Dynamic effect structure
+				effectToApply = (option.effect_failure as any) || {};
+			}
+
+			// 1. Aplicar stats básicos imediatamente no HUD
+			Object.entries(effectToApply).forEach(([key, value]) => {
+				if (
+					typeof value === "number" &&
+					key !== "timeAdvance" &&
+					key !== "money" &&
+					key !== "addBuff" &&
+					key !== "removeBuff" &&
+					key !== "inventoryAdd" &&
+					key !== "inventoryRemove" &&
+					key !== "workToolUpdate" &&
+					key !== "addiction_risk" &&
+					key !== "trust_state"
+				) {
+					// biome-ignore lint/suspicious/noExplicitAny: key indexing
+					modifyStat(key as any, value);
+				}
+			});
+
+			// 2. Efeitos Especializados
+			if (effectToApply.money) addMoney(effectToApply.money);
+			if (effectToApply.timeAdvance)
+				advanceTime(effectToApply.timeAdvance, { force: true });
+			if (effectToApply.inventoryAdd)
+				addToInventory(effectToApply.inventoryAdd);
+
+			if (effectToApply.clearInventory) {
+				inventory.forEach((item: { id: string }) => {
+					removeFromInventory(item.id);
+				});
+			}
+
+			if (effectToApply.inventoryRemove) {
+				if (Array.isArray(effectToApply.inventoryRemove)) {
+					effectToApply.inventoryRemove.forEach((id: string) => {
+						removeFromInventory(id);
+					});
+				} else if (typeof effectToApply.inventoryRemove === "string") {
+					removeFromInventory(effectToApply.inventoryRemove);
+				}
+			}
+
+			// 3. Efeitos Sociais
+			if (effectToApply.addBuff) addBuff(effectToApply.addBuff);
+			if (effectToApply.removeBuff) removeBuff(effectToApply.removeBuff);
+			if (effectToApply.workToolUpdate) {
+				setWorkTool({
+					...workTool,
+					...effectToApply.workToolUpdate,
+					// biome-ignore lint/suspicious/noExplicitAny: dynamic spread
+				} as any);
+			}
+
+			if (effectToApply.documentsUpdate) {
+				updateDocuments(effectToApply.documentsUpdate);
+			}
+
+			if (effectToApply.addiction_risk) {
+				modifyStat("addiction", effectToApply.addiction_risk);
+			}
+
+			if (effectToApply.trust_state) {
+				modifyStat("trust", effectToApply.trust_state);
+			}
+
+			if (effectToApply.cycle_repeat) {
+				advanceTime(2160, { force: true });
+				modifyStat("money", -10000);
+				inventory.forEach((item: { id: string }) => {
+					removeFromInventory(item.id);
+				});
+			}
+
+			if (effectToApply.employed_formal !== undefined) {
+				setEmployedFormal(effectToApply.employed_formal);
+			}
+
+			if (option.action === "SET_FLAG" && option.flag) {
+				setFlag(option.flag, true);
+				if (option.flag === "quest_rg_started") {
+					initPDU("TRABALHO");
+				}
+			}
+
+			if (option.pduAction) {
+				const { type, value } = option.pduAction;
+				if (type === "INIT") {
+					initPDU(value as any);
+				} else if (type === "NEXT_STAGE") {
+					updatePduStage(value);
+				} else if (type === "COMPLETE_STAGE") {
+					completePduStage(value);
+				}
+			}
+		},
+		[
+			activeDilemma,
+			resolvedDilemmas,
+			markDilemmaResolved,
+			modifyStat,
+			addMoney,
+			advanceTime,
+			addToInventory,
+			inventory,
+			removeFromInventory,
+			addBuff,
+			removeBuff,
+			setWorkTool,
+			workTool,
+			updateDocuments,
+			setEmployedFormal,
+			setFlag,
+			initPDU,
+			updatePduStage,
+			completePduStage,
+		],
+	);
+
+	const advanceDilemma = useCallback(
 		async (optionIndex: number, outcome: "success" | "failure" = "success") => {
-			// [FIX] Prevenir chamadas múltiplas simultâneas
 			if (isSettingDilemmaRef.current || !activeDilemma) return;
 			isSettingDilemmaRef.current = true;
-
 			try {
 				const option = activeDilemma.options[optionIndex];
 				if (!option) return;
 
-				// 1. PRIMEIRO: Marcar como resolvido (antes de qualquer estado)
-				markDilemmaResolved(activeDilemma.id);
+				// Garante aplicação caso o chamador venha do fluxo legado sem pré-aplicação
+				applyDilemmaOutcome(optionIndex, outcome);
 
-				// Determine which effect to apply
-				let effectToApply = option.effect || {};
-				if (outcome === "failure" && option.effect_failure) {
-					// biome-ignore lint/suspicious/noExplicitAny: Dynamic effect structure
-					effectToApply = (option.effect_failure as any) || {};
-				}
-
-				// 1. Aplicar stats básicos
-				Object.entries(effectToApply).forEach(([key, value]) => {
-					if (
-						typeof value === "number" &&
-						key !== "timeAdvance" &&
-						key !== "money" &&
-						key !== "addBuff" &&
-						key !== "removeBuff" &&
-						key !== "inventoryAdd" &&
-						key !== "inventoryRemove" &&
-						key !== "workToolUpdate"
-					) {
-						// biome-ignore lint/suspicious/noExplicitAny: key indexing
-						modifyStat(key as any, value);
-					}
-				});
-
-				// 2. Efeitos Especializados
-				if (effectToApply.money) addMoney(effectToApply.money);
-				if (effectToApply.timeAdvance)
-					advanceTime(effectToApply.timeAdvance, { force: true });
-				if (effectToApply.inventoryAdd)
-					addToInventory(effectToApply.inventoryAdd);
-
-				if (effectToApply.clearInventory) {
-					// Esvaziar inventário
-					inventory.forEach((item: { id: string }) => {
-						removeFromInventory(item.id);
-					});
-				}
-
-				if (effectToApply.inventoryRemove) {
-					if (Array.isArray(effectToApply.inventoryRemove)) {
-						effectToApply.inventoryRemove.forEach((id: string) => {
-							removeFromInventory(id);
-						});
-					} else if (typeof effectToApply.inventoryRemove === "string") {
-						removeFromInventory(effectToApply.inventoryRemove);
-					}
-				}
-
-				// 3. Efeitos Sociais Campinas
-				if (effectToApply.addBuff) addBuff(effectToApply.addBuff);
-				if (effectToApply.removeBuff) removeBuff(effectToApply.removeBuff);
-				if (effectToApply.workToolUpdate) {
-					setWorkTool({
-						...workTool,
-						...effectToApply.workToolUpdate,
-						// biome-ignore lint/suspicious/noExplicitAny: dynamic spread
-					} as any);
-				}
-
-				if (effectToApply.documentsUpdate) {
-					updateDocuments(effectToApply.documentsUpdate);
-				}
-
-				if (effectToApply.addiction_risk) {
-					modifyStat("addiction", effectToApply.addiction_risk);
-				}
-
-				if (effectToApply.trust_state) {
-					modifyStat("trust", effectToApply.trust_state);
-				}
-
-				if (effectToApply.cycle_repeat) {
-					// Simula o ciclo de retorno: Avança 3 meses (90 dias), perde inventário e dinheiro
-					// 90 dias * 24 horas = 2160 horas
-					advanceTime(2160, { force: true });
-					modifyStat("money", -10000); // Zera dinheiro (supondo max < 10000 ou lógica de zerar)
-					// Actually easier to just modifyStat negative max or check context.
-					// Context doesn't have setMoney. But addMoney handles negatives?
-					// addMoney implementation: Math.max(0, state.money + payload). So removing enormous amount sets to 0. Correct.
-
-					inventory.forEach((item: { id: string }) => {
-						removeFromInventory(item.id);
-					});
-				}
-
-				if (effectToApply.employed_formal !== undefined) {
-					setEmployedFormal(effectToApply.employed_formal);
-				}
-
-				// 4. [NEW] Action Logic (Flags & Quests)
-				if (option.action === "SET_FLAG" && option.flag) {
-					setFlag(option.flag, true);
-
-					// TRIGGER PDU UPDATE if flag is quest starter
-					if (option.flag === "quest_rg_started") {
-						initPDU("TRABALHO"); // Example: Document path leads to work
-						// Or just notify? Ideally we use PDU state.
-						// Let's assume initPDU handles the toast natively or we rely on UI state changes.
-					}
-				}
-
-				// 5. [NEW] PDU Logic (Explicit)
-				if (option.pduAction) {
-					const { type, value } = option.pduAction;
-					if (type === "INIT") {
-						initPDU(value as any);
-					} else if (type === "NEXT_STAGE") {
-						updatePduStage(value);
-					} else if (type === "COMPLETE_STAGE") {
-						completePduStage(value);
-					}
-				}
-
-				// Chain Logic: If there is a next dilemma, trigger it immediately
 				setActiveDilemmaOverride(null);
 				if (option.nextDilemmaId) {
-					// [FIX] Pequeno delay para garantir que o modal atual fechou
-					await new Promise((resolve) => setTimeout(resolve, 100));
+					appliedOutcomeKeyRef.current = null;
+					await new Promise((resolve) => setTimeout(resolve, 60));
 					setActiveDilemma(option.nextDilemmaId);
 				} else {
 					setActiveDilemma(null);
 				}
 			} finally {
-				// [FIX] Sempre liberar a flag
 				isSettingDilemmaRef.current = false;
 			}
 		},
-		[
-			activeDilemma,
-			modifyStat,
-			addMoney,
-			advanceTime,
-			addToInventory,
-			addBuff,
-			removeBuff,
-			setWorkTool,
-			workTool,
-			markDilemmaResolved,
-			setActiveDilemma,
-			initPDU,
-			updatePduStage,
-			completePduStage,
-			updateDocuments,
-			inventory,
-			removeFromInventory,
-			setEmployedFormal,
-			setFlag,
-		],
+		[activeDilemma, applyDilemmaOutcome, setActiveDilemma],
+	);
+
+	const resolveDilemma = useCallback(
+		async (optionIndex: number, outcome: "success" | "failure" = "success") => {
+			applyDilemmaOutcome(optionIndex, outcome);
+			await advanceDilemma(optionIndex, outcome);
+		},
+		[applyDilemmaOutcome, advanceDilemma],
 	);
 
 	return {
 		activeDilemma,
+		applyDilemmaOutcome,
+		advanceDilemma,
 		resolveDilemma,
 		clearActiveDilemma,
 		triggerDilemma,

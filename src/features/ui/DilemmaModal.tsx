@@ -33,6 +33,11 @@ import { getWikipediaUrl } from "@/services/WikiAdapter";
 interface DilemmaModalProps {
 	dilemma: Dilemma | null;
 	onResolve: (optionIndex: number, outcome: "success" | "failure") => void;
+	onApplyOutcome?: (
+		optionIndex: number,
+		outcome: "success" | "failure",
+	) => void;
+	onAdvance?: (optionIndex: number, outcome: "success" | "failure") => void;
 	onClose: () => void;
 }
 
@@ -45,18 +50,21 @@ const STAT_NAMES: Record<string, string> = {
 	hunger: "Fome",
 	energy: "Energia",
 	health: "Saúde",
-	sanity: "Sanidade",
+	sanity: "Mente",
 	dignity: "Dignidade",
 	hygiene: "Higiene",
 	socialStigma: "Estigma",
 	citizenship: "Cidadania",
 	knowledge: "Saberes",
 	security: "Segurança",
+	phoneBattery: "Bateria",
+	addiction_risk: "Dependência",
+	trust_state: "Confiança",
 };
 
 function formatEffectChips(
 	effectObj: Record<string, unknown> | undefined,
-	limit = 6,
+	limit = 12,
 ): StatBadge[] {
 	if (!effectObj) return [];
 	const chips: StatBadge[] = [];
@@ -82,7 +90,7 @@ function formatEffectChips(
 		if (typeof val !== "number" || val === 0) continue;
 		const name = STAT_NAMES[key];
 		if (!name) continue;
-		const isInverse = key === "socialStigma";
+		const isInverse = key === "socialStigma" || key === "addiction_risk";
 		chips.push({
 			label: `${val > 0 ? "+" : ""}${val} ${name}`,
 			positive: isInverse ? val < 0 : val > 0,
@@ -95,6 +103,8 @@ function formatEffectChips(
 export function DilemmaModal({
 	dilemma,
 	onResolve,
+	onApplyOutcome,
+	onAdvance,
 	onClose,
 	onOpenChat,
 }: DilemmaModalProps & { onOpenChat?: () => void }) {
@@ -273,6 +283,10 @@ export function DilemmaModal({
 				triggerClick();
 				playSfx(result === "success" ? "positive" : "negative");
 
+				// Aplica medidores imediatamente na escolha (HUD atualiza na hora e
+				// o dilema já é marcado como resolvido contra farm de reload)
+				onApplyOutcome?.(index, result);
+
 				const odsTag = option.telemetryTag?.ods;
 				trackDilemmaDecision(dilemma.id, option.label, odsTag).catch(
 					console.error,
@@ -319,14 +333,16 @@ export function DilemmaModal({
 
 	const handleContinue = () => {
 		if (isRollingRisk) return;
+		stopAmbience();
 		if (selectedOption !== null && outcome) {
-			onResolve(selectedOption, outcome);
+			if (onAdvance) {
+				onAdvance(selectedOption, outcome);
+			} else {
+				onResolve(selectedOption, outcome);
+			}
 		} else {
 			onClose();
 		}
-		setSelectedOption(null);
-		setOutcome(null);
-		stopAmbience();
 	};
 
 	let feedbackText = "";
@@ -341,7 +357,7 @@ export function DilemmaModal({
 			? (currentOption.effect_failure as Record<string, unknown>)
 			: (currentOption?.effect as Record<string, unknown> | undefined);
 	const appliedImpactChips = currentOption
-		? formatEffectChips(appliedEffectObj, 6)
+		? formatEffectChips(appliedEffectObj, 12)
 		: [];
 
 	const hasDossier = Boolean(
@@ -594,7 +610,7 @@ export function DilemmaModal({
 								{dilemma.options.map((option: DilemmaOption, index: number) => {
 									const previewBadges = formatEffectChips(
 										option.effect as Record<string, unknown> | undefined,
-										3,
+										6,
 									);
 									return (
 										<div key={option.label}>

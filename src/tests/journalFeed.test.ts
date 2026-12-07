@@ -89,10 +89,10 @@ describe("getJournalEntries", () => {
 
 		expect(entries.some((entry) => entry.origin === "editorial")).toBe(true);
 		expect(entries.some((entry) => entry.origin === "comunidade")).toBe(true);
-		// Os 5 textos do JSON continuam todos no ar.
+		// Os 6 textos editoriais do JSON continuam todos no ar.
 		expect(
 			entries.filter((entry) => entry.origin === "editorial"),
-		).toHaveLength(5);
+		).toHaveLength(6);
 	});
 
 	it("ordena do mais recente para o mais antigo", async () => {
@@ -126,7 +126,7 @@ describe("getJournalEntries", () => {
 
 		const entries = await getJournalEntries();
 
-		expect(entries).toHaveLength(5);
+		expect(entries).toHaveLength(6);
 		expect(entries.every((entry) => entry.origin === "editorial")).toBe(true);
 		expect(consoleError).toHaveBeenCalled();
 	});

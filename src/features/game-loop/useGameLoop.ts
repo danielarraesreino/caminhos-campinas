@@ -377,6 +377,7 @@ export function useGameLoop() {
 			);
 
 			try {
+				dilemmaManager.updateResolved(resolvedDilemmas);
 				const triggered = dilemmaManager.findTriggeredDilemma({
 					day,
 					time: currentHour,

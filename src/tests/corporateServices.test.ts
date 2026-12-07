@@ -72,13 +72,16 @@ describe("montarLinkWhatsapp", () => {
 		expect(link).toContain("https://wa.me/5519912345678");
 	});
 
-	it("preserva a mensagem pré-escrita que já estava no catálogo", () => {
+	it("usa o título atual como mensagem padrão quando o cta_link aponta para rota interna", () => {
 		process.env.NEXT_PUBLIC_WHATSAPP_NUMBER = "5519912345678";
 
 		const link = montarLinkWhatsapp(workshop) ?? "";
 
 		expect(
 			decodeURIComponent(new URL(link).searchParams.get("text") ?? ""),
-		).toBe("Tenho interesse no Workshop ESG");
+		).toBe(`Tenho interesse em ${workshop.title}`);
+		expect(JSON.stringify(getCorporateServices())).not.toContain(
+			"5519999999999",
+		);
 	});
 });

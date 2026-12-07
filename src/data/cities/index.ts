@@ -33,6 +33,11 @@ export const CAMPINAS_CNES_SERVICES =
 export const CAMPINAS_OPEN_DATA_SUMMARY =
 	campinasOpenDataSummary as CityOpenDataSummary;
 
+export const WAVE1_TOTAL_SERVICES = AVAILABLE_CITIES.reduce(
+	(acc, city) => acc + (city.counts?.total_services ?? 0),
+	0,
+);
+
 export function buildSummaryFromCity(city: CityMetadata): CityOpenDataSummary {
 	if (city.codigo_ibge === DEFAULT_CITY_IBGE && !city.counts?.centro_pop) {
 		return CAMPINAS_OPEN_DATA_SUMMARY;

@@ -2,9 +2,17 @@
 
 import { toPng } from "html-to-image";
 import { Receipt, Share2 } from "lucide-react";
-import { useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { useServices } from "@/contexts/ServicesContext";
 import { SITE_HOST } from "@/lib/siteConfig";
+
+interface HistoryEntry {
+	id: string;
+	tags: string[];
+	type: string;
+	description: string;
+}
 
 interface ShareableDossierProps {
 	stats: {
@@ -13,12 +21,7 @@ interface ShareableDossierProps {
 		workStatus: string;
 		daysSurvived: number;
 	};
-	history: Array<{
-		id: string;
-		tags: string[];
-		type: string;
-		description: string;
-	}>;
+	history: HistoryEntry[];
 	avatarName?: string;
 	deathReason?: string;
 }
@@ -31,35 +34,60 @@ export function ShareableDossier({
 }: ShareableDossierProps) {
 	const cardRef = useRef<HTMLDivElement>(null);
 	const [isSharing, setIsSharing] = useState(false);
+	const { activeCity } = useServices();
+
+	const dedupedHistory = useMemo(() => {
+		const map = new Map<string, HistoryEntry & { count: number }>();
+		for (const item of history) {
+			const key = `${item.type}::${item.description}`;
+			const existing = map.get(key);
+			if (existing) {
+				existing.count += 1;
+			} else {
+				map.set(key, {
+					...item,
+					tags: Array.from(new Set(item.tags)),
+					count: 1,
+				});
+			}
+		}
+		return Array.from(map.values());
+	}, [history]);
+
+	const isVictory =
+		deathReason === "DESAFIO_72H_CONCLUIDO" || deathReason === "VITÓRIA_SOCIAL";
+
+	const reasonLabel =
+		deathReason === "DESAFIO_72H_CONCLUIDO"
+			? "72 Horas Completadas"
+			: deathReason === "VITÓRIA_SOCIAL"
+				? "Vitória Social — Autonomia Alcançada"
+				: deathReason;
 
 	const generateAndShare = async () => {
 		if (!cardRef.current) return;
 		setIsSharing(true);
 
 		try {
-			// Generate Image
-			// [HARDENING] Wait for fonts to load to prevent layout shifts/missing text
 			await document.fonts.ready;
 
 			const dataUrl = await toPng(cardRef.current, {
 				cacheBust: true,
 				pixelRatio: 2,
-				backgroundColor: "#020617", // slate-950
+				backgroundColor: "#020617",
 			});
 			const blob = await (await fetch(dataUrl)).blob();
-			const file = new File([blob], "dossie-cidadania-campinas.png", {
+			const file = new File([blob], "dossie-cidadania-caminhos-brasil.png", {
 				type: blob.type,
 			});
 
-			// Native Share
 			if (navigator.canShare?.({ files: [file] })) {
 				await navigator.share({
 					title: "Auditoria de Cidadania - Caminhos Brasil",
-					text: `Tentei sobreviver em Campinas como ${avatarName || "Cidadão"}. ${deathReason || ""}. Enfrentei ${stats.violations} violações de direitos em ${SITE_HOST}`,
+					text: `Simulação em ${activeCity.nome}/${activeCity.uf} como ${avatarName || "Cidadão"}. ${reasonLabel || ""}. ${stats.violations} violações registradas em ${SITE_HOST}`,
 					files: [file],
 				});
 			} else {
-				// Fallback: Download
 				const link = document.createElement("a");
 				link.download = "dossie-cidadania.png";
 				link.href = dataUrl;
@@ -75,22 +103,19 @@ export function ShareableDossier({
 
 	return (
 		<div className="flex flex-col items-center gap-6 mt-8">
-			{/* The "Hidden" but Rendered Card (Visible for user to see what they share) */}
 			<div
 				ref={cardRef}
-				className="w-[350px] bg-slate-950 border-2 border-slate-800 p-6 rounded-none relative overflow-hidden font-mono text-slate-300 shadow-2xl"
+				className="w-[360px] bg-slate-950 border-2 border-slate-800 p-6 rounded-none relative overflow-hidden font-mono text-slate-300 shadow-2xl"
 				style={{ fontFamily: "'Courier Prime', monospace" }}
 			>
-				{/* Decorative Receipt Cutout Effect */}
-				<div className="absolute top-0 left-0 w-full h-2 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMCIgaGVpZ2h0PSIxMCI+PHBhdGggZD0iTTAgMTAgTDUgMCBMMTAgMTAgWiIgZmlsbD0iIzFZTJmZjMzIiBmaWxsLW9wYWNpdHk9IjAuMSIvPjwvc3ZnPg==')] opacity-50"></div>
-
 				<div className="text-center border-b-2 border-dashed border-slate-700 pb-4 mb-4">
 					<Receipt className="mx-auto text-slate-500 mb-2" size={32} />
 					<h2 className="text-xl font-bold uppercase tracking-widest text-white">
 						AUDITORIA DE CIDADANIA
 					</h2>
-					<p className="text-[10px] text-slate-500 uppercase">
-						CAMPINAS/SP • {new Date().getFullYear()} • PROJETO TRANS-SABERES
+					<p className="text-[10px] text-slate-400 uppercase">
+						{activeCity.nome.toUpperCase()}/{activeCity.uf} •{" "}
+						{new Date().getFullYear()} • CAMINHOS BRASIL
 					</p>
 				</div>
 
@@ -104,12 +129,18 @@ export function ShareableDossier({
 						</div>
 					)}
 
-					{deathReason && (
-						<div className="bg-red-950/30 border border-red-900/50 p-2 rounded text-red-200 mb-4 text-center">
-							<span className="block text-[9px] uppercase opacity-70 mb-1">
-								Causa do Óbito / Falha:
+					{reasonLabel && (
+						<div
+							className={`p-2.5 rounded mb-4 text-center border ${
+								isVictory
+									? "bg-emerald-950/30 border-emerald-800/60 text-emerald-200"
+									: "bg-red-950/30 border-red-900/50 text-red-200"
+							}`}
+						>
+							<span className="block text-[9px] uppercase opacity-75 mb-1">
+								{isVictory ? "Desfecho da Jornada:" : "Motivo do Encerramento:"}
 							</span>
-							<span className="font-bold text-sm">{deathReason}</span>
+							<span className="font-bold text-sm">{reasonLabel}</span>
 						</div>
 					)}
 
@@ -139,7 +170,7 @@ export function ShareableDossier({
 						<span className="uppercase text-slate-500 text-[10px]">
 							Violações Estatais:
 						</span>
-						<span className="text-red-500 font-bold">
+						<span className="text-red-400 font-bold">
 							{stats.violations} REGISTROS
 						</span>
 					</div>
@@ -149,37 +180,40 @@ export function ShareableDossier({
 					<h3 className="text-center text-xs uppercase font-bold text-slate-400 mb-3">
 						-- BARREIRAS ENFRENTADAS (ODS) --
 					</h3>
-					<div className="space-y-2">
-						{history.slice(0, 4).map((event) => (
+					<div className="space-y-3">
+						{dedupedHistory.slice(0, 4).map((event) => (
 							<div key={event.id} className="flex gap-2 items-start">
 								<span className="text-red-500 font-bold text-sm">[X]</span>
 								<div>
 									<div className="flex gap-1 flex-wrap mb-1">
-										{event.tags.slice(0, 2).map((tag) => (
+										{event.tags.slice(0, 3).map((tag) => (
 											<span
 												key={tag}
 												className="text-[9px] bg-slate-900 border border-slate-700 px-1.5 py-0.5 rounded text-slate-300 font-bold"
 											>
-												{tag.replace("ODS_", "SDG ")}
+												{tag.replace("ODS_", "ODS ")}
 											</span>
 										))}
+										{event.count > 1 && (
+											<span className="text-[9px] bg-amber-950/50 border border-amber-700/50 px-1.5 py-0.5 rounded text-amber-300 font-bold">
+												{event.count}x
+											</span>
+										)}
 									</div>
-									<p className="text-[11px] leading-tight opacity-90 text-slate-200">
-										{event.description.length > 60
-											? `${event.description.substring(0, 60)}...`
-											: event.description}
+									<p className="text-[11px] leading-snug text-slate-200">
+										{event.description}
 									</p>
 								</div>
 							</div>
 						))}
-						{history.length === 0 && (
+						{dedupedHistory.length === 0 && (
 							<p className="text-center text-[10px] italic opacity-50">
 								Nenhuma barreira crítica registrada.
 							</p>
 						)}
-						{history.length > 4 && (
-							<p className="text-center text-[10px] pt-1">
-								... e mais {history.length - 4} violações.
+						{dedupedHistory.length > 4 && (
+							<p className="text-center text-[10px] pt-1 text-slate-400">
+								e mais {dedupedHistory.length - 4} barreira(s) distinta(s).
 							</p>
 						)}
 					</div>
@@ -187,7 +221,7 @@ export function ShareableDossier({
 
 				<div className="text-center pt-2">
 					<p className="text-[10px] text-slate-400 uppercase mb-1">
-						Tente sobreviver à burocracia em:
+						Plataforma aberta de cidadania:
 					</p>
 					<p className="text-[14px] font-bold text-white mb-1 tracking-wider">
 						{SITE_HOST}
@@ -198,7 +232,7 @@ export function ShareableDossier({
 			<Button
 				onClick={generateAndShare}
 				disabled={isSharing}
-				className="w-full max-w-[350px] bg-blue-600 hover:bg-blue-500 text-white font-bold py-6 text-sm uppercase tracking-widest gap-2"
+				className="w-full max-w-[360px] bg-blue-600 hover:bg-blue-500 text-white font-bold py-6 text-sm uppercase tracking-widest gap-2"
 			>
 				{isSharing ? (
 					"GERANDO DOSSIÊ..."
@@ -209,9 +243,9 @@ export function ShareableDossier({
 				)}
 			</Button>
 
-			<p className="text-[10px] text-slate-500 text-center max-w-[300px]">
-				Ao compartilhar, você ajuda a dar visibilidade à "Cidadania Mutilada" e
-				pressiona por políticas públicas baseadas em evidências.
+			<p className="text-[10px] text-slate-400 text-center max-w-[300px]">
+				Ao compartilhar, você amplia a visibilidade sobre barreiras
+				institucionais e políticas públicas baseadas em evidências.
 			</p>
 		</div>
 	);

@@ -21,7 +21,7 @@ export default function ProjetoPilotoPage() {
 	return (
 		<div className="min-h-screen bg-slate-950 text-slate-100 font-sans pb-20">
 			{/* Header */}
-			<header className="p-6 border-b border-slate-900 sticky top-0 bg-slate-950/90 backdrop-blur-md z-50">
+			<header className="p-6 pt-24 border-b border-slate-900 bg-slate-950/90 backdrop-blur-md">
 				<div className="max-w-4xl mx-auto flex items-center gap-4">
 					<Link
 						href="/apoie"
@@ -73,8 +73,10 @@ export default function ProjetoPilotoPage() {
 						Como funciona o Pagamento?
 					</h2>
 					<p className="text-slate-300">
-						Não é caridade. É um contrato de trabalho formativo de curto prazo
-						(6 dias). O aluno é tratado como um profissional em treinamento.
+						Não é caridade. É bolsa formativa de curto prazo (6 dias presenciais
+						com reserva orçamentária de até 8 diárias na tabela abaixo para
+						atividades de campo). O participante é tratado como educador social
+						em formação.
 					</p>
 
 					<div className="grid md:grid-cols-2 gap-4">

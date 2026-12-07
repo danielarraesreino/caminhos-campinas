@@ -51,6 +51,10 @@ export const CRESCIMENTO_2021_2024_PCT = Math.round(
 // corrigir a fonte corrija o site inteiro de uma vez.
 export const VAGAS_ACOLHIMENTO = 362;
 
+/** Nota metodológica obrigatória exibida junto à referência de vagas do piloto. */
+export const NOTA_VAGAS_ACOLHIMENTO =
+	"Referência histórica local pendente de confirmação primária junto à SMASDH/SAMIM.";
+
 /** Déficit habitacional = demanda (censo) − oferta (vagas). Hoje: 1.195. */
 export const DEFICIT_ACOLHIMENTO = POPULACAO_CENSO_2024 - VAGAS_ACOLHIMENTO;
 
@@ -65,7 +69,12 @@ export const POPULACAO_ESTIMADA_ONGS = 3000;
 export const CENSUS_REALITY = {
 	causes: {
 		familyConflict: 71.5, // Censo 2024: A maior causa real (conflitos familiares)
-		unemployment: 55.4, // Desemprego é fator massivo
+		unemployment: Number(
+			(CENSUS_2024.economics.unemployment_rate * 100).toFixed(1),
+		), // Taxa de desemprego atual no Censo FEAC 2024 (61,2%)
+		unemploymentAsMotive: Number(
+			(CENSUS_2024.motives.unemployment * 100).toFixed(1),
+		), // Desemprego citado como motivo inicial de saída (15,1%)
 		alcohol: 28.2,
 		drugs: 32.1, // Menor que o senso comum imagina
 		prison: 24.0, // Passagem pelo sistema prisional
@@ -121,7 +130,7 @@ export const CENSUS_REALITY = {
 			status: "WARNING",
 			label: "Trabalho Decente",
 			trend: "Mixed",
-			value: "70% Trabalham (Informal)",
+			value: "74,9% já tiveram emprego formal",
 		},
 		ods16: {
 			status: "CRITICAL",

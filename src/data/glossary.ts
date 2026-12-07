@@ -1,5 +1,5 @@
 /**
- * Glossário do Caminhos Campinas
+ * Glossário do Caminhos Brasil (com referências do Piloto Campinas/SP)
  * Base teórica: Milton Santos, Robert Castel, Paulo Freire
  * Base jurídica: Decreto 7.053/2009
  */

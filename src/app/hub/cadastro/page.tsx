@@ -233,9 +233,9 @@ export default function HubCadastroPage() {
 					Organização Registrada no Censo da Solidariedade
 				</h2>
 				<p className="text-slate-400 max-w-md mb-8">
-					Sua organização agora faz parte do mapeamento de impacto social
-					vinculado às metas ODS da ONU. Em breve, nossa equipe fará a validação
-					para inclusão no mapa oficial.
+					Sua organização agora faz parte da fila pública do diretório de
+					referências (ODS ONU). Após moderação técnica, o registro entra no
+					diretório público.
 				</p>
 				<div className="flex gap-4">
 					<button
@@ -260,9 +260,9 @@ export default function HubCadastroPage() {
 	}
 
 	return (
-		<div className="min-h-screen bg-slate-950 text-slate-100 font-sans">
+		<div className="min-h-screen bg-slate-950 text-slate-100 font-sans pt-16">
 			{/* Header */}
-			<header className="bg-slate-900/50 border-b border-slate-800 p-4 sticky top-0 z-10 backdrop-blur-md">
+			<header className="bg-slate-900/50 border-b border-slate-800 p-4 backdrop-blur-md">
 				<div className="max-w-2xl mx-auto flex items-center gap-4">
 					<Link href="/">
 						<button
@@ -290,14 +290,12 @@ export default function HubCadastroPage() {
 							</h2>
 							<p className="text-slate-300 leading-relaxed">
 								Cadastre-se aqui. O{" "}
-								<strong className="text-blue-400">Caminhos Campinas</strong>{" "}
-								cruza sua localização com a demanda real das ruas. Ao se
-								cadastrar, você não entra apenas em um mapa;{" "}
-								<strong className="text-white">
-									você ajuda a preencher a lacuna de dados entre o Censo oficial
-									({POPULACAO_CENSO_2024} pessoas) e a estimativa dos coletivos
-									que atuam na ponta ({POPULACAO_ESTIMADA_ONGS} pessoas).
-								</strong>
+								<strong className="text-blue-400">Caminhos Brasil</strong> cruza
+								sua localização com a demanda real das ruas. Ao se cadastrar,
+								você amplia a visibilidade dos pontos comunitários diante da
+								diferença entre o Censo oficial ({POPULACAO_CENSO_2024} pessoas
+								em Campinas) e a estimativa de campo ({POPULACAO_ESTIMADA_ONGS}{" "}
+								pessoas).
 							</p>
 							{/* O contraste só vale numa página de captação se as duas pontas
 							    tiverem procedência: número sem fonte derruba a credibilidade

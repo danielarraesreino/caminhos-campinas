@@ -23,16 +23,11 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
  * inscrição do curso, distinguidos por `type` (EMPRESA / VOLUNTARIO).
  */
 
-// As duas últimas opções são as cotas anunciadas em /parceiros, cujos botões
-// "Selecionar" e "Falar com Consultor" hoje não levam a lugar nenhum. Ficam
-// listadas aqui para que aquela página tenha um destino real para onde apontar
-// (ver /parcerias#formularios) sem precisar de rota nem tabela próprias.
 const INTERESSES_EMPRESA = [
-	"Patrocínio de Turma (Agilizadores)",
-	'Workshop "Custo da Ignorância"',
-	"Relatório de Inteligência de Dados",
-	"Cota Server (R$ 200/mês)",
-	"Cota Mantenedor (sob consulta)",
+	"Financiamento da Turma Piloto Presencial (R$ 15.970)",
+	"Oficina / Vivência com o Serious Game 72h",
+	"Parceria Acadêmica ou Edital Público (MROSC/PNAB)",
+	"Apoio Institucional / Infraestrutura",
 ] as const;
 
 const DISPONIBILIDADES_VOLUNTARIO = [

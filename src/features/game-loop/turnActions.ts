@@ -200,7 +200,7 @@ export function getTurnActions(
 				hours: 2,
 				costMoney: bomPrato.cost,
 				risk: 0,
-				effectBadge: "+30 Fome",
+				effectBadge: "+30 Fome · +10 Energia",
 				optionAudioUrl: "/audio/acoes/opcoes/bom_prato.mp3",
 				optionSpeechText: ACTION_OPTION_AUDIO_SCRIPTS.bom_prato,
 			}
@@ -212,7 +212,7 @@ export function getTurnActions(
 				hours: 2,
 				costMoney: 0,
 				risk: 0,
-				effectBadge: "+18 Fome",
+				effectBadge: "+18 Fome · -6 Energia",
 				optionAudioUrl: "/audio/acoes/opcoes/doacao.mp3",
 				optionSpeechText: ACTION_OPTION_AUDIO_SCRIPTS.doacao,
 			};
@@ -230,7 +230,7 @@ export function getTurnActions(
 		hours: 2,
 		costMoney: 0,
 		risk: 25,
-		effectBadge: `+R$ ${workReward}`,
+		effectBadge: `+R$ ${workReward} (falha: +R$ 4) · -12 Energia`,
 		optionAudioUrl: `/audio/acoes/opcoes/${workVariant}.mp3`,
 		optionSpeechText: ACTION_OPTION_AUDIO_SCRIPTS[workVariant],
 	};
@@ -246,7 +246,7 @@ export function getTurnActions(
 				hours: 2,
 				costMoney: 0,
 				risk: 0,
-				effectBadge: "+12 Dignidade",
+				effectBadge: "+12 Dignidade · +10 Saúde",
 				optionAudioUrl: `/audio/acoes/opcoes/${redeVariant}.mp3`,
 				optionSpeechText: ACTION_OPTION_AUDIO_SCRIPTS[redeVariant],
 			}
@@ -258,7 +258,7 @@ export function getTurnActions(
 				hours: 2,
 				costMoney: 0,
 				risk: 0,
-				effectBadge: "+12 Saúde",
+				effectBadge: "+12 Saúde · -6 Energia",
 				optionAudioUrl: `/audio/acoes/opcoes/${redeVariant}.mp3`,
 				optionSpeechText: ACTION_OPTION_AUDIO_SCRIPTS[redeVariant],
 			};
@@ -283,7 +283,9 @@ export function getTurnActions(
 		hours: restHours,
 		costMoney: 0,
 		risk: 0,
-		effectBadge: rainExposed ? "+16 Energia" : "+28 Energia",
+		effectBadge: rainExposed
+			? "+16 Energia · +4 Mente · -6 Saúde"
+			: "+28 Energia · +10 Mente",
 		optionAudioUrl: `/audio/acoes/opcoes/${restVariant}.mp3`,
 		optionSpeechText: ACTION_OPTION_AUDIO_SCRIPTS[restVariant],
 	};

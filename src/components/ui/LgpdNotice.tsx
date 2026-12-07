@@ -36,9 +36,10 @@ export function LgpdNotice() {
 		>
 			<div className="flex flex-col gap-3">
 				<p className="leading-relaxed">
-					Utilizamos métricas de navegação (Microsoft Clarity, Vercel Analytics
-					e Sentry) para melhorar estabilidade e acessibilidade, além de
-					armazenamento local no seu dispositivo (LGPD).{" "}
+					Utilizamos métricas técnicas agregadas (Vercel Analytics, Vercel Speed
+					Insights e registro de erros Sentry quando configurado) para
+					estabilidade, além de armazenamento local no seu aparelho (LGPD). Não
+					vendemos dados nem fazemos rastreamento nominal.{" "}
 					<Link
 						href="/privacidade"
 						className="text-blue-400 hover:text-blue-300 underline font-semibold"

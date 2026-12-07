@@ -22,6 +22,7 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@/components/ui/select";
+import { FORMACAO_MODULOS, TOTAL_HORAS_FORMACAO } from "@/data/formacaoCatalog";
 
 /** Locais de referência oferecidos no formulário, com o rótulo que a moderação lê. */
 const LOCAIS_DE_REFERENCIA = [
@@ -157,50 +158,88 @@ export default function CoursePage() {
 						<section className="space-y-4">
 							<div className="inline-block bg-emerald-500/20 border border-emerald-500/30 rounded-full px-4 py-1.5">
 								<span className="text-emerald-300 font-bold text-xs uppercase tracking-widest">
-									Turma Piloto 2026
+									Escola Aberta ({FORMACAO_MODULOS.length} Módulos •{" "}
+									{TOTAL_HORAS_FORMACAO}h no ar) + Turma Presencial
 								</span>
 							</div>
 							<h2 className="text-2xl font-black text-white leading-tight uppercase tracking-tight">
 								De Sobrevivente <br /> a Educador Social.
 							</h2>
-							<p className="text-slate-300 leading-relaxed">
-								Conhecimento é a única coisa que não podem tirar de você.
-								Aprenda a usar dados, leis (Decreto 7.053) e tecnologia para
-								transformar a invisibilidade em agência política.
+							<p className="text-slate-300 leading-relaxed text-sm">
+								Os <strong>{FORMACAO_MODULOS.length} módulos online</strong> (
+								{TOTAL_HORAS_FORMACAO}h com áudio-guia, flashcards e quiz) já
+								estão abertos e gratuitos em{" "}
+								<Link
+									href="/formacao"
+									className="text-amber-400 underline font-semibold"
+								>
+									/formacao
+								</Link>
+								. O formulário ao lado registra pré-inscrição para a{" "}
+								<strong>Turma Piloto Presencial</strong> (20 vagas),
+								condicionada à captação em{" "}
+								<Link
+									href="/transparencia/projeto-piloto"
+									className="text-emerald-400 underline"
+								>
+									/transparencia/projeto-piloto
+								</Link>
+								.
 							</p>
 						</section>
 
 						<section className="bg-slate-900 border border-slate-800 p-6 rounded-2xl space-y-4">
-							<h3 className="font-bold text-white flex items-center gap-2">
-								<BookOpen
-									className="w-5 h-5 text-blue-400"
-									aria-hidden="true"
-								/>
-								O que você vai aprender:
-							</h3>
-							<ul className="space-y-3 text-sm text-slate-400">
-								<li className="flex items-start gap-3">
-									<span className="w-1.5 h-1.5 rounded-full bg-blue-500 mt-2"></span>
-									Cartografia Social: Mapeando serviços e territórios.
-								</li>
-								<li className="flex items-start gap-3">
-									<span className="w-1.5 h-1.5 rounded-full bg-blue-500 mt-2"></span>
-									Direito de Rua: Como acessar LOAS, Auxílios e Documentos.
-								</li>
-								<li className="flex items-start gap-3">
-									<span className="w-1.5 h-1.5 rounded-full bg-blue-500 mt-2"></span>
-									Redução de Danos: Cuidado entre pares e saúde mental.
-								</li>
+							<div className="flex items-center justify-between gap-2">
+								<h3 className="font-bold text-white flex items-center gap-2">
+									<BookOpen
+										className="w-5 h-5 text-blue-400"
+										aria-hidden="true"
+									/>
+									Grade Oficial ({FORMACAO_MODULOS.length} Módulos •{" "}
+									{TOTAL_HORAS_FORMACAO}h)
+								</h3>
+								<Link
+									href="/formacao"
+									className="text-xs font-bold text-amber-400 hover:underline"
+								>
+									Abrir Escola →
+								</Link>
+							</div>
+							<ul className="space-y-2 text-xs text-slate-300">
+								{FORMACAO_MODULOS.map((modulo) => (
+									<li key={modulo.id}>
+										<Link
+											href={`/formacao/${modulo.slug}`}
+											className="flex items-start justify-between gap-2 p-2.5 rounded-lg bg-slate-950/70 border border-slate-800 hover:border-amber-500/40 transition-colors"
+										>
+											<span>
+												<strong className="text-amber-300">
+													M{modulo.numero}.
+												</strong>{" "}
+												{modulo.titulo}
+											</span>
+											<span className="font-mono text-slate-400 shrink-0">
+												{modulo.cargaHorariaHoras}h
+											</span>
+										</Link>
+									</li>
+								))}
 							</ul>
-							<div className="pt-4 border-t border-slate-800">
+							<div className="pt-4 border-t border-slate-800 flex flex-col sm:flex-row gap-3">
 								<a
 									href="/assets/docs/ementa-curso-piloto.txt"
 									download
-									className="flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-700 text-white py-3 rounded-lg text-sm font-bold transition-colors w-full border border-slate-700 hover:border-slate-600"
+									className="flex-1 flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-700 text-white py-3 px-4 rounded-lg text-xs font-bold transition-colors border border-slate-700"
 								>
 									<Download className="w-4 h-4" aria-hidden="true" /> Baixar
-									Ementa Completa (.txt)
+									Ementa (.txt)
 								</a>
+								<Link
+									href="/formacao"
+									className="flex-1 flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-400 text-black py-3 px-4 rounded-lg text-xs font-bold transition-colors"
+								>
+									Estudar Online Agora
+								</Link>
 							</div>
 						</section>
 					</div>
@@ -306,7 +345,7 @@ export default function CoursePage() {
 												<Input
 													id="phone"
 													type="tel"
-													placeholder="(19) 99999-9999"
+													placeholder="(DDD) 90000-0000"
 													required
 													value={telefone}
 													onChange={(e) => setTelefone(e.target.value)}

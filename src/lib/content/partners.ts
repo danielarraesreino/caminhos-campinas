@@ -15,6 +15,7 @@ export interface HubPartner {
 	/** Opcionais: o cadastro do banco permite ficha incompleta. */
 	address?: string;
 	contact?: string;
+	website?: string;
 	services: string[];
 	origin: PartnerOrigin;
 }
@@ -38,7 +39,8 @@ const CURATED_PARTNERS: HubPartner[] = staticPartners.map((partner) => ({
 	type: partner.type,
 	description: partner.description,
 	address: partner.address,
-	contact: partner.contact,
+	contact: "contact" in partner ? partner.contact : undefined,
+	website: "website" in partner ? partner.website : undefined,
 	services: partner.services,
 	origin: "curadoria",
 }));

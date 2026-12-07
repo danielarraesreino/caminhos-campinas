@@ -56,9 +56,9 @@ export default function AuditoriaPage() {
 					<div className="space-y-4 text-slate-200 leading-relaxed">
 						<p>
 							O <strong className="text-white">Auditor Social</strong> é um
-							papel colaborativo onde qualquer pessoa pode contribuir para
-							validar a precisão e autenticidade do conteúdo do jogo Caminhos
-							Campinas.
+							papel colaborativo onde pessoas pesquisadoras, educadores e
+							viventes contribuem para validar a precisão das narrativas do{" "}
+							<strong>Caminhos Brasil</strong>.
 						</p>
 
 						<p>
@@ -84,8 +84,8 @@ export default function AuditoriaPage() {
 							1. Explore o Conteúdo
 						</h3>
 						<p className="text-slate-300 text-sm leading-relaxed">
-							Jogue o Caminhos Campinas e identifique narrativas, dilemas ou
-							dados que você acredita que precisam de validação ou correção.
+							Jogue o Caminhos Brasil e identifique narrativas, dilemas ou dados
+							que precisam de atualização territorial.
 						</p>
 					</div>
 
@@ -141,7 +141,7 @@ export default function AuditoriaPage() {
 							href="/jogar"
 							className="inline-flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-white font-bold px-8 py-4 rounded-full transition-all border border-slate-700"
 						>
-							Jogar Caminhos Campinas
+							Jogar Caminhos Brasil
 						</Link>
 					</div>
 				</section>
@@ -149,10 +149,14 @@ export default function AuditoriaPage() {
 				{/* Info Box */}
 				<section className="bg-slate-900/60 border border-slate-800 rounded-xl p-6">
 					<p className="text-sm text-slate-300 text-center leading-relaxed">
-						<strong className="text-white">Nota:</strong> Todas as validações
-						são anônimas e contribuem para a transparência do projeto. Se você
-						tem experiência vivida em situação de rua ou trabalha com essa
-						população, sua perspectiva é especialmente valiosa.
+						<strong className="text-white">Governança de acesso:</strong> a
+						validação técnica em <code>/auditoria/validar</code> exige login de
+						curadoria autorizado (OAuth Google). Para enviar relatos públicos ou
+						sugerir correções de pontos sem perfil administrativo, utilize{" "}
+						<Link href="/sugerir" className="text-blue-400 underline">
+							/sugerir
+						</Link>
+						.
 					</p>
 				</section>
 			</div>

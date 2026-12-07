@@ -23,11 +23,8 @@ export function VaultPage() {
 				🔐 Cofre Digital
 			</h2>
 			<p className="text-slate-400 mb-8 max-w-sm">
-				Guarde cópias seguras de seus documentos (RG, CPF, Carteira de
-				Trabalho).
-				{isGuestMode
-					? " (Modo Visitante: Dados salvos apenas neste dispositivo)"
-					: " (Modo Cloud: Dados salvos na nuvem)"}
+				Guarde cópias locais de seus documentos (RG, CPF, Carteira de Trabalho).
+				Dados salvos exclusivamente no navegador deste dispositivo.
 			</p>
 
 			{showVault ? (
@@ -88,7 +85,7 @@ export function VaultPage() {
 							alt="Google Logo"
 							className="w-5 h-5"
 						/>
-						Entrar com Google (Em Breve)
+						Entrar com Google
 					</button>
 
 					<div className="relative flex items-center justify-center py-2">

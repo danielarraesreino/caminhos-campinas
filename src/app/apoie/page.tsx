@@ -1,5 +1,12 @@
-import { AlertTriangle, Briefcase, Info, Users } from "lucide-react";
+import {
+	AlertTriangle,
+	CheckCircle2,
+	Info,
+	ShieldCheck,
+	Users,
+} from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import {
 	Card,
 	CardContent,
@@ -8,13 +15,10 @@ import {
 	CardTitle,
 } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
+import { AVAILABLE_CITIES, WAVE1_TOTAL_SERVICES } from "@/data/cities";
 import FINANCIAL_DATA from "@/data/financial-goals.json";
+import { FORMACAO_MODULOS, TOTAL_HORAS_FORMACAO } from "@/data/formacaoCatalog";
 
-// Valores lidos de financial-goals.json em vez de digitados no JSX: esta página
-// mostrava "Meta Piloto: R$ 13.970,00" enquanto o orçamento item a item em
-// /transparencia/projeto-piloto somava R$ 15.970 (faltava o Bônus Formatura).
-// Agora /apoie, /transparencia e o JSON só podem discordar se alguém mexer na
-// tabela do orçamento sem refazer a soma.
 const formatarBRL = (valor: number) =>
 	new Intl.NumberFormat("pt-BR", {
 		style: "currency",
@@ -43,15 +47,11 @@ export default function ApoiePage() {
 				{/* Header */}
 				<div className="text-center space-y-4">
 					<h1 className="text-3xl md:text-5xl font-black uppercase tracking-tighter text-white">
-						Transparência Radical
+						Apoio &amp; Transparência
 					</h1>
 					<p className="text-slate-300 text-lg md:text-xl max-w-2xl mx-auto">
-						Este projeto opera sob a lógica de{" "}
-						<strong className="text-green-400">Economia Solidária</strong> e{" "}
-						<strong className="text-blue-400">
-							Responsabilidade Institucional
-						</strong>
-						.
+						Plataforma digital 100% gratuita no ar hoje. Captação financeira
+						aberta somente com instrumento institucional formal.
 					</p>
 				</div>
 
@@ -64,10 +64,10 @@ export default function ApoiePage() {
 							</div>
 							<div>
 								<CardTitle className="text-2xl font-bold text-white">
-									Fundo Institucional
+									Governança Financeira Sem Conta Pessoal
 								</CardTitle>
 								<CardDescription className="text-slate-400">
-									Quem Recebe?
+									Como viabilizar a Turma Piloto Presencial
 								</CardDescription>
 							</div>
 						</div>
@@ -75,22 +75,25 @@ export default function ApoiePage() {
 					<CardContent className="space-y-6">
 						<div className="p-4 border border-yellow-500/30 bg-yellow-900/10 rounded-lg flex gap-3 items-start">
 							<AlertTriangle className="text-yellow-500 shrink-0" size={20} />
-							<div className="text-sm text-yellow-200">
+							<div className="text-sm text-yellow-200 leading-relaxed">
 								<span className="font-bold text-yellow-400">
-									Status: Em Constituição de Fundo.
-								</span>
-								<br />
-								Este projeto não recebe doações na conta de pessoa física.
-								Estamos formalizando o convênio para que todo recurso seja
-								gerido por uma instituição auditada (Ex: Fundação FEAC, Cândido
-								Ferreira ou Associação Parceira do CAPS).
+									Regra fixa de integridade:
+								</span>{" "}
+								o Caminhos Brasil não aceita doações em conta bancária de pessoa
+								física. O financiamento da turma presencial só será aberto
+								mediante edital público (MROSC/PNAB) ou convênio formal com
+								organização auditada devidamente publicado em{" "}
+								<Link href="/transparencia" className="underline font-bold">
+									/transparencia
+								</Link>
+								.
 							</div>
 						</div>
 
 						<div className="space-y-2">
 							<div className="flex justify-between text-xs font-bold uppercase text-slate-400">
-								<span>Arrecadado: {formatarBRL(current)}</span>
-								<span>Meta Piloto: {formatarBRL(target)}</span>
+								<span>Arrecadado até 12/2026: {formatarBRL(current)}</span>
+								<span>Meta Turma Presencial: {formatarBRL(target)}</span>
 							</div>
 							<Progress
 								value={target > 0 ? (current / target) * 100 : 0}
@@ -100,47 +103,82 @@ export default function ApoiePage() {
 							/>
 						</div>
 
-						<div className="p-4 bg-slate-900 rounded-lg text-sm text-slate-300 border border-slate-800">
-							<p className="font-semibold mb-2 text-white">
-								Destino dos Recursos (Futuro):
+						<div className="p-4 bg-slate-900 rounded-lg text-sm text-slate-300 border border-slate-800 space-y-2">
+							<p className="font-semibold text-white">
+								Orçamento aberto da Turma Piloto Presencial (20 participantes):
 							</p>
 							<ul className="list-disc pl-4 space-y-1 text-slate-400">
-								<li>Bolsas para 20 alunos (Agilizadores Sociais)</li>
-								<li>Alimentação e Transporte</li>
-								<li>Formatura e Certificação</li>
+								{FINANCIAL_DATA.pilot_budget.map((item) => (
+									<li key={item.item}>
+										<strong className="text-slate-200">{item.item}:</strong>{" "}
+										{formatarBRL(item.value)} ({item.calculation})
+									</li>
+								))}
 							</ul>
+							<p className="pt-2 text-xs">
+								<Link
+									href="/transparencia/projeto-piloto"
+									className="text-emerald-400 underline hover:text-emerald-300"
+								>
+									Ver detalhamento completo em /transparencia/projeto-piloto →
+								</Link>
+							</p>
 						</div>
 					</CardContent>
 				</Card>
 
-				{/* ECONOMIA SOLIDÁRIA */}
+				{/* O QUE JÁ ESTÁ ENTREGUE E COMO AJUDAR HOJE */}
 				<Card className="bg-slate-900/60 backdrop-blur-sm border border-slate-800 shadow-lg">
 					<CardHeader>
 						<div className="flex items-center gap-4">
 							<div className="p-3 bg-blue-900/40 rounded-lg text-blue-400 border border-blue-500/20">
-								<Briefcase size={32} />
+								<ShieldCheck size={32} />
 							</div>
 							<div>
 								<CardTitle className="text-xl font-bold text-white">
-									Economia Solidária
+									Como contribuir hoje (sem custo financeiro)
 								</CardTitle>
 								<CardDescription className="text-slate-400">
-									Como o projeto existe hoje?
+									O que já opera gratuitamente e precisa da rede na ponta
 								</CardDescription>
 							</div>
 						</div>
 					</CardHeader>
-					<CardContent>
-						<div className="flex gap-4 items-start">
-							<Info className="text-blue-400 shrink-0 mt-1" size={20} />
-							<p className="text-slate-300 leading-relaxed">
-								Os palestrantes e profissionais técnicos deste projeto
-								(Programadores, Psicólogos){" "}
-								<strong className="text-white">doaram seus cachês</strong>. O
-								valor de mercado dessas horas de trabalho será convertido em
-								"Crédito Social" para financiar diretamente a alimentação e o
-								transporte da primeira turma de alunos assim que o fundo estiver
-								operacional.
+					<CardContent className="space-y-4">
+						<div className="flex gap-3 items-start text-sm text-slate-300">
+							<CheckCircle2
+								className="text-emerald-400 shrink-0 mt-0.5"
+								size={18}
+							/>
+							<p>
+								A infraestrutura digital (
+								{WAVE1_TOTAL_SERVICES.toLocaleString("pt-BR")} equipamentos em{" "}
+								{AVAILABLE_CITIES.length} cidades, simulador 72h,{" "}
+								{FORMACAO_MODULOS.length} módulos / {TOTAL_HORAS_FORMACAO}h e
+								Biblioteca Técnica) foi desenvolvida e é mantida de forma aberta
+								e gratuita.
+							</p>
+						</div>
+						<div className="flex gap-3 items-start text-sm text-slate-300">
+							<Info className="text-blue-400 shrink-0 mt-0.5" size={18} />
+							<p>
+								Você pode ajudar agora mesmo{" "}
+								<Link href="/sugerir" className="text-blue-400 underline">
+									enviando correções de endereços ou dilemas
+								</Link>
+								, indicando organizações locais em{" "}
+								<Link href="/hub/cadastro" className="text-blue-400 underline">
+									/hub/cadastro
+								</Link>{" "}
+								ou cadastrando-se para voluntariado técnico e parcerias
+								institucionais em{" "}
+								<Link
+									href="/parcerias#formularios"
+									className="text-blue-400 underline"
+								>
+									/parcerias
+								</Link>
+								.
 							</p>
 						</div>
 					</CardContent>

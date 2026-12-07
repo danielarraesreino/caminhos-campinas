@@ -5,18 +5,22 @@ import {
 	Battery,
 	Brain,
 	Clock,
+	Droplets,
 	Gamepad2,
+	HeartHandshake,
 	MapPin,
 	Megaphone,
 	Mic,
 	Package,
 	Shield,
 	User,
+	Utensils,
 	Volume2,
 	VolumeX,
 	Wallet,
 	Wifi,
 	WifiOff,
+	Zap,
 } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
@@ -95,7 +99,12 @@ export function GameHUD({
 	}, []);
 
 	const {
+		day,
 		health,
+		hunger,
+		energy,
+		dignity,
+		hygiene,
 		sanity,
 		money,
 		time,
@@ -125,144 +134,185 @@ export function GameHUD({
 			)}
 
 			{/* TOP BAR - COMPACT HUD */}
-			<header className="fixed top-0 left-0 w-full z-50 bg-slate-950/90 backdrop-blur-md border-b border-slate-800 px-3 py-2 flex items-center justify-between text-xs shadow-xl pointer-events-auto transition-all duration-300">
-				{/* LEFT: VITAL SIGNS */}
-				<div className="flex items-center gap-3">
-					<InteractiveStatus
-						data-testid="stat-saude"
-						icon={Activity}
-						value={health}
-						max={100}
-						colorClass="text-emerald-500"
-						label="SAÚDE"
-						details="Sua vitalidade física. Mantenha acima de 30% para evitar desmaios e doenças."
-					/>
-					<InteractiveStatus
-						data-testid="stat-mente"
-						icon={Brain}
-						value={sanity}
-						max={100}
-						colorClass="text-violet-500"
-						label="MENTE"
-						details="Sua saúde mental. Níveis baixos podem causar alucinações e limitar opções de diálogo."
-					/>
-					<InteractiveStatus
-						data-testid="stat-caixa"
-						icon={Wallet}
-						value={money}
-						isCurrency
-						colorClass="text-amber-400"
-						label="CAIXA"
-						details="Seus recursos financeiros disponíveis para alimentação, transporte e serviços."
-					/>
-				</div>
-
-				{/* CENTER: DEMO MODE INDICATOR */}
-				{process.env.NODE_ENV !== "production" && (
-					<div className="absolute left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-gradient-to-r from-purple-900/80 to-pink-900/80 px-3 py-1 rounded-full border border-purple-500/50 shadow-lg shadow-purple-900/50">
-						<Gamepad2 className="w-3.5 h-3.5 text-purple-300" />
-						<span className="text-purple-200 font-bold text-[10px] uppercase tracking-wider">
-							Modo Demo
-						</span>
-						<div className="group relative">
-							<button
-								type="button"
-								className="text-purple-300 hover:text-purple-100 transition-colors"
-								aria-label="Informações sobre Modo Demo"
-							>
-								<span className="text-xs">ℹ️</span>
-							</button>
-							<div className="hidden group-hover:block absolute top-full left-1/2 -translate-x-1/2 mt-2 w-64 bg-slate-900 border border-purple-500/50 rounded-lg p-3 shadow-xl z-50">
-								<p className="text-xs text-slate-300 leading-relaxed">
-									<strong className="text-purple-300">Modo Demo Ativo:</strong>
-									<br />• Confisco desativado
-									<br />• Decay de sanidade reduzido em 50%
-									<br />• Tempo de jogo mais lento (30s/tick)
-								</p>
-							</div>
-						</div>
-					</div>
-				)}
-
-				{/* RIGHT: CITY, RESOURCES & TIME */}
-				<div className="flex items-center gap-2 sm:gap-3 font-mono">
-					<CitySelector variant="compact" className="hidden md:block" />
-					<div
-						data-testid="hud-time"
-						className="flex items-center gap-1.5 bg-slate-900/50 px-2 py-1 rounded-md border border-slate-800"
-					>
-						<Clock className="w-3.5 h-3.5 text-blue-400" />
-						<span className="text-white font-bold">
-							{(() => {
-								const totalMinutes = Math.round((((time % 24) + 24) % 24) * 60);
-								const hh = Math.floor(totalMinutes / 60) % 24;
-								const mm = totalMinutes % 60;
-								return `${hh.toString().padStart(2, "0")}:${mm.toString().padStart(2, "0")}`;
-							})()}
-						</span>
+			<header className="fixed top-0 left-0 w-full z-50 bg-slate-950/92 backdrop-blur-md border-b border-slate-800 px-3 py-2 text-xs shadow-xl pointer-events-auto transition-all duration-300 space-y-1.5">
+				<div className="flex items-center justify-between gap-2">
+					{/* LEFT: VITAL SIGNS */}
+					<div className="flex items-center gap-3">
+						<InteractiveStatus
+							data-testid="stat-saude"
+							icon={Activity}
+							value={health}
+							max={100}
+							colorClass="text-emerald-500"
+							label="SAÚDE"
+							details="Sua vitalidade física. Mantenha acima de 30% para evitar desmaios e doenças."
+						/>
+						<InteractiveStatus
+							data-testid="stat-mente"
+							icon={Brain}
+							value={sanity}
+							max={100}
+							colorClass="text-violet-500"
+							label="MENTE"
+							details="Sua saúde mental. Níveis baixos podem causar alucinações e limitar opções de diálogo."
+						/>
+						<InteractiveStatus
+							data-testid="stat-caixa"
+							icon={Wallet}
+							value={money}
+							isCurrency
+							colorClass="text-amber-400"
+							label="CAIXA"
+							details="Seus recursos financeiros disponíveis para alimentação, transporte e serviços."
+						/>
 					</div>
 
-					<div className="flex items-center gap-1.5 opacity-80">
-						{isOnline ? (
-							<Wifi className="w-3.5 h-3.5 text-emerald-500" />
-						) : (
-							<WifiOff className="w-3.5 h-3.5 text-red-500" />
-						)}
-						<div
-							data-testid="hud-battery"
-							className={`flex items-center gap-1 ${phoneBattery < 20 ? "text-red-500 animate-pulse" : "text-slate-400"}`}
-						>
-							<Battery className="w-3.5 h-3.5" />
-							<span>{phoneBattery}%</span>
-						</div>
-						{/* 🔊 AUDIO FIRST: Botão Mute/Unmute */}
-						<button
-							type="button"
-							onClick={handleToggleMute}
-							className={`ml-1 p-2 min-w-[32px] min-h-[32px] rounded-md transition-all flex items-center justify-center ${
-								isMuted
-									? "text-red-400 hover:bg-red-900/30"
-									: "text-emerald-400 hover:bg-emerald-900/30"
-							}`}
-							aria-label={
-								isMuted ? "Ativar som do jogo" : "Desativar som do jogo"
-							}
-						>
-							{isMuted ? (
-								<VolumeX className="w-5 h-5" aria-hidden="true" />
-							) : (
-								<Volume2 className="w-5 h-5" aria-hidden="true" />
-							)}
-						</button>
-					</div>
-
-					{/* AVATAR - Right Side */}
-					{avatar && (
-						<div className="flex items-center gap-2">
-							<div className="w-12 h-12 rounded-full overflow-hidden border-2 border-slate-700 bg-slate-800 flex items-center justify-center">
-								{avatar.avatarImage ? (
-									<Image
-										src={avatar.avatarImage}
-										alt={avatar.name || "Avatar"}
-										width={48}
-										height={48}
-										className="object-cover w-full h-full"
-										onError={(e) => {
-											// Fallback to User icon if image fails
-											e.currentTarget.style.display = "none";
-										}}
-									/>
-								) : (
-									<User className="w-6 h-6 text-slate-500" />
-								)}
+					{/* CENTER: DEMO MODE INDICATOR */}
+					{process.env.NODE_ENV !== "production" && (
+						<div className="absolute left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-gradient-to-r from-purple-900/80 to-pink-900/80 px-3 py-1 rounded-full border border-purple-500/50 shadow-lg shadow-purple-900/50">
+							<Gamepad2 className="w-3.5 h-3.5 text-purple-300" />
+							<span className="text-purple-200 font-bold text-[10px] uppercase tracking-wider">
+								Modo Demo
+							</span>
+							<div className="group relative">
+								<button
+									type="button"
+									className="text-purple-300 hover:text-purple-100 transition-colors"
+									aria-label="Informações sobre Modo Demo"
+								>
+									<span className="text-xs">ℹ️</span>
+								</button>
+								<div className="hidden group-hover:block absolute top-full left-1/2 -translate-x-1/2 mt-2 w-64 bg-slate-900 border border-purple-500/50 rounded-lg p-3 shadow-xl z-50">
+									<p className="text-xs text-slate-300 leading-relaxed">
+										<strong className="text-purple-300">
+											Modo Demo Ativo:
+										</strong>
+										<br />• Confisco desativado
+										<br />• Decay de sanidade reduzido em 50%
+										<br />• Tempo de jogo mais lento (30s/tick)
+									</p>
+								</div>
 							</div>
 						</div>
 					)}
+
+					{/* RIGHT: CITY, RESOURCES & TIME */}
+					<div className="flex items-center gap-2 sm:gap-3 font-mono">
+						<CitySelector variant="compact" className="hidden md:block" />
+						<div
+							data-testid="hud-time"
+							className="flex items-center gap-1.5 bg-slate-900/50 px-2 py-1 rounded-md border border-slate-800"
+						>
+							<Clock className="w-3.5 h-3.5 text-blue-400" />
+							<span className="text-white font-bold">
+								{(() => {
+									const totalMinutes = Math.round(
+										(((time % 24) + 24) % 24) * 60,
+									);
+									const hh = Math.floor(totalMinutes / 60) % 24;
+									const mm = totalMinutes % 60;
+									return `${hh.toString().padStart(2, "0")}:${mm.toString().padStart(2, "0")}`;
+								})()}
+							</span>
+						</div>
+
+						<div className="flex items-center gap-1.5 opacity-80">
+							{isOnline ? (
+								<Wifi className="w-3.5 h-3.5 text-emerald-500" />
+							) : (
+								<WifiOff className="w-3.5 h-3.5 text-red-500" />
+							)}
+							<div
+								data-testid="hud-battery"
+								className={`flex items-center gap-1 ${phoneBattery < 20 ? "text-red-500 animate-pulse" : "text-slate-400"}`}
+							>
+								<Battery className="w-3.5 h-3.5" />
+								<span>{phoneBattery}%</span>
+							</div>
+							{/* 🔊 AUDIO FIRST: Botão Mute/Unmute */}
+							<button
+								type="button"
+								onClick={handleToggleMute}
+								className={`ml-1 p-2 min-w-[32px] min-h-[32px] rounded-md transition-all flex items-center justify-center ${
+									isMuted
+										? "text-red-400 hover:bg-red-900/30"
+										: "text-emerald-400 hover:bg-emerald-900/30"
+								}`}
+								aria-label={
+									isMuted ? "Ativar som do jogo" : "Desativar som do jogo"
+								}
+							>
+								{isMuted ? (
+									<VolumeX className="w-5 h-5" aria-hidden="true" />
+								) : (
+									<Volume2 className="w-5 h-5" aria-hidden="true" />
+								)}
+							</button>
+						</div>
+
+						{/* AVATAR - Right Side */}
+						{avatar && (
+							<div className="flex items-center gap-2">
+								<div className="w-10 h-10 rounded-full overflow-hidden border-2 border-slate-700 bg-slate-800 flex items-center justify-center">
+									{avatar.avatarImage ? (
+										<Image
+											src={avatar.avatarImage}
+											alt={avatar.name || "Avatar"}
+											width={40}
+											height={40}
+											className="object-cover w-full h-full"
+											onError={(e) => {
+												e.currentTarget.style.display = "none";
+											}}
+										/>
+									) : (
+										<User className="w-5 h-5 text-slate-500" />
+									)}
+								</div>
+							</div>
+						)}
+					</div>
 				</div>
+
+				{/* LINHA PERMANENTE DE SOBREVIVÊNCIA: FOME, ENERGIA, DIGNIDADE, HIGIENE */}
+				<section
+					className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-slate-800/80 pt-1.5 text-[11px] font-mono"
+					aria-label="Medidores permanentes de sobrevivência"
+				>
+					<span className="text-blue-300 font-bold">
+						DIA {Math.min(3, Math.max(1, day))}/3
+					</span>
+					<div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+						<span
+							className={`inline-flex items-center gap-1 ${hunger < 25 ? "text-rose-400 font-bold" : "text-orange-300"}`}
+						>
+							<Utensils className="w-3 h-3" aria-hidden="true" />
+							Fome {Math.round(hunger)}%
+						</span>
+						<span
+							className={`inline-flex items-center gap-1 ${energy < 25 ? "text-rose-400 font-bold" : "text-amber-300"}`}
+						>
+							<Zap className="w-3 h-3" aria-hidden="true" />
+							Energia {Math.round(energy)}%
+						</span>
+						<span
+							className={`inline-flex items-center gap-1 ${dignity < 25 ? "text-rose-400 font-bold" : "text-sky-300"}`}
+						>
+							<HeartHandshake className="w-3 h-3" aria-hidden="true" />
+							Dignidade {Math.round(dignity)}%
+						</span>
+						<span
+							className={`inline-flex items-center gap-1 ${hygiene < 25 ? "text-rose-400 font-bold" : "text-cyan-300"}`}
+						>
+							<Droplets className="w-3 h-3" aria-hidden="true" />
+							Higiene {Math.round(hygiene)}%
+						</span>
+					</div>
+				</section>
 			</header>
 
 			{/* PDU WIDGET - FLOATING BELOW HEADER */}
-			<div className="mt-14 pointer-events-auto px-2">
+			<div className="mt-24 pointer-events-auto px-2">
 				<PDUWidget pdu={pdu} />
 			</div>
 

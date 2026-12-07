@@ -8,7 +8,7 @@ export class ValidationAgent extends BaseAgent {
 
 	protected getSystemPrompt(_context: AgentContext): string {
 		return `
-      Você é o Maestro de Auditoria do projeto Caminhos Campinas. 
+      Você é o Maestro de Auditoria do projeto Caminhos Brasil. 
       Sua função é analisar contribuições da comunidade (histórias, dilemas, ONGs) e dar um parecer técnico para os moderadores humanos.
 
       CRITÉRIOS DE ANÁLISE:

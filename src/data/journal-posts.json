@@ -1,43 +1,83 @@
 [
 	{
+		"id": "onda-1-15-municipios-dados-abertos",
+		"title": "Onda 1 no ar: 15 municípios brasileiros mapeados com dados abertos e hash SHA-256",
+		"date": "2026-12-06",
+		"author": "Daniel Arraes Reino / Caminhos Brasil",
+		"category": "Dados Abertos",
+		"content": "A plataforma entrou em cobertura nacional inicial com 1.483 equipamentos públicos mapeados em 15 municípios de todas as regiões do país, cruzando IBGE 2022, Censo SUAS 2024 (MDS), CNES/SUS e Mapa das OSCs (IPEA) com proveniência SHA-256 auditável.",
+		"fullContent": "O Caminhos Brasil ampliou o piloto iniciado em Campinas/SP para uma Onda 1 nacional com 15 municípios: Campinas, São Paulo, Santos, São José dos Campos e Ribeirão Preto (SP); Porto Alegre e Passo Fundo (RS); Campo Grande (MS); Rio de Janeiro (RJ); Belo Horizonte (MG); Curitiba (PR); Brasília (DF); Salvador (BA); Recife (PE); e Belém (PA).\n\nAo todo, foram consolidados 1.483 equipamentos e serviços públicos georreferenciados nos pacotes territoriais — somando Centros POP, CRAS, CREAS, unidades de acolhimento do Censo SUAS 2024 (com proteção automática para endereços sigilosos e recorte para público adulto), além de CAPS, UBS e UPAs do CNES/SUS e registros do Mapa das OSCs (IPEA). Cada arquivo municipal em JSON aberto publica a data de extração e o hash SHA-256 do snapshot bruto.\n\nImportante para o controle social: esta entrega resulta exclusivamente da coleta e auditoria de bases públicas federais abertas pela equipe do projeto. A presença de um município no guia não representa convênio nem patrocínio da respectiva prefeitura.",
+		"sources": [
+			"IBGE — Censo Demográfico 2022 e Malha Municipal (API Localidades / Agregados)",
+			"Ministério do Desenvolvimento e Assistência Social (MDS) — Censo SUAS 2024 (Centros POP, CRAS, CREAS, Acolhimento)",
+			"Ministério da Saúde / DATASUS — CNES (CAPS, UBS e UPAs)",
+			"IPEA — Mapa das Organizações da Sociedade Civil (OSC)",
+			"Fundação FEAC — Censo Pop Rua Campinas 2024 (Piloto #1)"
+		]
+	},
+	{
 		"id": "matematica-viciada",
-		"title": "Você fuma cigarro? Para o sistema, você pode ser um 'dependente químico'",
+		"title": "Você fuma cigarro? Para o sistema, você pode ser contabilizado como dependente",
 		"date": "2026-01-12",
 		"author": "Auditoria Cidadã",
 		"category": "Investigação",
-		"content": "A Pergunta Q.19 do Censo mistura: Cigarro, Álcool, Maconha e Crack na mesma lista. Resultado: 70,8% usavam cigarro e 62,5% álcool antes da rua. Ao divulgar dados de 'dependência', o sistema agrupa tudo. Se você fuma para acalmar a fome, você entra na estatística que justifica repasse para Comunidades Terapêuticas. Misturar tabaco com crack não é erro técnico; é estratégia política."
+		"content": "A Pergunta Q.19 do Censo local mistura tabaco, álcool, maconha e crack na mesma bateria de respostas. Segundo os recortes divulgados, o uso anterior à rua aparece elevado quando se somam substâncias lícitas e ilícitas, enquanto no Censo FEAC 2024 drogas ilícitas aparecem em 32,1% e álcool em 28,2% como motivo declarado.",
+		"fullContent": "No questionário censitário local (Campinas/SP, Censo Pop Rua 2024 — FEAC), o bloco sobre consumo prévio à situação de rua reúne substâncias lícitas amplamente difundidas (como cigarro e álcool) junto a substâncias ilícitas. Na leitura apressada do debate público, esse agregado costuma ser tratado como se a principal causa da rua fosse a dependência química pesada.\n\nOs números desagregados do próprio Relatório Descritivo e Metodológico da FEAC mostram outro quadro: conflitos familiares somam 71,5% dos motivos declarados para a ida às ruas; o uso de drogas ilícitas aparece em 32,1% e o de álcool em 28,2%. Misturar tabaco com substâncias pesadas distorce diagnósticos e orienta políticas mais centradas em internação do que em moradia e renda.\n\nA leitura cidadã desses microdados busca separar cuidado clínico real (via RAPS e Consultório na Rua, com redução de danos) da estigmatização automática de quem trabalha e enfrenta vulnerabilidade habitacional.",
+		"sources": [
+			"Fundação FEAC — Censo da População em Situação de Rua de Campinas 2024 (Relatório Descritivo e Metodológico)",
+			"Decreto Federal nº 7.053/2009 — Política Nacional para a População em Situação de Rua"
+		]
 	},
 	{
 		"id": "guerra-numeros",
-		"title": "1.557 ou 3.000? Quem o Estado escolhe não ver?",
+		"title": "1.557 ou 3.000? O abismo metodológico entre a contagem oficial e o trabalho de campo",
 		"date": "2026-01-12",
 		"author": "Coletivo A Rua Tem Voz",
 		"category": "Denúncia",
-		"content": "A Prefeitura diz que existem 1.557 pessoas em situação de rua. ONGs estimam mais de 3.000. O Censo perde quem trabalha (70,9% têm atividade remunerada), quem se esconde (medo do Conselho Tutelar) e quem foge da GCM. Um número menor é conveniente: menos gente significa menos verba para habitação. 71,5% estão na rua por conflitos familiares."
+		"content": "O Censo oficial de Campinas registrou 1.557 pessoas em situação de rua em 2024. Coletivos de base e entidades de ponta estimam cerca de 3.000 pessoas, apontando a subnotificação de quem trabalha à noite, circula entre territórios ou evita abordagens por medo de perda da guarda ou abordagem policial.",
+		"fullContent": "Todo levantamento censitário baseado em varredura em dias específicos funciona como uma fotografia momentânea. No Censo Pop Rua Campinas 2024 (FEAC), foram contadas 1.557 pessoas — um salto de +67% em relação às 932 pessoas contadas em 2021.\n\nColetivos que acompanham o cotidiano da ponta, como o Coletivo A Rua Tem Voz e a Cáritas Arquidiocesana, estimam um contingente próximo de 3.000 pessoas em fluxo contínuo. A diferença decorre de quem dorme escondido por segurança, de mulheres que temem a retirada de guarda de filhos, de trabalhadores em bicos noturnos e de pessoas em circulação intermunicipal.\n\nQuando o planejamento orçamentário considera apenas o piso da fotografia oficial — e dispõe de uma referência histórica de 362 vagas de acolhimento em Campinas (pendente de confirmação primária SMASDH/SAMIM) — cria-se um déficit estrutural de proteção e moradia.",
+		"sources": [
+			"Fundação FEAC — Censo Pop Rua Campinas 2024 (total oficial: 1.557; 2021: 932)",
+			"Coletivo A Rua Tem Voz e Cáritas Arquidiocesana — estimativa contínua de campo (~3.000 pessoas)"
+		]
 	},
 	{
 		"id": "freakonomics-rua",
-		"title": "Quanto vale a sua cabeça? (Dica: Mais internada do que educada)",
+		"title": "Quanto custa manter na rua vs. investir em moradia e autonomia?",
 		"date": "2026-01-12",
-		"author": "Daniel Arraes",
-		"category": "Freakonomics",
-		"content": "O Estado gasta R$ 316/mês por aluno no Ensino Médio. Para manter alguém internado em Comunidade Terapêutica, paga R$ 1.350/mês (a 'Bolsa Crack'). Um morador de rua 'limpo' vale R$ 300; um diagnosticado como 'viciado' vale R$ 1.300. Eles precisam que você seja um 'problema médico' para justificar contratos milionários, em vez de te dar a chave de uma kitnet."
+		"author": "Daniel Arraes Reino",
+		"category": "Análise & Opinião",
+		"content": "Artigo opinativo sobre incentivos orçamentários na política pública: repasses mensais por vaga fechada costumam superar o custo-aluno mensal básico e competem com programas de moradia primeiro (Housing First), trabalho e cidadania sem endereço fixo.",
+		"fullContent": "Nota editorial: este texto apresenta uma análise opinativa sobre incentivos orçamentários na assistência e saúde, comparando ordens de grandeza públicas de custeio por vaga.\n\nEnquanto referências públicas de financiamento em instituições de acolhimento fechado/comunidades terapêuticas operam frequentemente na casa de mil reais por vaga/mês (acima do piso básico por estudante em redes públicas de ensino em períodos anteriores), políticas baseadas em autonomia — documentação gratuita, CadÚnico sem endereço fixo, qualificação remunerada e estratégias de Moradia Primeiro — recebem fatia muito menor da execução contínua.\n\nQuando o orçamento remunera o confinamento e a tutela melhor do que a emancipação, o sistema tende a reproduzir a porta giratória: o Censo FEAC 2024 registra que 30,1% das pessoas em situação de rua em Campinas já haviam saído das ruas e retornado por conflito familiar, perda de renda ou quebra de vínculo.",
+		"sources": [
+			"Fundação FEAC — Censo Pop Rua Campinas 2024 (taxa de retorno à rua: 30,1%)",
+			"Biblioteca Técnica (/biblioteca) — Referências sobre Housing First, RAPS e Redução de Danos"
+		]
 	},
 	{
 		"id": "editorial-invisibilidade",
-		"title": "Editorial: A Invisibilidade é uma Escolha Política?",
+		"title": "Editorial: A invisibilidade não é acidente geográfico",
 		"date": "2025-12-27",
-		"author": "Daniel Arraes",
+		"author": "Daniel Arraes Reino",
 		"category": "Editorial",
-		"content": "Não são apenas números; são histórias interrompidas por conflitos familiares (71,5%) e desemprego (45%). A tecnologia social deste projeto visa quebrar essa estatística, transformando dados em empatia e ação direta para que ninguém seja invisível.",
-		"imageUrl": "/assets/images/landing-bg.png"
+		"content": "Não são apenas números frios: 71,5% apontam conflitos familiares entre os motivos de chegada à rua e 61,2% estão desempregados no momento do censo (FEAC 2024), embora 74,9% já tenham tido emprego formal. A tecnologia cívica nasce para transformar dados públicos em orientação concreta.",
+		"fullContent": "O mito mais comum sobre a população em situação de rua afirma que a rua resulta de recusa ao trabalho ou escolha individual. Os dados primários do Censo Pop Rua Campinas 2024 (FEAC) desmentem essa narrativa: 74,9% das pessoas contadas já tiveram carteira assinada, 95,5% são alfabetizadas e 24,4% sobrevivem atualmente de bicos e trabalhos informais.\n\nOs obstáculos reais têm endereço e burocracia: 19,2% não possuem documentos básicos no momento da abordagem, o desemprego no momento censitário atinge 61,2% (e 15,1% citam a perda de trabalho diretamente como motivo inicial de saída de casa), enquanto 71,5% relatam conflitos e rupturas familiares.\n\nPor isso o Caminhos Brasil reúne, no mesmo lugar, o guia com endereços reais (SUAS, CNES/SUS, OSCs), o simulador de 72 horas para quem nunca viveu essas barreiras e uma escola aberta de 16 horas baseada na legislação federal vigente.",
+		"imageUrl": "/assets/images/landing-bg.png",
+		"sources": [
+			"Fundação FEAC — Censo Pop Rua Campinas 2024 (alfabetização 95,5%; emprego formal anterior 74,9%; desemprego 61,2%; sem documentos 19,2%; conflitos familiares 71,5%)"
+		]
 	},
 	{
 		"id": "barreira-digital",
-		"title": "A Barreira Digital: Quando o Celular é Sobrevivência",
+		"title": "A barreira digital: quando ficar sem bateria bloqueia direitos básicos",
 		"date": "2025-12-26",
-		"author": "Daniel Arraes",
+		"author": "Daniel Arraes Reino",
 		"category": "Tecnologia Social",
-		"content": "A exclusão digital é uma violação de direitos humanos. Sem bateria ou dados, o cidadão não acessa o Conecte SUS, não agenda o Poupatempo e perde o Auxílio. Nosso jogo simula essa bateria acabando para mostrar que, na rua, um carregador vale ouro."
+		"content": "Sem pacote de dados, ponto de recarga ou comprovante de endereço, agendamentos digitais de documentos, benefícios e consultas tornam-se barreiras concretas. Por isso o Guia de Rua opera offline-first e o jogo simula bateria e acesso institucional.",
+		"fullContent": "Grande parte dos serviços contemporâneos de cidadania — confirmação no CadÚnico, agendamentos em postos de identificação, consultas no Meu SUS Digital e vagas de trabalho — pressupõe celular carregado, chip ativo, pacote de dados e endereço fixo para correspondência.\n\nNa prática da rua, a falta de tomadas seguras e a perda de aparelhos ou documentos em situações de chuva e abordagem transformam direitos constitucionais em obstáculos burocráticos diários.\n\nDaí duas escolhas técnicas do Caminhos Brasil: (1) o Guia de Rua (/recursos) salva o catálogo municipal localmente no dispositivo para consulta offline sem gasto de dados móveis; e (2) o módulo 8 da Escola Aberta (/formacao) detalha o direito à inscrição no CadÚnico e no atendimento do SUS sem exigência de comprovante de residência fixa.",
+		"sources": [
+			"Decreto Federal nº 7.053/2009 e Portarias do MDS sobre CadÚnico para População em Situação de Rua",
+			"STF — ADPF 976 (obrigatoriedade de acesso a água, higiene, guarda de pertences e serviços públicos)"
+		]
 	}
 ]

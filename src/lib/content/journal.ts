@@ -5,8 +5,8 @@ import journalPosts from "@/data/journal-posts.json";
  * (src/data/journal-posts.json); `comunidade` são os relatos enviados em
  * /jornal/submeter e liberados na moderação (tabela `posts`, status APPROVED).
  *
- * A distinção existe para a interface: a promessa do Caminhos Campinas é voz
- * própria, e quem lê precisa saber quando está lendo alguém da rua.
+ * A distinção existe para a interface: o compromisso do Caminhos Brasil é dar voz
+ * própria, deixando explícito o que é texto editorial com fontes e o que é relato direto.
  */
 export type JournalOrigin = "editorial" | "comunidade";
 
@@ -15,6 +15,8 @@ export interface JournalEntry {
 	/** Opcional de propósito: o formulário deixa o título em branco. */
 	title?: string;
 	content: string;
+	fullContent?: string;
+	sources?: string[];
 	author: string;
 	category: string;
 	/** Sempre YYYY-MM-DD — alimenta o `dateTime` do <time> e a ordenação. */
@@ -40,18 +42,18 @@ const ANONYMOUS_AUTHOR = "Anônimo";
 const MAX_COMMUNITY_POSTS = 100;
 
 /**
- * O jornal é de Campinas. Derivar o dia em America/Sao_Paulo evita que um relato
- * enviado à noite apareça datado do dia seguinte (UTC está 3h à frente).
+ * Derivar o dia em America/Sao_Paulo evita que um relato enviado à noite apareça
+ * datado do dia seguinte (UTC está 3h à frente).
  */
-const CAMPINAS_DAY = new Intl.DateTimeFormat("en-CA", {
+const BRASILIA_DAY = new Intl.DateTimeFormat("en-CA", {
 	timeZone: "America/Sao_Paulo",
 	year: "numeric",
 	month: "2-digit",
 	day: "2-digit",
 });
 
-function toCampinasDay(value: Date): string {
-	const parts = CAMPINAS_DAY.formatToParts(value);
+function toBrasiliaDay(value: Date): string {
+	const parts = BRASILIA_DAY.formatToParts(value);
 	const part = (type: Intl.DateTimeFormatPartTypes) =>
 		parts.find((candidate) => candidate.type === type)?.value ?? "";
 	return `${part("year")}-${part("month")}-${part("day")}`;
@@ -67,6 +69,8 @@ const EDITORIAL_ENTRIES: JournalEntry[] = journalPosts.map((post) => ({
 	id: post.id,
 	title: post.title,
 	content: post.content,
+	fullContent: "fullContent" in post ? post.fullContent : undefined,
+	sources: "sources" in post ? post.sources : undefined,
 	author: post.author,
 	category: post.category,
 	date: post.date,
@@ -91,7 +95,7 @@ async function fetchApprovedPosts(): Promise<JournalEntry[]> {
 			content: post.content,
 			author: post.author?.trim() || ANONYMOUS_AUTHOR,
 			category: CATEGORY_LABELS[post.category] ?? post.category,
-			date: toCampinasDay(post.createdAt),
+			date: toBrasiliaDay(post.createdAt),
 			origin: "comunidade" as const,
 		}));
 	} catch (error) {
@@ -115,9 +119,16 @@ export async function getJournalEntries(): Promise<JournalEntry[]> {
 	return [...EDITORIAL_ENTRIES, ...community].sort((a, b) => {
 		const byDate = timestamp(b.date) - timestamp(a.date);
 		if (byDate !== 0) return byDate;
-		// Empate no mesmo dia: a voz da comunidade vem primeiro — é a promessa do projeto.
+		// Empate no mesmo dia: a voz da comunidade vem primeiro.
 		return (
 			Number(b.origin === "comunidade") - Number(a.origin === "comunidade")
 		);
 	});
+}
+
+export async function getJournalEntryById(
+	id: string,
+): Promise<JournalEntry | null> {
+	const entries = await getJournalEntries();
+	return entries.find((entry) => entry.id === id) ?? null;
 }

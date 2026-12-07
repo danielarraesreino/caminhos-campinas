@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, Mic, Send } from "lucide-react";
+import { ArrowLeft, Send } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
@@ -65,8 +65,8 @@ export default function SubmeterJornalPage() {
 	}
 
 	return (
-		<div className="min-h-screen bg-slate-950 text-slate-100 font-sans pb-20">
-			<header className="p-6 border-b border-slate-900 sticky top-0 bg-slate-950/90 backdrop-blur-md z-50">
+		<div className="min-h-screen bg-slate-950 text-slate-100 font-sans pt-16 pb-20">
+			<header className="p-6 border-b border-slate-900 bg-slate-950/90 backdrop-blur-md">
 				<div className="max-w-2xl mx-auto flex items-center gap-4">
 					<Link
 						href="/jornal"
@@ -153,12 +153,6 @@ export default function SubmeterJornalPage() {
 					</div>
 
 					<div className="flex justify-end gap-3">
-						<button
-							type="button"
-							className="px-4 py-3 bg-slate-800 text-slate-300 rounded-xl font-medium hover:bg-slate-700 transition-colors flex items-center gap-2"
-						>
-							<Mic size={18} /> Gravar Áudio (Breve)
-						</button>
 						<button
 							disabled={loading}
 							type="submit"

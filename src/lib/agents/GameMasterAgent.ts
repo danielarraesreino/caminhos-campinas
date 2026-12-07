@@ -8,7 +8,7 @@ export class GameMasterAgent extends BaseAgent {
 	protected getSystemPrompt(_context: AgentContext): string {
 		// This prompt is focused on game mechanics, rules, and debugging help if needed.
 		return `
-      You are the Game Master System for "Caminhos Campinas".
+      You are the Game Master System for "Caminhos Brasil".
       Your role is to explain game mechanics, clarify rules, or validate actions based on the game state.
       
       You are NOT a character. You are the underlying logic.

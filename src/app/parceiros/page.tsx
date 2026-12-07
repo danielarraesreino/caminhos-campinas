@@ -1,23 +1,24 @@
 "use client";
 
-import {
-	ArrowLeft,
-	CheckCircle2,
-	Globe,
-	ShieldCheck,
-	TrendingUp,
-} from "lucide-react";
+import { CheckCircle2, Globe, ShieldCheck, TrendingUp } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { contarBibliotecaCatalogo } from "@/data/bibliotecaCatalog";
 import {
 	COBERTURA_ACOLHIMENTO_PCT,
 	DEFICIT_ACOLHIMENTO,
 	FONTE_CENSO_2024,
+	NOTA_VAGAS_ACOLHIMENTO,
 	POPULACAO_CENSO_2024,
 	VAGAS_ACOLHIMENTO,
 } from "@/data/census-reality";
+import { AVAILABLE_CITIES, WAVE1_TOTAL_SERVICES } from "@/data/cities";
+import FINANCIAL_DATA from "@/data/financial-goals.json";
+import { FORMACAO_MODULOS, TOTAL_HORAS_FORMACAO } from "@/data/formacaoCatalog";
 
 export default function ParceirosPage() {
+	const bibliotecaCount = contarBibliotecaCatalogo().disponiveis;
+
 	return (
 		<main className="min-h-screen bg-black text-white font-sans selection:bg-blue-900 selection:text-white relative overflow-hidden">
 			{/* Background Image */}
@@ -33,242 +34,236 @@ export default function ParceirosPage() {
 				<div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/80 to-black" />
 			</div>
 
-			<div className="relative z-10">
-				{/* Header */}
-				<header className="fixed top-0 w-full z-50 bg-black/80 backdrop-blur-md border-b border-slate-800">
-					<div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-						<Link
-							href="/"
-							className="flex items-center gap-2 text-slate-400 hover:text-blue-400 transition-colors font-medium"
-						>
-							<ArrowLeft size={20} />
-							<span>Voltar</span>
+			<div className="relative z-10 pt-28 pb-20 max-w-7xl mx-auto px-6 space-y-20">
+				{/* Nota de Integridade Institucional */}
+				<div className="rounded-2xl border border-amber-500/30 bg-amber-950/20 px-5 py-4 text-xs sm:text-sm text-amber-200 flex items-center gap-3">
+					<ShieldCheck className="w-5 h-5 text-amber-400 shrink-0" />
+					<span>
+						<strong>Transparência institucional:</strong> nenhuma prefeitura,
+						empresa ou fundação é exibida como patrocinadora ou conveniada sem
+						termo formal publicado em{" "}
+						<Link href="/transparencia" className="underline font-bold">
+							/transparencia
 						</Link>
-						<div className="flex items-center gap-2">
-							<span className="font-bold text-xl tracking-tight text-white">
-								Caminhos Campinas
-							</span>
-							<span className="bg-blue-900/50 text-blue-300 border border-blue-500/30 text-xs px-2 py-1 rounded-full font-bold uppercase tracking-wider">
-								Corporate
-							</span>
-						</div>
-						<Link
-							href="/parcerias#formularios"
-							className="text-sm font-semibold text-blue-400 hover:text-blue-300 hover:underline"
-						>
-							Fale pelo Formulário
-						</Link>
-					</div>
-				</header>
+						.
+					</span>
+				</div>
 
-				<div className="pt-32 pb-20 max-w-7xl mx-auto px-6">
-					{/* Hero Section */}
-					<div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-24">
-						<div className="space-y-6">
-							<div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 border border-slate-700 text-slate-300 text-sm font-medium">
-								<ShieldCheck size={14} className="text-emerald-500" />
-								<span>Conformidade ESG & Compliance</span>
+				{/* Hero Section */}
+				<div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+					<div className="space-y-6">
+						<div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 border border-slate-700 text-slate-300 text-sm font-medium">
+							<ShieldCheck size={14} className="text-emerald-500" />
+							<span>Editais Públicos (MROSC/PNAB) &amp; Apoio ESG</span>
+						</div>
+						<h1 className="text-4xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.1]">
+							Parcerias baseadas em{" "}
+							<span className="text-blue-400">entregas verificáveis.</span>
+						</h1>
+						<p className="text-lg text-slate-300 leading-relaxed max-w-lg">
+							O <strong>Caminhos Brasil</strong> já mantém no ar{" "}
+							{WAVE1_TOTAL_SERVICES.toLocaleString("pt-BR")} equipamentos
+							públicos mapeados em {AVAILABLE_CITIES.length} cidades, simulador
+							72h, {FORMACAO_MODULOS.length} módulos ({TOTAL_HORAS_FORMACAO}h) e{" "}
+							{bibliotecaCount} documentos técnicos abertos — tudo com orçamento
+							auditável.
+						</p>
+						<div className="flex flex-col sm:flex-row gap-4 pt-2">
+							<Link href="/parcerias#formularios" className="w-full sm:w-auto">
+								<button
+									type="button"
+									className="bg-blue-600 text-white px-8 py-4 rounded-lg font-bold hover:bg-blue-700 transition-all shadow-lg shadow-blue-900/40 active:scale-95 w-full"
+								>
+									Enviar Proposta de Parceria
+								</button>
+							</Link>
+							<Link href="/impacto" className="w-full sm:w-auto">
+								<button
+									type="button"
+									className="bg-slate-900 text-white border border-slate-700 px-8 py-4 rounded-lg font-bold hover:bg-slate-800 transition-all active:scale-95 w-full flex items-center justify-center gap-2"
+								>
+									<TrendingUp size={18} />
+									Ver Painel de Dados
+								</button>
+							</Link>
+						</div>
+					</div>
+
+					<div className="bg-slate-900/60 rounded-2xl p-8 border border-slate-800 shadow-xl relative overflow-hidden group backdrop-blur-sm">
+						<div className="relative z-10 grid grid-cols-2 gap-4">
+							<div className="bg-slate-950 p-6 rounded-xl shadow-lg border border-slate-800">
+								<TrendingUp className="text-blue-500 mb-3" size={28} />
+								<div className="text-3xl font-bold text-white mb-1">ODS 1</div>
+								<div className="text-sm text-slate-400 font-medium">
+									Proteção Social e Acesso a Direitos
+								</div>
 							</div>
-							<h1 className="text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.1]">
-								Transforme responsabilidade social em{" "}
-								<span className="text-blue-500">dados auditáveis.</span>
-							</h1>
-							<p className="text-lg text-slate-300 leading-relaxed max-w-lg">
-								Sua empresa precisa reportar contribuições para os ODS
-								(Objetivos de Desenvolvimento Sustentável)? Nós geramos métricas
-								reais de impacto para os ODS 1, 2 e 11.
-							</p>
-							<div className="flex flex-col sm:flex-row gap-4 pt-4">
+							<div className="bg-slate-950 p-6 rounded-xl shadow-lg border border-slate-800">
+								<Globe className="text-emerald-500 mb-3" size={28} />
+								<div className="text-3xl font-bold text-white mb-1">ODS 11</div>
+								<div className="text-sm text-slate-400 font-medium">
+									Cidades Inclusivas ({AVAILABLE_CITIES.length} Municípios)
+								</div>
+							</div>
+							<div className="col-span-2 bg-gradient-to-br from-slate-900 to-black text-white p-6 rounded-xl shadow-lg border border-slate-800">
+								<div className="flex items-center justify-between mb-2">
+									<div className="text-sm font-medium text-slate-400">
+										Déficit Habitacional (Piloto Campinas/SP)
+									</div>
+									<span className="text-emerald-400 font-bold">
+										{COBERTURA_ACOLHIMENTO_PCT}% de cobertura
+									</span>
+								</div>
+								<div className="text-2xl font-bold text-white">
+									{DEFICIT_ACOLHIMENTO} pessoas sem vaga estimada
+								</div>
+								<div className="text-xs text-slate-400 mt-2 leading-relaxed">
+									{POPULACAO_CENSO_2024} pessoas contadas vs.{" "}
+									{VAGAS_ACOLHIMENTO} vagas ({NOTA_VAGAS_ACOLHIMENTO})
+									<br />
+									Fonte: {FONTE_CENSO_2024}.
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				{/* Value Proposition */}
+				<section>
+					<h2 className="text-3xl font-bold text-white mb-10 text-center">
+						Como o Caminhos Brasil trabalha com parceiros
+					</h2>
+					<div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+						{[
+							{
+								title: "Painéis Públicos com SHA-256",
+								desc: "Sem data lake fechado ou promessas exclusivas: todos os pacotes municipais estão publicados em JSON aberto e exportáveis em /transparencia.",
+							},
+							{
+								title: "Educação & Serious Game 72h",
+								desc: "Equipes, escolas e universidades já podem usar hoje os 8 módulos de /formacao e o simulador de barreiras reais no navegador.",
+							},
+							{
+								title: "Editais & Convênios Auditáveis",
+								desc: "Financiamento via editais públicos (PNAB/MROSC) ou OSC parceira formalizada, sem recebimento em conta pessoal e sem dedução fiscal presumida.",
+							},
+						].map((feature, i) => (
+							<div
+								key={feature.title}
+								className="p-8 rounded-2xl border border-slate-800 bg-slate-900/40"
+							>
+								<div className="w-12 h-12 bg-blue-900/30 border border-blue-500/20 text-blue-400 rounded-lg flex items-center justify-center mb-6 font-bold text-xl">
+									{i + 1}
+								</div>
+								<h3 className="text-xl font-bold text-white mb-3">
+									{feature.title}
+								</h3>
+								<p className="text-slate-400 leading-relaxed text-sm">
+									{feature.desc}
+								</p>
+							</div>
+						))}
+					</div>
+				</section>
+
+				{/* Formatos Reais de Colaboração */}
+				<section className="bg-gradient-to-br from-slate-900 to-black rounded-[2rem] p-8 lg:p-14 text-white border border-slate-800">
+					<div className="max-w-4xl mx-auto text-center">
+						<h2 className="text-3xl font-bold mb-4">
+							Frentes Abertas para Colaboração
+						</h2>
+						<p className="text-base text-slate-300 mb-10">
+							Nenhuma taxa oculta e nenhum selo comercial vazio. Escolha abaixo
+							como sua instituição pode contribuir de forma concreta:
+						</p>
+
+						<div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
+							<div className="bg-slate-800/50 border border-slate-700 p-8 rounded-2xl flex flex-col justify-between gap-6">
+								<div>
+									<div className="flex justify-between items-start mb-4 gap-2">
+										<h3 className="text-xl font-bold text-white">
+											Financiamento da Turma Piloto
+										</h3>
+										<span className="bg-emerald-900/50 border border-emerald-500/30 text-emerald-300 text-xs font-bold px-2.5 py-1 rounded">
+											R${" "}
+											{FINANCIAL_DATA.fundraising.target.toLocaleString(
+												"pt-BR",
+											)}
+										</span>
+									</div>
+									<ul className="space-y-3 text-sm text-slate-300">
+										<li className="flex items-start gap-2">
+											<CheckCircle2
+												size={16}
+												className="text-emerald-400 mt-0.5 shrink-0"
+											/>
+											<span>
+												20 bolsas diárias, bônus de formatura, alimentação e
+												material didático
+											</span>
+										</li>
+										<li className="flex items-start gap-2">
+											<CheckCircle2
+												size={16}
+												className="text-emerald-400 mt-0.5 shrink-0"
+											/>
+											<span>
+												Orçamento itemizado em /transparencia/projeto-piloto e
+												execução via OSC/edital
+											</span>
+										</li>
+									</ul>
+								</div>
 								<Link
 									href="/parcerias#formularios"
-									className="w-full sm:w-auto"
+									className="block text-center w-full bg-emerald-500 text-black font-bold py-3 rounded-lg hover:bg-emerald-400 transition-colors"
 								>
-									<button
-										type="button"
-										className="bg-blue-600 text-white px-8 py-4 rounded-lg font-bold hover:bg-blue-700 transition-all shadow-lg shadow-blue-900/40 active:scale-95 w-full"
-									>
-										Quero ser Parceiro
-									</button>
-								</Link>
-								<Link href="/impacto" className="w-full sm:w-auto">
-									<button
-										type="button"
-										className="bg-slate-900 text-white border border-slate-700 px-8 py-4 rounded-lg font-bold hover:bg-slate-800 transition-all active:scale-95 w-full flex items-center justify-center gap-2"
-									>
-										<TrendingUp size={18} />
-										Ver Dados Reais
-									</button>
+									Registrar Interesse em Edital / Convênio
 								</Link>
 							</div>
-						</div>
-						<div className="bg-slate-900/60 rounded-2xl p-8 border border-slate-800 shadow-xl relative overflow-hidden group backdrop-blur-sm">
-							<div className="absolute top-0 right-0 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 opacity-50 group-hover:opacity-75 transition-opacity" />
-							<div className="relative z-10 grid grid-cols-2 gap-4">
-								<div className="bg-slate-950 p-6 rounded-xl shadow-lg border border-slate-800">
-									<TrendingUp className="text-blue-500 mb-3" size={32} />
-									<div className="text-4xl font-bold text-white mb-1">
-										ODS 1
-									</div>
-									<div className="text-sm text-slate-400 font-medium">
-										Erradicação da Pobreza
-									</div>
-								</div>
-								<div className="bg-slate-950 p-6 rounded-xl shadow-lg border border-slate-800">
-									<Globe className="text-emerald-500 mb-3" size={32} />
-									<div className="text-4xl font-bold text-white mb-1">
-										ODS 11
-									</div>
-									<div className="text-sm text-slate-400 font-medium">
-										Cidades Sustentáveis
-									</div>
-								</div>
-								{/* Aqui havia um card de "ROI Social Estimado +400% / R$ 45.000
-								    por mês / economia gerada para o setor público". Números
-								    fixos no código, sem fonte, sem cálculo e sem metodologia —
-								    exatamente o tipo de afirmação que uma due diligence derruba
-								    em cinco minutos, levando junto a credibilidade dos dados que
-								    estão corretos. Foi substituído pelo déficit habitacional,
-								    que é aritmética verificável sobre o Censo Pop Rua 2024
-								    (FEAC): demanda medida menos vagas da rede. A fonte fica
-								    escrita ao lado do número, no próprio card. */}
-								<div className="col-span-2 bg-gradient-to-br from-slate-900 to-black text-white p-6 rounded-xl shadow-lg border border-slate-800">
-									<div className="flex items-center justify-between mb-2">
-										<div className="text-sm font-medium text-slate-400">
-											Déficit Habitacional
-										</div>
-										<span className="text-emerald-400 font-bold">
-											{COBERTURA_ACOLHIMENTO_PCT}% de cobertura
+
+							<div className="bg-slate-800/50 border border-slate-700 p-8 rounded-2xl flex flex-col justify-between gap-6">
+								<div>
+									<div className="flex justify-between items-start mb-4 gap-2">
+										<h3 className="text-xl font-bold text-white">
+											Oficinas &amp; Apoio Técnico
+										</h3>
+										<span className="bg-blue-900/50 border border-blue-500/30 text-blue-300 text-xs font-bold px-2.5 py-1 rounded">
+											Sob proposta
 										</span>
 									</div>
-									<div className="text-2xl font-bold text-white">
-										{DEFICIT_ACOLHIMENTO} pessoas sem vaga
-									</div>
-									<div className="text-xs text-slate-500 mt-1">
-										{POPULACAO_CENSO_2024} pessoas em situação de rua para{" "}
-										{VAGAS_ACOLHIMENTO} vagas de acolhimento.
-										<br />
-										Fonte: {FONTE_CENSO_2024}.
-									</div>
+									<ul className="space-y-3 text-sm text-slate-300">
+										<li className="flex items-start gap-2">
+											<CheckCircle2
+												size={16}
+												className="text-blue-400 mt-0.5 shrink-0"
+											/>
+											<span>
+												Oficinas presenciais ou online com o Serious Game 72h
+											</span>
+										</li>
+										<li className="flex items-start gap-2">
+											<CheckCircle2
+												size={16}
+												className="text-blue-400 mt-0.5 shrink-0"
+											/>
+											<span>
+												Voluntariado técnico em Direito, Psicologia, Saúde ou
+												Tecnologia
+											</span>
+										</li>
+									</ul>
 								</div>
+								<Link
+									href="/parcerias#formularios"
+									className="block text-center w-full bg-slate-700 text-white font-bold py-3 rounded-lg hover:bg-slate-600 transition-colors border border-slate-600"
+								>
+									Enviar Proposta pelo Formulário
+								</Link>
 							</div>
 						</div>
 					</div>
-
-					{/* Value Proposition */}
-					<section className="mb-24">
-						<h2 className="text-3xl font-bold text-white mb-12 text-center">
-							Por que investir no Caminhos Campinas?
-						</h2>
-						<div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-							{[
-								{
-									title: "Relatórios de Inteligência",
-									desc: "Acesso a dashboards exclusivos com mapa de calor de demandas sociais e gargalos de serviço público.",
-								},
-								{
-									title: "Brand Safety & Purpose",
-									desc: "Associe sua marca a uma tecnologia cívica de código aberto baseada em dados públicos auditáveis, não apenas a assistencialismo pontual.",
-								},
-								{
-									title: "Transparência & Editais",
-									desc: "Apoio direto, parcerias institucionais e projetos estruturados para editais públicos (PNAB/MROSC) com prestação de contas aberta. Não emitimos recibo de dedução fiscal.",
-								},
-							].map((feature, i) => (
-								<div
-									key={feature.title}
-									className="group p-8 rounded-2xl border border-slate-800 bg-slate-900/40 hover:border-blue-500/30 hover:bg-blue-900/10 transition-all"
-								>
-									<div className="w-12 h-12 bg-blue-900/30 border border-blue-500/20 text-blue-400 rounded-lg flex items-center justify-center mb-6 font-bold text-xl group-hover:scale-110 transition-transform">
-										{i + 1}
-									</div>
-									<h3 className="text-xl font-bold text-white mb-3">
-										{feature.title}
-									</h3>
-									<p className="text-slate-400 leading-relaxed">
-										{feature.desc}
-									</p>
-								</div>
-							))}
-						</div>
-					</section>
-
-					{/* Sponsorship Tiers */}
-					<section className="bg-gradient-to-br from-slate-900 to-black rounded-[2.5rem] p-12 lg:p-20 text-white relative overflow-hidden border border-slate-800">
-						<div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-10 brightness-100 contrast-150 mix-blend-overlay"></div>
-
-						<div className="relative z-10 max-w-4xl mx-auto text-center">
-							<h2 className="text-4xl font-bold mb-6">Adote uma Tecnologia</h2>
-							<p className="text-lg text-slate-300 mb-12">
-								Escolha qual funcionalidade sua empresa quer apadrinhar e receba
-								o selo{" "}
-								<strong className="text-white">Empresa Amiga da Rua</strong>.
-							</p>
-
-							<div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
-								<div className="bg-slate-800/50 backdrop-blur-sm border border-slate-700 p-8 rounded-2xl hover:bg-slate-800 transition-colors cursor-pointer group">
-									<div className="flex justify-between items-start mb-4">
-										<h3 className="text-2xl font-bold text-white">
-											Cota Server
-										</h3>
-										<span className="bg-blue-900/50 border border-blue-500/30 text-blue-300 text-xs font-bold px-2 py-1 rounded">
-											R$ 200/mês
-										</span>
-									</div>
-									<ul className="space-y-3 mb-6">
-										<li className="flex items-center gap-2 text-slate-300">
-											<CheckCircle2 size={16} className="text-emerald-400" />
-											<span>Logo no Rodapé do App</span>
-										</li>
-										<li className="flex items-center gap-2 text-slate-300">
-											<CheckCircle2 size={16} className="text-emerald-400" />
-											<span>Relatório Mensal Simplificado</span>
-										</li>
-									</ul>
-									{/* Era um <button> sem handler: a empresa interessada clicava e
-									    nada acontecia. Leva ao formulário de /parcerias, que grava
-									    de verdade — e a opção da cota já existe no select de lá. */}
-									<Link
-										href="/parcerias#formularios"
-										className="block text-center w-full bg-slate-700 text-white font-bold py-3 rounded-lg hover:bg-slate-600 transition-colors border border-slate-600"
-									>
-										Selecionar
-									</Link>
-								</div>
-
-								<div className="bg-gradient-to-br from-blue-900/80 to-indigo-900/80 border border-blue-500/30 p-8 rounded-2xl transform md:-translate-y-4 shadow-2xl shadow-blue-900/20">
-									<div className="flex justify-between items-start mb-4">
-										<h3 className="text-2xl font-bold text-white">
-											Cota Mantenedor
-										</h3>
-										<span className="bg-white/10 text-white text-xs font-bold px-2 py-1 rounded border border-white/20">
-											Sob Consulta
-										</span>
-									</div>
-									<ul className="space-y-3 mb-6">
-										<li className="flex items-center gap-2 text-slate-200">
-											<CheckCircle2 size={16} className="text-emerald-300" />
-											<span>Selo "Empresa Amiga da Rua"</span>
-										</li>
-										<li className="flex items-center gap-2 text-slate-200">
-											<CheckCircle2 size={16} className="text-emerald-300" />
-											<span>Acesso total ao Data Lake</span>
-										</li>
-										<li className="flex items-center gap-2 text-slate-200">
-											<CheckCircle2 size={16} className="text-emerald-300" />
-											<span>Workshop de Impacto Social</span>
-										</li>
-									</ul>
-									<Link
-										href="/parcerias#formularios"
-										className="block text-center w-full bg-emerald-500 text-black font-bold py-3 rounded-lg hover:bg-emerald-400 transition-colors"
-									>
-										Falar com Consultor
-									</Link>
-								</div>
-							</div>
-						</div>
-					</section>
-				</div>
+				</section>
 			</div>
 		</main>
 	);

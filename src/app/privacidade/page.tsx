@@ -30,26 +30,27 @@ export default function PrivacidadePage() {
 
 				<section className="space-y-3 bg-slate-900/60 border border-slate-800 rounded-2xl p-6">
 					<h2 className="text-xl font-bold text-white">
-						1. Ferramentas de medição e estabilidade ativas
+						1. Ferramentas de medição e estabilidade
 					</h2>
 					<p className="text-sm leading-relaxed text-slate-300">
-						Para entender falhas técnicas, desempenho e barreiras de
-						usabilidade, a plataforma mantém ativos os seguintes serviços de
-						telemetria técnica:
+						Para acompanhar estabilidade, desempenho e falhas técnicas sem
+						identificação nominal, a plataforma utiliza apenas serviços técnicos
+						agregados:
 					</p>
 					<ul className="list-disc pl-5 space-y-2 text-sm text-slate-300">
-						<li>
-							<strong>Microsoft Clarity:</strong> análise agregada de mapas de
-							calor e fluxos de navegação para identificar onde telas travam ou
-							confundem usuários.
-						</li>
 						<li>
 							<strong>Vercel Analytics e Vercel Speed Insights:</strong> medição
 							de acessos agregados e tempos de carregamento (Core Web Vitals).
 						</li>
 						<li>
-							<strong>Sentry:</strong> registro técnico de erros de execução
-							para correção rápida de falhas.
+							<strong>Sentry (quando configurado no ambiente):</strong> registro
+							técnico de erros de execução para correção rápida de falhas.
+						</li>
+						<li>
+							<strong>Microsoft Clarity (desativado em produção):</strong> o
+							componente existe apenas como opção condicional ligada à variável{" "}
+							<code>NEXT_PUBLIC_CLARITY_ID</code>, que não está ativada neste
+							ambiente.
 						</li>
 					</ul>
 				</section>
@@ -62,8 +63,10 @@ export default function PrivacidadePage() {
 						Para funcionar mesmo sem conexão estável, utilizamos{" "}
 						<code>PouchDB</code> (<code>IndexedDB</code>),{" "}
 						<code>localStorage</code> e Service Worker no seu navegador para
-						salvar localmente: progresso do simulador, progresso dos módulos da
-						Escola Aberta (<code>/formacao</code>) e cache de serviços públicos.
+						salvar localmente: progresso do simulador, cópias de documentos
+						inseridas no Cofre Digital (<code>/cofre</code>), progresso dos
+						módulos da Escola Aberta (<code>/formacao</code>) e cache de
+						serviços públicos.
 					</p>
 				</section>
 
@@ -74,7 +77,8 @@ export default function PrivacidadePage() {
 					<p className="text-sm leading-relaxed text-slate-300">
 						O acesso ao Cofre Digital e às áreas restritas de curadoria exige
 						login com conta Google (OAuth via Auth.js). Não há acesso anônimo em
-						produção para áreas privadas.
+						produção para áreas privadas, e os arquivos guardados no Cofre
+						Digital permanecem exclusivamente no IndexedDB do seu aparelho.
 					</p>
 				</section>
 
@@ -85,9 +89,10 @@ export default function PrivacidadePage() {
 					<p className="text-sm leading-relaxed text-slate-300">
 						A plataforma <strong>não coleta nem publica</strong> microdados
 						nominais de pessoas em situação de rua. Os painéis públicos utilizam
-						apenas séries oficiais agregadas (IBGE, CNES/SUS, Mapa das OSCs
-						IPEA, Censo Pop Rua FEAC 2024) e eventos de simulação sanitizados
-						pelo filtro <code>scrubPII</code> antes de qualquer análise ODS.
+						apenas bases oficiais abertas e séries agregadas (IBGE, Censo SUAS
+						2024/MDS, CNES/SUS, Mapa das OSCs IPEA e Censo Pop Rua FEAC 2024) e
+						eventos de simulação sanitizados pelo filtro <code>scrubPII</code>{" "}
+						antes de qualquer análise ODS.
 					</p>
 				</section>
 

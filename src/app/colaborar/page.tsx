@@ -1,4 +1,5 @@
 import { AlertCircle, CheckCircle2 } from "lucide-react";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { Badge } from "@/components/ui/badge";
@@ -110,14 +111,16 @@ export default async function ColaborarPage() {
 									</p>
 
 									<div className="flex gap-2">
-										<Button
-											size="sm"
-											variant="outline"
-											className="w-full text-xs h-8 border-green-200 hover:bg-green-50 text-green-700"
-										>
-											<CheckCircle2 size={14} className="mr-1" /> Validar
-											Realismo
-										</Button>
+										<Link href="/auditoria/validar" className="w-full">
+											<Button
+												size="sm"
+												variant="outline"
+												className="w-full text-xs h-8 border-green-200 hover:bg-green-50 text-green-700"
+											>
+												<CheckCircle2 size={14} className="mr-1" /> Abrir no
+												Validador Técnico
+											</Button>
+										</Link>
 									</div>
 								</div>
 							))}
