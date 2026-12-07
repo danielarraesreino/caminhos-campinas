@@ -15,6 +15,21 @@ export interface DataProvenance {
 	verification_status: VerificationStatus;
 }
 
+export interface CityCounts {
+	total_services?: number;
+	total_services_and_oscs: number;
+	centro_pop?: number;
+	cras?: number;
+	creas?: number;
+	acolhimento?: number;
+	cnes_total: number;
+	caps: number;
+	ubs: number;
+	upa: number;
+	oscs_ipea: number;
+	oscs_mapped?: number;
+}
+
 export interface CityMetadata {
 	codigo_ibge: string;
 	codigo_ibge_6: string;
@@ -31,8 +46,8 @@ export interface CityMetadata {
 		source_url: string;
 		verification_status: VerificationStatus;
 	};
-	population_pop_rua: {
-		official: number;
+	population_pop_rua?: {
+		official: number | null;
 		reference_year: number;
 		source_org: string;
 		source_url?: string;
@@ -44,6 +59,9 @@ export interface CityMetadata {
 		verification_status: VerificationStatus;
 		notes?: string;
 	};
+	counts?: CityCounts;
+	summary_sha256?: string;
+	generated_at?: string;
 	official_sources: Array<{
 		id: string;
 		source_org: string;
@@ -85,21 +103,21 @@ export interface CityOpenDataSummary {
 	population_general_2022: number | null;
 	generated_at: string;
 	raw_snapshot_sha256: string;
-	counts: {
-		total_services_and_oscs: number;
-		cnes_total: number;
-		caps: number;
-		ubs: number;
-		upa: number;
-		oscs_ipea: number;
-	};
+	counts: CityCounts;
 	sources_status: Record<
 		string,
 		{
 			ok: boolean;
 			records?: number;
+			included_in_map?: number;
 			source_url: string;
 			error?: string;
 		}
 	>;
+}
+
+export interface CityOpenDataPackage {
+	metadata: CityMetadata;
+	summary: CityOpenDataSummary;
+	services: AuditableServiceRecord[];
 }

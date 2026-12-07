@@ -1,18 +1,36 @@
 "use client";
 
 import type React from "react";
-import { createContext, useCallback, useContext, useState } from "react";
+import {
+	createContext,
+	useCallback,
+	useContext,
+	useEffect,
+	useRef,
+	useState,
+} from "react";
 
 import {
 	AVAILABLE_CITIES,
+	buildSummaryFromCity,
 	CAMPINAS_CNES_SERVICES,
 	DEFAULT_CITY_IBGE,
+	findNearestCity,
 	getCityByIbge,
+	getCityBySlug,
 } from "@/data/cities";
 import SERVICES_DATA from "@/data/services-campinas.json";
 import EDUCATION_DATA from "@/data/services-education.json";
 import EXPANSION_DATA from "@/data/services-expansion.json";
-import type { CityMetadata } from "@/lib/cities/types";
+import type {
+	CityMetadata,
+	CityOpenDataPackage,
+	CityOpenDataSummary,
+} from "@/lib/cities/types";
+import { resolveCityDataUrl } from "@/lib/formacaoMediaUrl";
+
+const CITY_STORAGE_KEY = "caminhos_active_city_ibge";
+const CITY_PKG_STORAGE_PREFIX = "caminhos_city_pkg_";
 
 // Helper to safely get array from JSON import (handles ES modules default export if needed)
 // biome-ignore lint/suspicious/noExplicitAny: JSON imports can be unpredictable in build
@@ -22,64 +40,93 @@ const safeArray = (data: any): any[] => {
 	return [];
 };
 
-// Merge all datasets with normalization and deduplication
-const ALL_SERVICES_MAP = new Map<string, ServiceLocation>();
+function buildCampinasCuratedServices(): ServiceLocation[] {
+	const map = new Map<string, ServiceLocation>();
 
-// 1. Process Base Services
-safeArray(SERVICES_DATA).forEach((s) => {
-	if (s && typeof s === "object" && s.id) {
-		ALL_SERVICES_MAP.set(s.id, {
-			...s,
-			type: s.type as ServiceType,
-			effects: s.effects || {},
-		});
-	}
-});
+	safeArray(SERVICES_DATA).forEach((s) => {
+		if (s && typeof s === "object" && s.id) {
+			map.set(s.id, {
+				...s,
+				type: s.type as ServiceType,
+				effects: s.effects || {},
+			});
+		}
+	});
 
-// 2. Process Education Services (overrides/augments)
-safeArray(EDUCATION_DATA).forEach((s) => {
-	if (s && typeof s === "object" && s.id) {
-		// If it already exists, education might be an extra metadata layer
-		const existing = ALL_SERVICES_MAP.get(s.id);
-		ALL_SERVICES_MAP.set(s.id, {
-			...existing,
-			...s,
-			type: "EDUCATION" as ServiceType,
-			category: "Educação Online",
-			coords:
-				s.coords || existing?.coords || ([-22.905, -47.06] as [number, number]),
-			opening_hours: s.opening_hours || "24h",
-			effects: s.effects || existing?.effects || {},
-		});
-	}
-});
+	safeArray(EDUCATION_DATA).forEach((s) => {
+		if (s && typeof s === "object" && s.id) {
+			const existing = map.get(s.id);
+			map.set(s.id, {
+				...existing,
+				...s,
+				type: "EDUCATION" as ServiceType,
+				category: "Educação Online",
+				coords:
+					s.coords ||
+					existing?.coords ||
+					([-22.905, -47.06] as [number, number]),
+				opening_hours: s.opening_hours || "24h",
+				effects: s.effects || existing?.effects || {},
+			});
+		}
+	});
 
-// 3. Process Expansion Services (overrides/augments)
-safeArray(EXPANSION_DATA).forEach((s) => {
-	if (s && typeof s === "object" && s.id) {
-		const existing = ALL_SERVICES_MAP.get(s.id);
-		ALL_SERVICES_MAP.set(s.id, {
-			...existing,
-			...s,
-			coords: (s.coordinates || existing?.coords) as [number, number],
-			requirements: s.requirements || existing?.requirements || [],
-			effects: s.effects || existing?.effects || {},
-		});
-	}
-});
+	safeArray(EXPANSION_DATA).forEach((s) => {
+		if (s && typeof s === "object" && s.id) {
+			const existing = map.get(s.id);
+			map.set(s.id, {
+				...existing,
+				...s,
+				coords: (s.coordinates || existing?.coords) as [number, number],
+				requirements: s.requirements || existing?.requirements || [],
+				effects: s.effects || existing?.effects || {},
+			});
+		}
+	});
 
-// 4. Process Verified CNES/SUS Services (append only if ID does not collide with curated data)
-for (const s of CAMPINAS_CNES_SERVICES) {
-	if (s?.id && !ALL_SERVICES_MAP.has(s.id)) {
-		ALL_SERVICES_MAP.set(s.id, {
-			...s,
-			type: s.type as ServiceType,
-			effects: s.effects || {},
-		});
+	for (const s of CAMPINAS_CNES_SERVICES) {
+		if (s?.id && !map.has(s.id)) {
+			map.set(s.id, {
+				...s,
+				type: s.type as ServiceType,
+				effects: s.effects || {},
+			});
+		}
 	}
+
+	return Array.from(map.values());
 }
 
-const ALL_SERVICES = Array.from(ALL_SERVICES_MAP.values());
+const CAMPINAS_CURATED_SERVICES = buildCampinasCuratedServices();
+
+function mergeServicesForCity(
+	ibge: string,
+	packageServices: ServiceLocation[],
+): ServiceLocation[] {
+	if (ibge !== DEFAULT_CITY_IBGE) {
+		return packageServices.map((s) => ({
+			...s,
+			type: s.type as ServiceType,
+			effects: s.effects || {},
+		}));
+	}
+
+	// Em Campinas, mantém a curadoria + serviços CNES e adiciona os novos do SUAS 2024 sem duplicar
+	const map = new Map<string, ServiceLocation>();
+	for (const s of CAMPINAS_CURATED_SERVICES) {
+		map.set(s.id, s);
+	}
+	for (const s of packageServices) {
+		if (s?.id && !map.has(s.id)) {
+			map.set(s.id, {
+				...s,
+				type: s.type as ServiceType,
+				effects: s.effects || {},
+			});
+		}
+	}
+	return Array.from(map.values());
+}
 
 export type ServiceType =
 	| "ALIMENTACAO"
@@ -140,9 +187,11 @@ interface ServicesContextProps {
 	filterServices: (type: ServiceType | "all") => ServiceLocation[];
 	refreshServices: () => Promise<void>;
 	activeCityIbge: string;
-	activeCity: CityMetadata | undefined;
+	activeCity: CityMetadata;
+	activeCitySummary: CityOpenDataSummary;
 	availableCities: CityMetadata[];
-	setActiveCityIbge: (ibge: string) => void;
+	setActiveCityIbge: (ibgeOrSlug: string) => void;
+	detectNearestCity: () => Promise<CityMetadata | null>;
 }
 
 const ServicesContext = createContext<ServicesContextProps | undefined>(
@@ -152,38 +201,163 @@ const ServicesContext = createContext<ServicesContextProps | undefined>(
 const _STORAGE_KEY = "services_data";
 
 export function ServicesProvider({ children }: { children: React.ReactNode }) {
-	const [services, _setServices] = useState<ServiceLocation[]>(ALL_SERVICES);
-	const [loading, _setLoading] = useState(false);
-	const [error, _setError] = useState<string | null>(null);
 	const [activeCityIbge, setActiveCityIbgeState] =
 		useState<string>(DEFAULT_CITY_IBGE);
+	const [services, setServices] = useState<ServiceLocation[]>(
+		CAMPINAS_CURATED_SERVICES,
+	);
+	const [loading, setLoading] = useState(false);
+	const [error, setError] = useState<string | null>(null);
+	const cacheRef = useRef<Map<string, CityOpenDataPackage>>(new Map());
 
 	const activeCity = getCityByIbge(activeCityIbge) || AVAILABLE_CITIES[0];
 
-	const setActiveCityIbge = useCallback((ibge: string) => {
-		const matched = getCityByIbge(ibge);
-		if (matched) {
-			setActiveCityIbgeState(matched.codigo_ibge);
+	const [activeCitySummary, setActiveCitySummary] =
+		useState<CityOpenDataSummary>(() => buildSummaryFromCity(activeCity));
+
+	const loadCityPackage = useCallback(async (ibge: string, force = false) => {
+		const targetCity = getCityByIbge(ibge) || AVAILABLE_CITIES[0];
+		const code = targetCity.codigo_ibge;
+
+		if (!force && cacheRef.current.has(code)) {
+			const cached = cacheRef.current.get(code);
+			if (cached) {
+				setServices(mergeServicesForCity(code, cached.services));
+				setActiveCitySummary(cached.summary);
+				return;
+			}
+		}
+
+		// Cache instantâneo offline via localStorage se já visitado
+		if (!force && typeof window !== "undefined") {
+			try {
+				const rawLocal = localStorage.getItem(
+					`${CITY_PKG_STORAGE_PREFIX}${code}`,
+				);
+				if (rawLocal) {
+					const parsedLocal = JSON.parse(rawLocal) as CityOpenDataPackage;
+					cacheRef.current.set(code, parsedLocal);
+					setServices(mergeServicesForCity(code, parsedLocal.services || []));
+					if (parsedLocal.summary) {
+						setActiveCitySummary(parsedLocal.summary);
+					}
+				}
+			} catch {
+				// Ignora cache corrompido
+			}
+		}
+
+		setLoading(true);
+		setError(null);
+
+		const primaryUrl = resolveCityDataUrl(code);
+		const fallbackUrl = `/data/cities/${code}.json`;
+		const urls =
+			primaryUrl === fallbackUrl ? [primaryUrl] : [primaryUrl, fallbackUrl];
+
+		try {
+			let pkg: CityOpenDataPackage | null = null;
+			for (const url of urls) {
+				try {
+					const resp = await fetch(url);
+					if (resp.ok) {
+						pkg = (await resp.json()) as CityOpenDataPackage;
+						break;
+					}
+				} catch {
+					// Tenta fallback local
+				}
+			}
+
+			if (pkg) {
+				cacheRef.current.set(code, pkg);
+				setServices(mergeServicesForCity(code, pkg.services || []));
+				setActiveCitySummary(pkg.summary || buildSummaryFromCity(targetCity));
+				if (typeof window !== "undefined") {
+					try {
+						localStorage.setItem(
+							`${CITY_PKG_STORAGE_PREFIX}${code}`,
+							JSON.stringify(pkg),
+						);
+					} catch {
+						// Ignora quota de localStorage cheia
+					}
+				}
+			} else if (code === DEFAULT_CITY_IBGE) {
+				setServices(CAMPINAS_CURATED_SERVICES);
+				setActiveCitySummary(buildSummaryFromCity(targetCity));
+			} else {
+				setServices([]);
+				setActiveCitySummary(buildSummaryFromCity(targetCity));
+				setError(
+					`Não foi possível carregar a rede de ${targetCity.nome} no momento.`,
+				);
+			}
+		} finally {
+			setLoading(false);
 		}
 	}, []);
 
-	// Optional: Still allow local storage override if we plan to support dynamic updates
-	/* const loadFromStorage = useCallback(() => { ... */
+	// Hidratação inicial: ?cidade= na URL > localStorage > padrão Campinas
+	useEffect(() => {
+		if (typeof window === "undefined") return;
+		const params = new URLSearchParams(window.location.search);
+		const urlCity = params.get("cidade");
+		const storedCity = localStorage.getItem(CITY_STORAGE_KEY);
+		const candidate = urlCity || storedCity || DEFAULT_CITY_IBGE;
+		const matched = getCityByIbge(candidate) || getCityBySlug(candidate);
+		const resolvedIbge = matched ? matched.codigo_ibge : DEFAULT_CITY_IBGE;
+		setActiveCityIbgeState(resolvedIbge);
+		void loadCityPackage(resolvedIbge);
+	}, [loadCityPackage]);
 
-	// Since the data is static and imported, we don't need a frantic fetch effect.
-	// If we want to simulate async or allow overrides, we can keep some logic,
-	// but for now, direct import fulfills "read from this JSON".
+	const setActiveCityIbge = useCallback(
+		(ibgeOrSlug: string) => {
+			const matched = getCityByIbge(ibgeOrSlug) || getCityBySlug(ibgeOrSlug);
+			if (!matched) return;
+			setActiveCityIbgeState(matched.codigo_ibge);
+			setActiveCitySummary(buildSummaryFromCity(matched));
+			if (typeof window !== "undefined") {
+				localStorage.setItem(CITY_STORAGE_KEY, matched.codigo_ibge);
+			}
+			void loadCityPackage(matched.codigo_ibge);
+		},
+		[loadCityPackage],
+	);
+
+	const refreshServices = useCallback(async () => {
+		await loadCityPackage(activeCityIbge, true);
+	}, [activeCityIbge, loadCityPackage]);
+
+	const detectNearestCity =
+		useCallback(async (): Promise<CityMetadata | null> => {
+			if (typeof window === "undefined" || !("geolocation" in navigator)) {
+				return null;
+			}
+			return new Promise((resolve) => {
+				navigator.geolocation.getCurrentPosition(
+					(pos) => {
+						const nearest = findNearestCity(
+							pos.coords.latitude,
+							pos.coords.longitude,
+						);
+						setActiveCityIbge(nearest.codigo_ibge);
+						resolve(nearest);
+					},
+					() => resolve(null),
+					{ timeout: 8000, maximumAge: 300000 },
+				);
+			});
+		}, [setActiveCityIbge]);
 
 	const filterServices = useCallback(
 		(type: ServiceType | "all") => {
 			if (type === "all") return services;
 
-			// Enhanced filtering: include services that PROVIDE the benefit, even if main type differs
 			return services.filter((s) => {
 				const isExactMatch = s.type === type;
 				if (isExactMatch) return true;
 
-				// Cross-category checks based on effects
 				if (type === "ALIMENTACAO" && (s.effects?.hunger || 0) > 0) return true;
 
 				if (
@@ -194,7 +368,7 @@ export function ServicesProvider({ children }: { children: React.ReactNode }) {
 				if (
 					type === "ABRIGO" &&
 					(s.effects?.energy || 0) > 0 &&
-					s.type !== "ABRIGO" // Avoid self-match loop if type was already checked (though isExactMatch covers it)
+					s.type !== "ABRIGO"
 				)
 					return true;
 
@@ -211,11 +385,13 @@ export function ServicesProvider({ children }: { children: React.ReactNode }) {
 				loading,
 				error,
 				filterServices,
-				refreshServices: async () => {},
+				refreshServices,
 				activeCityIbge,
 				activeCity,
+				activeCitySummary,
 				availableCities: AVAILABLE_CITIES,
 				setActiveCityIbge,
+				detectNearestCity,
 			}}
 		>
 			{children}

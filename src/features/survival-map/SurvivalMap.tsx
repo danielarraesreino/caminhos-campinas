@@ -1,10 +1,11 @@
 "use client";
 
-import { Filter } from "lucide-react";
+import { Filter, MapPin } from "lucide-react";
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useGameContext } from "@/contexts/GameContext";
 import { useServices } from "@/contexts/ServicesContext";
+import { haversineKm } from "@/data/cities";
 import { useDenialEvents } from "@/hooks/useDenialEvents";
 import { trackOdsEvent } from "@/lib/analyticsTracker";
 import { NearbyList } from "./NearbyList";
@@ -40,8 +41,23 @@ export function SurvivalMap() {
 	const [loadingLocation, setLoadingLocation] = useState(false);
 	const [showDenials, setShowDenials] = useState(false);
 
-	// Use ServicesContext for real data
-	const { services } = useServices();
+	// Use ServicesContext for real multi-city data
+	const { services, activeCity } = useServices();
+
+	const effectiveMapCenter: [number, number] = useMemo(() => {
+		if (
+			userPosition &&
+			haversineKm(
+				userPosition[0],
+				userPosition[1],
+				activeCity.coords_centro[0],
+				activeCity.coords_centro[1],
+			) <= 60
+		) {
+			return userPosition;
+		}
+		return activeCity.coords_centro;
+	}, [userPosition, activeCity]);
 
 	// Hook de eventos de negação (auditoria social)
 	const { getHeatmapData, getStatistics } = useDenialEvents();
@@ -269,6 +285,17 @@ export function SurvivalMap() {
 					</div>
 				)}
 
+				{/* Floating City Indicator */}
+				<div className="absolute top-24 left-1/2 -translate-x-1/2 z-[1000] hidden sm:flex items-center gap-2 rounded-full bg-[#0B0E14]/90 border border-white/15 px-3.5 py-1.5 text-xs font-semibold text-[#F5F3EE] shadow-lg backdrop-blur-md">
+					<MapPin className="w-3.5 h-3.5 text-[#E5A93B]" aria-hidden="true" />
+					<span>
+						{activeCity.nome}, {activeCity.uf}
+					</span>
+					<span className="text-[#9BA3B0] font-mono text-[10px]">
+						({resources.length} pontos)
+					</span>
+				</div>
+
 				{/* Floating SOS Button */}
 				<a
 					href={`https://wa.me/?text=SOS! Estou em situação de emergência. Minha localização aproximada: ${userPosition ? `${userPosition[0]},${userPosition[1]}` : "Desconhecida"}`}
@@ -300,6 +327,7 @@ export function SurvivalMap() {
 
 				<MapCore
 					userPosition={userPosition}
+					cityCenter={effectiveMapCenter}
 					resources={resources}
 					denialPoints={denialPoints}
 					showDenials={showDenials}

@@ -9,7 +9,11 @@ HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
 	sys.path.insert(0, str(HERE))
 
-from publicar_r2 import build_rclone_env_from_keychain, inspect_setup  # noqa: E402
+from publicar_r2 import (  # noqa: E402
+	build_rclone_cmd,
+	build_rclone_env_from_keychain,
+	inspect_setup,
+)
 
 
 class PublicarR2Tests(unittest.TestCase):
@@ -66,6 +70,7 @@ class PublicarR2Tests(unittest.TestCase):
 				media_dir,
 				videos_dir,
 				"r2_caminhos:caminhos-brasil-midias",
+				cities_dir=media_dir,
 				rclone_bin=tmp_path / "missing-rclone",
 				lookup_fn=lambda svc, acct: fake_secrets.get((svc, acct)),
 			)
@@ -77,6 +82,18 @@ class PublicarR2Tests(unittest.TestCase):
 		serialized = json.dumps(report)
 		self.assertNotIn("SECRET_DO_NOT_LEAK", serialized)
 		self.assertNotIn("ACCESS_KEY_DO_NOT_LEAK", serialized)
+
+	def test_build_rclone_cmd_supports_cities_subdir_and_cache(self) -> None:
+		cmd = build_rclone_cmd(
+			Path("/tmp/cities"),
+			"r2_caminhos:caminhos-brasil-midias",
+			remote_subdir="cities",
+			cache_control="public, max-age=86400",
+			dry_run=True,
+		)
+		self.assertIn("r2_caminhos:caminhos-brasil-midias/cities", cmd)
+		self.assertIn("Cache-Control: public, max-age=86400", cmd)
+		self.assertIn("--dry-run", cmd)
 
 
 if __name__ == "__main__":

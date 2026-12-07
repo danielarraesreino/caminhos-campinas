@@ -1,0 +1,988 @@
+{
+	"wave": "wave1",
+	"generated_at": "2026-12-07T01:30:46.640241+00:00",
+	"total_cities": 15,
+	"cities": [
+		{
+			"codigo_ibge": "3509502",
+			"codigo_ibge_6": "350950",
+			"slug": "campinas",
+			"nome": "Campinas",
+			"uf": "SP",
+			"regiao": "Sudeste",
+			"coords_centro": [-22.9056, -47.0608],
+			"status": "pilot_active",
+			"population_general": {
+				"total": 1139047,
+				"reference_year": 2022,
+				"source_org": "IBGE — Censo Demográfico 2022 (SIDRA 9514)",
+				"source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/9514/periodos/2022/variaveis/93?localidades=N6[3509502]",
+				"verification_status": "verified"
+			},
+			"population_pop_rua": {
+				"official": 1557,
+				"reference_year": 2024,
+				"source_org": "Fundação FEAC — Censo Pop Rua Campinas 2024",
+				"verification_status": "verified",
+				"ngo_estimate": 3000
+			},
+			"shelter_beds": {
+				"total": 362,
+				"verification_status": "pending_primary_source",
+				"notes": "Pendente confirmação oficial SMASDH/SAMIM; manter transparência até resposta formal."
+			},
+			"official_sources": [
+				{
+					"id": "ibge_localidades",
+					"source_org": "IBGE Localidades",
+					"source_url": "https://servicodados.ibge.gov.br/api/v1/localidades/municipios/3509502",
+					"verification_status": "verified"
+				},
+				{
+					"id": "cnes_sus",
+					"source_org": "Ministério da Saúde / DEMAS — CNES",
+					"source_url": "https://apidadosabertos.saude.gov.br/cnes/estabelecimentos?codigo_municipio=350950&codigo_tipo_unidade=70",
+					"verification_status": "verified"
+				},
+				{
+					"id": "mapa_oscs_ipea",
+					"source_org": "IPEA — Mapa das Organizações da Sociedade Civil",
+					"source_url": "https://mapaosc.ipea.gov.br/api/api/geo/oscs/municipio/3509502",
+					"verification_status": "verified"
+				},
+				{
+					"id": "sagicad_mds",
+					"source_org": "MDS / Sagicad — Censo SUAS 2024",
+					"source_url": "https://github.com/Sagicad-MDS/censo-suas-2024",
+					"verification_status": "verified"
+				}
+			],
+			"counts": {
+				"total_services": 73,
+				"total_services_and_oscs": 5510,
+				"centro_pop": 2,
+				"cras": 13,
+				"creas": 5,
+				"acolhimento": 10,
+				"cnes_total": 43,
+				"caps": 15,
+				"ubs": 20,
+				"upa": 8,
+				"oscs_ipea": 5437,
+				"oscs_mapped": 0
+			},
+			"summary_sha256": "98b660e175223a18bf05acd3d184d8173cd2e16300cf59d669dd1833f74e7cbb",
+			"generated_at": "2026-12-07T01:29:53.097379+00:00"
+		},
+		{
+			"codigo_ibge": "4314100",
+			"codigo_ibge_6": "431410",
+			"slug": "passo-fundo",
+			"nome": "Passo Fundo",
+			"uf": "RS",
+			"regiao": "Sul",
+			"coords_centro": [-28.2628, -52.4067],
+			"status": "candidate",
+			"population_general": {
+				"total": 206215,
+				"reference_year": 2022,
+				"source_org": "IBGE — Censo Demográfico 2022 (SIDRA 9514)",
+				"source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/9514/periodos/2022/variaveis/93?localidades=N6[4314100]",
+				"verification_status": "verified"
+			},
+			"population_pop_rua": {
+				"official": null,
+				"reference_year": 2024,
+				"source_org": "Em mapeamento local (sem censo municipal exclusivo integrado)",
+				"verification_status": "pending_primary_source"
+			},
+			"official_sources": [
+				{
+					"id": "ibge_localidades",
+					"source_org": "IBGE Localidades",
+					"source_url": "https://servicodados.ibge.gov.br/api/v1/localidades/municipios/4314100",
+					"verification_status": "verified"
+				},
+				{
+					"id": "sagicad_mds",
+					"source_org": "MDS / Sagicad — Censo SUAS 2024",
+					"source_url": "https://github.com/Sagicad-MDS/censo-suas-2024",
+					"verification_status": "verified"
+				},
+				{
+					"id": "cnes_sus",
+					"source_org": "Ministério da Saúde / DEMAS — CNES",
+					"source_url": "https://apidadosabertos.saude.gov.br/cnes/estabelecimentos?codigo_municipio=431410",
+					"verification_status": "verified"
+				},
+				{
+					"id": "mapa_oscs_ipea",
+					"source_org": "IPEA — Mapa das OSCs",
+					"source_url": "https://mapaosc.ipea.gov.br/api/api/geo/oscs/municipio/4314100",
+					"verification_status": "verified"
+				}
+			],
+			"counts": {
+				"total_services": 34,
+				"total_services_and_oscs": 1115,
+				"centro_pop": 1,
+				"cras": 4,
+				"creas": 1,
+				"acolhimento": 3,
+				"cnes_total": 25,
+				"caps": 3,
+				"ubs": 20,
+				"upa": 2,
+				"oscs_ipea": 1081,
+				"oscs_mapped": 0
+			},
+			"summary_sha256": "301b6a18d04332a731dc7fd0972b24cc030c91ffd50e120b4b1934fe9a9dc152",
+			"generated_at": "2026-12-07T01:29:55.064319+00:00"
+		},
+		{
+			"codigo_ibge": "4314902",
+			"codigo_ibge_6": "431490",
+			"slug": "porto-alegre",
+			"nome": "Porto Alegre",
+			"uf": "RS",
+			"regiao": "Sul",
+			"coords_centro": [-30.0346, -51.2177],
+			"status": "candidate",
+			"population_general": {
+				"total": 1332845,
+				"reference_year": 2022,
+				"source_org": "IBGE — Censo Demográfico 2022 (SIDRA 9514)",
+				"source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/9514/periodos/2022/variaveis/93?localidades=N6[4314902]",
+				"verification_status": "verified"
+			},
+			"population_pop_rua": {
+				"official": null,
+				"reference_year": 2024,
+				"source_org": "Em mapeamento local (sem censo municipal exclusivo integrado)",
+				"verification_status": "pending_primary_source"
+			},
+			"official_sources": [
+				{
+					"id": "ibge_localidades",
+					"source_org": "IBGE Localidades",
+					"source_url": "https://servicodados.ibge.gov.br/api/v1/localidades/municipios/4314902",
+					"verification_status": "verified"
+				},
+				{
+					"id": "sagicad_mds",
+					"source_org": "MDS / Sagicad — Censo SUAS 2024",
+					"source_url": "https://github.com/Sagicad-MDS/censo-suas-2024",
+					"verification_status": "verified"
+				},
+				{
+					"id": "cnes_sus",
+					"source_org": "Ministério da Saúde / DEMAS — CNES",
+					"source_url": "https://apidadosabertos.saude.gov.br/cnes/estabelecimentos?codigo_municipio=431490",
+					"verification_status": "verified"
+				},
+				{
+					"id": "mapa_oscs_ipea",
+					"source_org": "IPEA — Mapa das OSCs",
+					"source_url": "https://mapaosc.ipea.gov.br/api/api/geo/oscs/municipio/4314902",
+					"verification_status": "verified"
+				}
+			],
+			"counts": {
+				"total_services": 90,
+				"total_services_and_oscs": 8381,
+				"centro_pop": 3,
+				"cras": 23,
+				"creas": 9,
+				"acolhimento": 7,
+				"cnes_total": 48,
+				"caps": 20,
+				"ubs": 20,
+				"upa": 8,
+				"oscs_ipea": 8291,
+				"oscs_mapped": 0
+			},
+			"summary_sha256": "749b99259f71af09a0d4cb74faf8ecf1b4896613391413244861770868ed3953",
+			"generated_at": "2026-12-07T01:29:56.283951+00:00"
+		},
+		{
+			"codigo_ibge": "5002704",
+			"codigo_ibge_6": "500270",
+			"slug": "campo-grande",
+			"nome": "Campo Grande",
+			"uf": "MS",
+			"regiao": "Centro-Oeste",
+			"coords_centro": [-20.4697, -54.6201],
+			"status": "candidate",
+			"population_general": {
+				"total": 898100,
+				"reference_year": 2022,
+				"source_org": "IBGE — Censo Demográfico 2022 (SIDRA 9514)",
+				"source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/9514/periodos/2022/variaveis/93?localidades=N6[5002704]",
+				"verification_status": "verified"
+			},
+			"population_pop_rua": {
+				"official": null,
+				"reference_year": 2024,
+				"source_org": "Em mapeamento local (sem censo municipal exclusivo integrado)",
+				"verification_status": "pending_primary_source"
+			},
+			"official_sources": [
+				{
+					"id": "ibge_localidades",
+					"source_org": "IBGE Localidades",
+					"source_url": "https://servicodados.ibge.gov.br/api/v1/localidades/municipios/5002704",
+					"verification_status": "verified"
+				},
+				{
+					"id": "sagicad_mds",
+					"source_org": "MDS / Sagicad — Censo SUAS 2024",
+					"source_url": "https://github.com/Sagicad-MDS/censo-suas-2024",
+					"verification_status": "verified"
+				},
+				{
+					"id": "cnes_sus",
+					"source_org": "Ministério da Saúde / DEMAS — CNES",
+					"source_url": "https://apidadosabertos.saude.gov.br/cnes/estabelecimentos?codigo_municipio=500270",
+					"verification_status": "verified"
+				},
+				{
+					"id": "mapa_oscs_ipea",
+					"source_org": "IPEA — Mapa das OSCs",
+					"source_url": "https://mapaosc.ipea.gov.br/api/api/geo/oscs/municipio/5002704",
+					"verification_status": "verified"
+				}
+			],
+			"counts": {
+				"total_services": 71,
+				"total_services_and_oscs": 5215,
+				"centro_pop": 1,
+				"cras": 21,
+				"creas": 3,
+				"acolhimento": 6,
+				"cnes_total": 40,
+				"caps": 7,
+				"ubs": 20,
+				"upa": 13,
+				"oscs_ipea": 5144,
+				"oscs_mapped": 0
+			},
+			"summary_sha256": "2ca4dc85507226d83dcf2dc12159f80a6d0c780d1ea73809812384f5830eed9e",
+			"generated_at": "2026-12-07T01:29:58.055039+00:00"
+		},
+		{
+			"codigo_ibge": "3550308",
+			"codigo_ibge_6": "355030",
+			"slug": "sao-paulo",
+			"nome": "São Paulo",
+			"uf": "SP",
+			"regiao": "Sudeste",
+			"coords_centro": [-23.5505, -46.6333],
+			"status": "candidate",
+			"population_general": {
+				"total": 11451999,
+				"reference_year": 2022,
+				"source_org": "IBGE — Censo Demográfico 2022 (SIDRA 9514)",
+				"source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/9514/periodos/2022/variaveis/93?localidades=N6[3550308]",
+				"verification_status": "verified"
+			},
+			"population_pop_rua": {
+				"official": null,
+				"reference_year": 2024,
+				"source_org": "Em mapeamento local (sem censo municipal exclusivo integrado)",
+				"verification_status": "pending_primary_source"
+			},
+			"official_sources": [
+				{
+					"id": "ibge_localidades",
+					"source_org": "IBGE Localidades",
+					"source_url": "https://servicodados.ibge.gov.br/api/v1/localidades/municipios/3550308",
+					"verification_status": "verified"
+				},
+				{
+					"id": "sagicad_mds",
+					"source_org": "MDS / Sagicad — Censo SUAS 2024",
+					"source_url": "https://github.com/Sagicad-MDS/censo-suas-2024",
+					"verification_status": "verified"
+				},
+				{
+					"id": "cnes_sus",
+					"source_org": "Ministério da Saúde / DEMAS — CNES",
+					"source_url": "https://apidadosabertos.saude.gov.br/cnes/estabelecimentos?codigo_municipio=355030",
+					"verification_status": "verified"
+				},
+				{
+					"id": "mapa_oscs_ipea",
+					"source_org": "IPEA — Mapa das OSCs",
+					"source_url": "https://mapaosc.ipea.gov.br/api/api/geo/oscs/municipio/3550308",
+					"verification_status": "verified"
+				}
+			],
+			"counts": {
+				"total_services": 302,
+				"total_services_and_oscs": 60510,
+				"centro_pop": 6,
+				"cras": 54,
+				"creas": 32,
+				"acolhimento": 150,
+				"cnes_total": 60,
+				"caps": 20,
+				"ubs": 20,
+				"upa": 20,
+				"oscs_ipea": 60208,
+				"oscs_mapped": 0
+			},
+			"summary_sha256": "f9a15d24daa8e86aa851fca4f1de537bc8963eaf98903e3242c4f5377966d9ff",
+			"generated_at": "2026-12-07T01:29:59.589168+00:00"
+		},
+		{
+			"codigo_ibge": "3548500",
+			"codigo_ibge_6": "354850",
+			"slug": "santos",
+			"nome": "Santos",
+			"uf": "SP",
+			"regiao": "Sudeste",
+			"coords_centro": [-23.9608, -46.3336],
+			"status": "candidate",
+			"population_general": {
+				"total": 418608,
+				"reference_year": 2022,
+				"source_org": "IBGE — Censo Demográfico 2022 (SIDRA 9514)",
+				"source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/9514/periodos/2022/variaveis/93?localidades=N6[3548500]",
+				"verification_status": "verified"
+			},
+			"population_pop_rua": {
+				"official": null,
+				"reference_year": 2024,
+				"source_org": "Em mapeamento local (sem censo municipal exclusivo integrado)",
+				"verification_status": "pending_primary_source"
+			},
+			"official_sources": [
+				{
+					"id": "ibge_localidades",
+					"source_org": "IBGE Localidades",
+					"source_url": "https://servicodados.ibge.gov.br/api/v1/localidades/municipios/3548500",
+					"verification_status": "verified"
+				},
+				{
+					"id": "sagicad_mds",
+					"source_org": "MDS / Sagicad — Censo SUAS 2024",
+					"source_url": "https://github.com/Sagicad-MDS/censo-suas-2024",
+					"verification_status": "verified"
+				},
+				{
+					"id": "cnes_sus",
+					"source_org": "Ministério da Saúde / DEMAS — CNES",
+					"source_url": "https://apidadosabertos.saude.gov.br/cnes/estabelecimentos?codigo_municipio=354850",
+					"verification_status": "verified"
+				},
+				{
+					"id": "mapa_oscs_ipea",
+					"source_org": "IPEA — Mapa das OSCs",
+					"source_url": "https://mapaosc.ipea.gov.br/api/api/geo/oscs/municipio/3548500",
+					"verification_status": "verified"
+				}
+			],
+			"counts": {
+				"total_services": 51,
+				"total_services_and_oscs": 2573,
+				"centro_pop": 1,
+				"cras": 8,
+				"creas": 2,
+				"acolhimento": 7,
+				"cnes_total": 33,
+				"caps": 9,
+				"ubs": 20,
+				"upa": 4,
+				"oscs_ipea": 2522,
+				"oscs_mapped": 0
+			},
+			"summary_sha256": "2c8365e6603e9c11b7aec1ce5a38dfece26bc760c71e5082f3a5d8daebeee7dc",
+			"generated_at": "2026-12-07T01:30:07.500880+00:00"
+		},
+		{
+			"codigo_ibge": "3549904",
+			"codigo_ibge_6": "354990",
+			"slug": "sao-jose-dos-campos",
+			"nome": "São José dos Campos",
+			"uf": "SP",
+			"regiao": "Sudeste",
+			"coords_centro": [-23.1791, -45.8872],
+			"status": "candidate",
+			"population_general": {
+				"total": 697054,
+				"reference_year": 2022,
+				"source_org": "IBGE — Censo Demográfico 2022 (SIDRA 9514)",
+				"source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/9514/periodos/2022/variaveis/93?localidades=N6[3549904]",
+				"verification_status": "verified"
+			},
+			"population_pop_rua": {
+				"official": null,
+				"reference_year": 2024,
+				"source_org": "Em mapeamento local (sem censo municipal exclusivo integrado)",
+				"verification_status": "pending_primary_source"
+			},
+			"official_sources": [
+				{
+					"id": "ibge_localidades",
+					"source_org": "IBGE Localidades",
+					"source_url": "https://servicodados.ibge.gov.br/api/v1/localidades/municipios/3549904",
+					"verification_status": "verified"
+				},
+				{
+					"id": "sagicad_mds",
+					"source_org": "MDS / Sagicad — Censo SUAS 2024",
+					"source_url": "https://github.com/Sagicad-MDS/censo-suas-2024",
+					"verification_status": "verified"
+				},
+				{
+					"id": "cnes_sus",
+					"source_org": "Ministério da Saúde / DEMAS — CNES",
+					"source_url": "https://apidadosabertos.saude.gov.br/cnes/estabelecimentos?codigo_municipio=354990",
+					"verification_status": "verified"
+				},
+				{
+					"id": "mapa_oscs_ipea",
+					"source_org": "IPEA — Mapa das OSCs",
+					"source_url": "https://mapaosc.ipea.gov.br/api/api/geo/oscs/municipio/3549904",
+					"verification_status": "verified"
+				}
+			],
+			"counts": {
+				"total_services": 49,
+				"total_services_and_oscs": 2559,
+				"centro_pop": 1,
+				"cras": 9,
+				"creas": 3,
+				"acolhimento": 5,
+				"cnes_total": 31,
+				"caps": 5,
+				"ubs": 20,
+				"upa": 6,
+				"oscs_ipea": 2510,
+				"oscs_mapped": 0
+			},
+			"summary_sha256": "8ebc2dd983314501103b359b48931609ee5719c5758722f13c30f38b44b5e4e4",
+			"generated_at": "2026-12-07T01:30:08.737175+00:00"
+		},
+		{
+			"codigo_ibge": "3543402",
+			"codigo_ibge_6": "354340",
+			"slug": "ribeirao-preto",
+			"nome": "Ribeirão Preto",
+			"uf": "SP",
+			"regiao": "Sudeste",
+			"coords_centro": [-21.1775, -47.8103],
+			"status": "candidate",
+			"population_general": {
+				"total": 698642,
+				"reference_year": 2022,
+				"source_org": "IBGE — Censo Demográfico 2022 (SIDRA 9514)",
+				"source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/9514/periodos/2022/variaveis/93?localidades=N6[3543402]",
+				"verification_status": "verified"
+			},
+			"population_pop_rua": {
+				"official": null,
+				"reference_year": 2024,
+				"source_org": "Em mapeamento local (sem censo municipal exclusivo integrado)",
+				"verification_status": "pending_primary_source"
+			},
+			"official_sources": [
+				{
+					"id": "ibge_localidades",
+					"source_org": "IBGE Localidades",
+					"source_url": "https://servicodados.ibge.gov.br/api/v1/localidades/municipios/3543402",
+					"verification_status": "verified"
+				},
+				{
+					"id": "sagicad_mds",
+					"source_org": "MDS / Sagicad — Censo SUAS 2024",
+					"source_url": "https://github.com/Sagicad-MDS/censo-suas-2024",
+					"verification_status": "verified"
+				},
+				{
+					"id": "cnes_sus",
+					"source_org": "Ministério da Saúde / DEMAS — CNES",
+					"source_url": "https://apidadosabertos.saude.gov.br/cnes/estabelecimentos?codigo_municipio=354340",
+					"verification_status": "verified"
+				},
+				{
+					"id": "mapa_oscs_ipea",
+					"source_org": "IPEA — Mapa das OSCs",
+					"source_url": "https://mapaosc.ipea.gov.br/api/api/geo/oscs/municipio/3543402",
+					"verification_status": "verified"
+				}
+			],
+			"counts": {
+				"total_services": 63,
+				"total_services_and_oscs": 2911,
+				"centro_pop": 1,
+				"cras": 11,
+				"creas": 5,
+				"acolhimento": 12,
+				"cnes_total": 34,
+				"caps": 7,
+				"ubs": 20,
+				"upa": 7,
+				"oscs_ipea": 2848,
+				"oscs_mapped": 0
+			},
+			"summary_sha256": "a4381caf348a86231f34a07c719130fc274ca4aa2806c671c63aa828fe5dc97d",
+			"generated_at": "2026-12-07T01:30:10.461608+00:00"
+		},
+		{
+			"codigo_ibge": "3304557",
+			"codigo_ibge_6": "330455",
+			"slug": "rio-de-janeiro",
+			"nome": "Rio de Janeiro",
+			"uf": "RJ",
+			"regiao": "Sudeste",
+			"coords_centro": [-22.9068, -43.1729],
+			"status": "candidate",
+			"population_general": {
+				"total": 6211223,
+				"reference_year": 2022,
+				"source_org": "IBGE — Censo Demográfico 2022 (SIDRA 9514)",
+				"source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/9514/periodos/2022/variaveis/93?localidades=N6[3304557]",
+				"verification_status": "verified"
+			},
+			"population_pop_rua": {
+				"official": null,
+				"reference_year": 2024,
+				"source_org": "Em mapeamento local (sem censo municipal exclusivo integrado)",
+				"verification_status": "pending_primary_source"
+			},
+			"official_sources": [
+				{
+					"id": "ibge_localidades",
+					"source_org": "IBGE Localidades",
+					"source_url": "https://servicodados.ibge.gov.br/api/v1/localidades/municipios/3304557",
+					"verification_status": "verified"
+				},
+				{
+					"id": "sagicad_mds",
+					"source_org": "MDS / Sagicad — Censo SUAS 2024",
+					"source_url": "https://github.com/Sagicad-MDS/censo-suas-2024",
+					"verification_status": "verified"
+				},
+				{
+					"id": "cnes_sus",
+					"source_org": "Ministério da Saúde / DEMAS — CNES",
+					"source_url": "https://apidadosabertos.saude.gov.br/cnes/estabelecimentos?codigo_municipio=330455",
+					"verification_status": "verified"
+				},
+				{
+					"id": "mapa_oscs_ipea",
+					"source_org": "IPEA — Mapa das OSCs",
+					"source_url": "https://mapaosc.ipea.gov.br/api/api/geo/oscs/municipio/3304557",
+					"verification_status": "verified"
+				}
+			],
+			"counts": {
+				"total_services": 144,
+				"total_services_and_oscs": 31183,
+				"centro_pop": 2,
+				"cras": 47,
+				"creas": 14,
+				"acolhimento": 21,
+				"cnes_total": 60,
+				"caps": 20,
+				"ubs": 20,
+				"upa": 20,
+				"oscs_ipea": 31039,
+				"oscs_mapped": 0
+			},
+			"summary_sha256": "1643ef306f2ecb2c5896cf0454feb310fc48ec118fe2a1601383019815e0e9df",
+			"generated_at": "2026-12-07T01:30:11.808819+00:00"
+		},
+		{
+			"codigo_ibge": "3106200",
+			"codigo_ibge_6": "310620",
+			"slug": "belo-horizonte",
+			"nome": "Belo Horizonte",
+			"uf": "MG",
+			"regiao": "Sudeste",
+			"coords_centro": [-19.9167, -43.9345],
+			"status": "candidate",
+			"population_general": {
+				"total": 2315560,
+				"reference_year": 2022,
+				"source_org": "IBGE — Censo Demográfico 2022 (SIDRA 9514)",
+				"source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/9514/periodos/2022/variaveis/93?localidades=N6[3106200]",
+				"verification_status": "verified"
+			},
+			"population_pop_rua": {
+				"official": null,
+				"reference_year": 2024,
+				"source_org": "Em mapeamento local (sem censo municipal exclusivo integrado)",
+				"verification_status": "pending_primary_source"
+			},
+			"official_sources": [
+				{
+					"id": "ibge_localidades",
+					"source_org": "IBGE Localidades",
+					"source_url": "https://servicodados.ibge.gov.br/api/v1/localidades/municipios/3106200",
+					"verification_status": "verified"
+				},
+				{
+					"id": "sagicad_mds",
+					"source_org": "MDS / Sagicad — Censo SUAS 2024",
+					"source_url": "https://github.com/Sagicad-MDS/censo-suas-2024",
+					"verification_status": "verified"
+				},
+				{
+					"id": "cnes_sus",
+					"source_org": "Ministério da Saúde / DEMAS — CNES",
+					"source_url": "https://apidadosabertos.saude.gov.br/cnes/estabelecimentos?codigo_municipio=310620",
+					"verification_status": "verified"
+				},
+				{
+					"id": "mapa_oscs_ipea",
+					"source_org": "IPEA — Mapa das OSCs",
+					"source_url": "https://mapaosc.ipea.gov.br/api/api/geo/oscs/municipio/3106200",
+					"verification_status": "verified"
+				}
+			],
+			"counts": {
+				"total_services": 118,
+				"total_services_and_oscs": 12522,
+				"centro_pop": 4,
+				"cras": 35,
+				"creas": 9,
+				"acolhimento": 23,
+				"cnes_total": 47,
+				"caps": 16,
+				"ubs": 20,
+				"upa": 11,
+				"oscs_ipea": 12404,
+				"oscs_mapped": 0
+			},
+			"summary_sha256": "61cbf98a2e4792d5a415c29b2e69a5361aeb5d3786965db8fd716fc8c28d7261",
+			"generated_at": "2026-12-07T01:30:15.753000+00:00"
+		},
+		{
+			"codigo_ibge": "4106902",
+			"codigo_ibge_6": "410690",
+			"slug": "curitiba",
+			"nome": "Curitiba",
+			"uf": "PR",
+			"regiao": "Sul",
+			"coords_centro": [-25.4284, -49.2733],
+			"status": "candidate",
+			"population_general": {
+				"total": 1773718,
+				"reference_year": 2022,
+				"source_org": "IBGE — Censo Demográfico 2022 (SIDRA 9514)",
+				"source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/9514/periodos/2022/variaveis/93?localidades=N6[4106902]",
+				"verification_status": "verified"
+			},
+			"population_pop_rua": {
+				"official": null,
+				"reference_year": 2024,
+				"source_org": "Em mapeamento local (sem censo municipal exclusivo integrado)",
+				"verification_status": "pending_primary_source"
+			},
+			"official_sources": [
+				{
+					"id": "ibge_localidades",
+					"source_org": "IBGE Localidades",
+					"source_url": "https://servicodados.ibge.gov.br/api/v1/localidades/municipios/4106902",
+					"verification_status": "verified"
+				},
+				{
+					"id": "sagicad_mds",
+					"source_org": "MDS / Sagicad — Censo SUAS 2024",
+					"source_url": "https://github.com/Sagicad-MDS/censo-suas-2024",
+					"verification_status": "verified"
+				},
+				{
+					"id": "cnes_sus",
+					"source_org": "Ministério da Saúde / DEMAS — CNES",
+					"source_url": "https://apidadosabertos.saude.gov.br/cnes/estabelecimentos?codigo_municipio=410690",
+					"verification_status": "verified"
+				},
+				{
+					"id": "mapa_oscs_ipea",
+					"source_org": "IPEA — Mapa das OSCs",
+					"source_url": "https://mapaosc.ipea.gov.br/api/api/geo/oscs/municipio/4106902",
+					"verification_status": "verified"
+				}
+			],
+			"counts": {
+				"total_services": 113,
+				"total_services_and_oscs": 9932,
+				"centro_pop": 3,
+				"cras": 39,
+				"creas": 10,
+				"acolhimento": 15,
+				"cnes_total": 46,
+				"caps": 16,
+				"ubs": 20,
+				"upa": 10,
+				"oscs_ipea": 9819,
+				"oscs_mapped": 0
+			},
+			"summary_sha256": "4c5e1d46ce736b4334ea99fcedde905e1fa3daaba85cb80fccae3c97c54b6917",
+			"generated_at": "2026-12-07T01:30:17.687107+00:00"
+		},
+		{
+			"codigo_ibge": "5300108",
+			"codigo_ibge_6": "530010",
+			"slug": "brasilia",
+			"nome": "Brasília",
+			"uf": "DF",
+			"regiao": "Centro-Oeste",
+			"coords_centro": [-15.7939, -47.8828],
+			"status": "candidate",
+			"population_general": {
+				"total": 2817381,
+				"reference_year": 2022,
+				"source_org": "IBGE — Censo Demográfico 2022 (SIDRA 9514)",
+				"source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/9514/periodos/2022/variaveis/93?localidades=N6[5300108]",
+				"verification_status": "verified"
+			},
+			"population_pop_rua": {
+				"official": null,
+				"reference_year": 2024,
+				"source_org": "Em mapeamento local (sem censo municipal exclusivo integrado)",
+				"verification_status": "pending_primary_source"
+			},
+			"official_sources": [
+				{
+					"id": "ibge_localidades",
+					"source_org": "IBGE Localidades",
+					"source_url": "https://servicodados.ibge.gov.br/api/v1/localidades/municipios/5300108",
+					"verification_status": "verified"
+				},
+				{
+					"id": "sagicad_mds",
+					"source_org": "MDS / Sagicad — Censo SUAS 2024",
+					"source_url": "https://github.com/Sagicad-MDS/censo-suas-2024",
+					"verification_status": "verified"
+				},
+				{
+					"id": "cnes_sus",
+					"source_org": "Ministério da Saúde / DEMAS — CNES",
+					"source_url": "https://apidadosabertos.saude.gov.br/cnes/estabelecimentos?codigo_municipio=530010",
+					"verification_status": "verified"
+				},
+				{
+					"id": "mapa_oscs_ipea",
+					"source_org": "IPEA — Mapa das OSCs",
+					"source_url": "https://mapaosc.ipea.gov.br/api/api/geo/oscs/municipio/5300108",
+					"verification_status": "verified"
+				}
+			],
+			"counts": {
+				"total_services": 121,
+				"total_services_and_oscs": 20566,
+				"centro_pop": 2,
+				"cras": 32,
+				"creas": 13,
+				"acolhimento": 19,
+				"cnes_total": 55,
+				"caps": 19,
+				"ubs": 20,
+				"upa": 16,
+				"oscs_ipea": 20445,
+				"oscs_mapped": 0
+			},
+			"summary_sha256": "23cea0945f334594195d09b3881eaf789b8d5acdfb0fed191dd40d4d1a6fed70",
+			"generated_at": "2026-12-07T01:30:20.238536+00:00"
+		},
+		{
+			"codigo_ibge": "2927408",
+			"codigo_ibge_6": "292740",
+			"slug": "salvador",
+			"nome": "Salvador",
+			"uf": "BA",
+			"regiao": "Nordeste",
+			"coords_centro": [-12.9714, -38.5014],
+			"status": "candidate",
+			"population_general": {
+				"total": 2417678,
+				"reference_year": 2022,
+				"source_org": "IBGE — Censo Demográfico 2022 (SIDRA 9514)",
+				"source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/9514/periodos/2022/variaveis/93?localidades=N6[2927408]",
+				"verification_status": "verified"
+			},
+			"population_pop_rua": {
+				"official": null,
+				"reference_year": 2024,
+				"source_org": "Em mapeamento local (sem censo municipal exclusivo integrado)",
+				"verification_status": "pending_primary_source"
+			},
+			"official_sources": [
+				{
+					"id": "ibge_localidades",
+					"source_org": "IBGE Localidades",
+					"source_url": "https://servicodados.ibge.gov.br/api/v1/localidades/municipios/2927408",
+					"verification_status": "verified"
+				},
+				{
+					"id": "sagicad_mds",
+					"source_org": "MDS / Sagicad — Censo SUAS 2024",
+					"source_url": "https://github.com/Sagicad-MDS/censo-suas-2024",
+					"verification_status": "verified"
+				},
+				{
+					"id": "cnes_sus",
+					"source_org": "Ministério da Saúde / DEMAS — CNES",
+					"source_url": "https://apidadosabertos.saude.gov.br/cnes/estabelecimentos?codigo_municipio=292740",
+					"verification_status": "verified"
+				},
+				{
+					"id": "mapa_oscs_ipea",
+					"source_org": "IPEA — Mapa das OSCs",
+					"source_url": "https://mapaosc.ipea.gov.br/api/api/geo/oscs/municipio/2927408",
+					"verification_status": "verified"
+				}
+			],
+			"counts": {
+				"total_services": 120,
+				"total_services_and_oscs": 9605,
+				"centro_pop": 3,
+				"cras": 28,
+				"creas": 7,
+				"acolhimento": 22,
+				"cnes_total": 60,
+				"caps": 20,
+				"ubs": 20,
+				"upa": 20,
+				"oscs_ipea": 9485,
+				"oscs_mapped": 0
+			},
+			"summary_sha256": "524f47b881342120ffac50b23c9a847e0dff85e19b20f94a6510dc834ecf9963",
+			"generated_at": "2026-12-07T01:30:22.270834+00:00"
+		},
+		{
+			"codigo_ibge": "2611606",
+			"codigo_ibge_6": "261160",
+			"slug": "recife",
+			"nome": "Recife",
+			"uf": "PE",
+			"regiao": "Nordeste",
+			"coords_centro": [-8.0476, -34.877],
+			"status": "candidate",
+			"population_general": {
+				"total": 1488920,
+				"reference_year": 2022,
+				"source_org": "IBGE — Censo Demográfico 2022 (SIDRA 9514)",
+				"source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/9514/periodos/2022/variaveis/93?localidades=N6[2611606]",
+				"verification_status": "verified"
+			},
+			"population_pop_rua": {
+				"official": null,
+				"reference_year": 2024,
+				"source_org": "Em mapeamento local (sem censo municipal exclusivo integrado)",
+				"verification_status": "pending_primary_source"
+			},
+			"official_sources": [
+				{
+					"id": "ibge_localidades",
+					"source_org": "IBGE Localidades",
+					"source_url": "https://servicodados.ibge.gov.br/api/v1/localidades/municipios/2611606",
+					"verification_status": "verified"
+				},
+				{
+					"id": "sagicad_mds",
+					"source_org": "MDS / Sagicad — Censo SUAS 2024",
+					"source_url": "https://github.com/Sagicad-MDS/censo-suas-2024",
+					"verification_status": "verified"
+				},
+				{
+					"id": "cnes_sus",
+					"source_org": "Ministério da Saúde / DEMAS — CNES",
+					"source_url": "https://apidadosabertos.saude.gov.br/cnes/estabelecimentos?codigo_municipio=261160",
+					"verification_status": "verified"
+				},
+				{
+					"id": "mapa_oscs_ipea",
+					"source_org": "IPEA — Mapa das OSCs",
+					"source_url": "https://mapaosc.ipea.gov.br/api/api/geo/oscs/municipio/2611606",
+					"verification_status": "verified"
+				}
+			],
+			"counts": {
+				"total_services": 76,
+				"total_services_and_oscs": 6597,
+				"centro_pop": 4,
+				"cras": 16,
+				"creas": 7,
+				"acolhimento": 4,
+				"cnes_total": 45,
+				"caps": 19,
+				"ubs": 20,
+				"upa": 6,
+				"oscs_ipea": 6521,
+				"oscs_mapped": 0
+			},
+			"summary_sha256": "95603b03dadda303945f44b02917a36962e60bb50700ced529c35812bed0538a",
+			"generated_at": "2026-12-07T01:30:24.060379+00:00"
+		},
+		{
+			"codigo_ibge": "1501402",
+			"codigo_ibge_6": "150140",
+			"slug": "belem",
+			"nome": "Belém",
+			"uf": "PA",
+			"regiao": "Norte",
+			"coords_centro": [-1.4558, -48.4902],
+			"status": "candidate",
+			"population_general": {
+				"total": 1303403,
+				"reference_year": 2022,
+				"source_org": "IBGE — Censo Demográfico 2022 (SIDRA 9514)",
+				"source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/9514/periodos/2022/variaveis/93?localidades=N6[1501402]",
+				"verification_status": "verified"
+			},
+			"population_pop_rua": {
+				"official": null,
+				"reference_year": 2024,
+				"source_org": "Em mapeamento local (sem censo municipal exclusivo integrado)",
+				"verification_status": "pending_primary_source"
+			},
+			"official_sources": [
+				{
+					"id": "ibge_localidades",
+					"source_org": "IBGE Localidades",
+					"source_url": "https://servicodados.ibge.gov.br/api/v1/localidades/municipios/1501402",
+					"verification_status": "verified"
+				},
+				{
+					"id": "sagicad_mds",
+					"source_org": "MDS / Sagicad — Censo SUAS 2024",
+					"source_url": "https://github.com/Sagicad-MDS/censo-suas-2024",
+					"verification_status": "verified"
+				},
+				{
+					"id": "cnes_sus",
+					"source_org": "Ministério da Saúde / DEMAS — CNES",
+					"source_url": "https://apidadosabertos.saude.gov.br/cnes/estabelecimentos?codigo_municipio=150140",
+					"verification_status": "verified"
+				},
+				{
+					"id": "mapa_oscs_ipea",
+					"source_org": "IPEA — Mapa das OSCs",
+					"source_url": "https://mapaosc.ipea.gov.br/api/api/geo/oscs/municipio/1501402",
+					"verification_status": "verified"
+				}
+			],
+			"counts": {
+				"total_services": 58,
+				"total_services_and_oscs": 58,
+				"centro_pop": 2,
+				"cras": 12,
+				"creas": 5,
+				"acolhimento": 4,
+				"cnes_total": 35,
+				"caps": 9,
+				"ubs": 20,
+				"upa": 6,
+				"oscs_ipea": 0,
+				"oscs_mapped": 0
+			},
+			"summary_sha256": "e0970c4b1ec30e33532a26b88f14f5d6d8ce2e16bdd46a565535b0bfef6c8646",
+			"generated_at": "2026-12-07T01:30:25.586636+00:00"
+		}
+	]
+}

@@ -7,6 +7,8 @@ import {
 	BookOpen,
 	CheckCircle2,
 	FileText,
+	List,
+	Map as MapIcon,
 	MapPin,
 	Phone,
 	RefreshCw,
@@ -14,18 +16,57 @@ import {
 	ShowerHead,
 	Utensils,
 } from "lucide-react"; // Updated icons for survival needs
+import dynamic from "next/dynamic";
+import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { AudioReader } from "@/components/ui/AudioReader";
+import { CitySelector } from "@/components/ui/CitySelector";
 import { useGameContext } from "@/contexts/GameContext";
 import {
 	type ServiceLocation,
 	type ServiceType,
 	useServices,
 } from "@/contexts/ServicesContext";
-import { CAMPINAS_OPEN_DATA_SUMMARY } from "@/data/cities";
 import { VoiceInput } from "@/features/ui/VoiceInput";
 
-function ServiceCard({ service }: { service: ServiceLocation }) {
+const MapCore = dynamic(() => import("@/features/survival-map/MapCore"), {
+	loading: () => (
+		<p className="text-center text-sm text-zinc-400 p-10">
+			Carregando mapa da cidade...
+		</p>
+	),
+	ssr: false,
+});
+
+function getProvenanceBadge(service: ServiceLocation) {
+	if (service.id.startsWith("suas-")) {
+		return {
+			label: "SUAS 2024 Oficial",
+			cls: "bg-sky-950/70 border-sky-500/30 text-sky-300",
+		};
+	}
+	if (service.cnes_code) {
+		return {
+			label: `CNES #${service.cnes_code} • SUS Verificado`,
+			cls: "bg-emerald-950/70 border-emerald-500/30 text-emerald-300",
+		};
+	}
+	if (service.id.startsWith("ipea-osc-")) {
+		return {
+			label: "Mapa das OSCs • IPEA",
+			cls: "bg-amber-950/60 border-amber-500/30 text-amber-300",
+		};
+	}
+	return null;
+}
+
+function ServiceCard({
+	service,
+	cityContextLabel,
+}: {
+	service: ServiceLocation;
+	cityContextLabel: string;
+}) {
 	const { documents, modifyStat } = useGameContext();
 	const { coords: _coords } = service;
 	const [enrollmentStatus, setEnrollmentStatus] = useState<
@@ -103,11 +144,16 @@ function ServiceCard({ service }: { service: ServiceLocation }) {
 					<h3 className="font-bold text-xl text-white leading-tight">
 						{service.name}
 					</h3>
-					{service.cnes_code && (
-						<span className="inline-block mt-1 px-2 py-0.5 rounded bg-emerald-950/70 border border-emerald-500/30 text-[10px] font-mono text-emerald-300">
-							CNES #{service.cnes_code} • SUS Verificado
-						</span>
-					)}
+					{(() => {
+						const badge = getProvenanceBadge(service);
+						return badge ? (
+							<span
+								className={`inline-block mt-1 px-2 py-0.5 rounded border text-[10px] font-mono ${badge.cls}`}
+							>
+								{badge.label}
+							</span>
+						) : null;
+					})()}
 				</div>
 				<span
 					className={`
@@ -155,6 +201,17 @@ function ServiceCard({ service }: { service: ServiceLocation }) {
 			{service.opening_hours && (
 				<p className="text-xs text-muted-foreground font-mono mb-2 bg-black/30 w-fit px-2 py-1 rounded">
 					<span aria-hidden="true">🕒</span> {service.opening_hours}
+				</p>
+			)}
+			{service.phone && (
+				<p className="text-xs text-zinc-300 font-mono mb-2">
+					<a
+						href={`tel:${service.phone.replace(/\D/g, "")}`}
+						className="inline-flex items-center gap-1.5 hover:text-[#E5A93B] transition-colors"
+					>
+						<Phone className="w-3.5 h-3.5" aria-hidden="true" />
+						{service.phone}
+					</a>
 				</p>
 			)}
 
@@ -222,6 +279,14 @@ function ServiceCard({ service }: { service: ServiceLocation }) {
 						) {
 							const url = `https://www.google.com/maps/dir/?api=1&destination=${localCoords[0]},${localCoords[1]}`;
 							window.open(url, "_blank");
+						} else if (service.address) {
+							const q = encodeURIComponent(
+								`${service.name}, ${service.address}, ${cityContextLabel}`,
+							);
+							window.open(
+								`https://www.google.com/maps/search/?api=1&query=${q}`,
+								"_blank",
+							);
 						}
 					}}
 					className={`flex-1 border text-white py-3 rounded-lg font-bold text-sm uppercase flex items-center justify-center gap-2 transition-colors ${service.action_type === "link" ? "bg-blue-800 border-blue-700 hover:bg-blue-700" : "bg-zinc-800 border-zinc-700 hover:bg-zinc-700"}`}
@@ -297,10 +362,12 @@ function ServiceCard({ service }: { service: ServiceLocation }) {
 }
 
 export default function ResourcesPage() {
-	const { services, loading, refreshServices } = useServices();
+	const { services, loading, refreshServices, activeCity, activeCitySummary } =
+		useServices();
 	const [activeCategory, setActiveCategory] = useState<ServiceType | "all">(
 		"all",
 	);
+	const [viewMode, setViewMode] = useState<"list" | "map">("list");
 	const [isOffline, setIsOffline] = useState(false);
 	const [searchQuery, setSearchQuery] = useState("");
 
@@ -431,7 +498,7 @@ export default function ResourcesPage() {
 		}
 
 		if (activeCategory === "all") {
-			return "Guia de Rua. Recursos de sobrevivência e apoio em Campinas. Alimentação, saúde, higiene, abrigo e documentos.";
+			return `Guia de Rua em ${activeCity.nome}, ${activeCity.uf}. Recursos de sobrevivência e apoio. Alimentação, saúde, higiene, abrigo e documentos.`;
 		}
 
 		const categoryName =
@@ -439,288 +506,374 @@ export default function ResourcesPage() {
 			activeCategory;
 		const count = displayedServices.length;
 		if (count === 0) {
-			return `Nenhum serviço de ${categoryName} encontrado.`;
+			return `Nenhum serviço de ${categoryName} encontrado em ${activeCity.nome}.`;
 		}
 		const names = displayedServices
 			.slice(0, 3)
 			.map((s) => s.name)
 			.join(", ");
-		return `${categoryName}. ${count} local${count > 1 ? "is" : ""} encontrado${count > 1 ? "s" : ""}: ${names}${count > 3 ? ` e mais ${count - 3}` : ""}`;
-	}, [activeCategory, displayedServices, searchQuery]);
+		return `${categoryName} em ${activeCity.nome}. ${count} local${count > 1 ? "is" : ""} encontrado${count > 1 ? "s" : ""}: ${names}${count > 3 ? ` e mais ${count - 3}` : ""}`;
+	}, [
+		activeCategory,
+		activeCity.nome,
+		activeCity.uf,
+		displayedServices,
+		searchQuery,
+	]);
+
+	const mapResources = useMemo(
+		() =>
+			displayedServices
+				.filter(
+					(s) =>
+						Array.isArray(s.coords) &&
+						s.coords.length === 2 &&
+						s.coords[0] != null &&
+						s.coords[1] != null,
+				)
+				.map((s) => ({
+					id: s.id,
+					name: s.name,
+					type: String(s.type),
+					lat: (s.coords as [number, number])[0],
+					lng: (s.coords as [number, number])[1],
+				})),
+		[displayedServices],
+	);
 
 	return (
-		<div className="min-h-screen bg-black font-sans text-white pb-24 pt-24 px-4">
-			{/* High Contrast Header */}
-			<header className="mb-6 flex items-center justify-between border-b border-zinc-800 pb-4">
-				<div>
-					<h1 className="text-3xl font-black text-yellow-400 uppercase tracking-tighter">
-						Guia de Rua
-					</h1>
+		<div className="min-h-screen bg-[#0B0E14] font-sans text-[#F5F3EE] pb-24 pt-24 px-4">
+			<div className="max-w-5xl mx-auto">
+				{/* High Contrast Header */}
+				<header className="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-5">
+					<div>
+						<span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#E5A93B]">
+							Rede Socioassistencial Auditada
+						</span>
+						<h1 className="text-3xl sm:text-4xl font-black text-[#F5F3EE] tracking-tight mt-1">
+							Guia de Rua — {activeCity.nome}/{activeCity.uf}
+						</h1>
+						<div className="flex items-center gap-3 mt-1.5">
+							<p className="text-zinc-400 text-sm">
+								{isOffline ? (
+									<span className="flex items-center gap-2 text-red-400 font-bold">
+										<AlertTriangle className="w-4 h-4" aria-hidden="true" />{" "}
+										MODO OFFLINE (cache local)
+									</span>
+								) : (
+									<span className="flex items-center gap-2 text-[#2BB673] text-xs font-mono">
+										<span className="w-2 h-2 bg-[#2BB673] rounded-full" />{" "}
+										Sincronizado (IBGE {activeCity.codigo_ibge})
+									</span>
+								)}
+							</p>
+						</div>
+					</div>
 					<div className="flex items-center gap-2">
-						<p className="text-zinc-400 text-sm">
-							{isOffline ? (
-								<span className="flex items-center gap-2 text-red-500 font-bold animate-pulse">
-									<AlertTriangle className="w-4 h-4" aria-hidden="true" /> MODO
-									OFFLINE
-								</span>
-							) : (
-								<span className="flex items-center gap-2 text-green-500 text-xs">
-									<span className="w-2 h-2 bg-green-500 rounded-full"></span>{" "}
-									Conectado
-								</span>
-							)}
-						</p>
+						<CitySelector variant="card" className="min-w-[240px]" />
+						<button
+							type="button"
+							onClick={() => refreshServices()}
+							className="p-3 bg-[#121722] border border-white/10 rounded-xl hover:border-[#E5A93B]/50 transition-colors"
+							aria-label="Atualizar lista"
+						>
+							<RefreshCw
+								className={`w-5 h-5 text-zinc-300 ${loading ? "animate-spin" : ""}`}
+								aria-hidden="true"
+							/>
+						</button>
 					</div>
+				</header>
+
+				<div className="mb-6 rounded-2xl border border-[#2BB673]/25 bg-[#121722] px-4 py-3 text-xs text-zinc-200 flex flex-wrap items-center justify-between gap-2">
+					<span>
+						<strong className="text-[#2BB673]">
+							Rede Oficial {activeCitySummary.nome}/{activeCitySummary.uf}:
+						</strong>{" "}
+						{activeCitySummary.counts.centro_pop ?? 0} Centro POP ·{" "}
+						{activeCitySummary.counts.cras ?? 0} CRAS ·{" "}
+						{activeCitySummary.counts.creas ?? 0} CREAS ·{" "}
+						{activeCitySummary.counts.acolhimento ?? 0} Acolhimento ·{" "}
+						{activeCitySummary.counts.caps} CAPS ·{" "}
+						{activeCitySummary.counts.ubs} UBS · {activeCitySummary.counts.upa}{" "}
+						UPAs · {activeCitySummary.counts.oscs_ipea.toLocaleString("pt-BR")}{" "}
+						OSCs (IPEA)
+					</span>
+					<span className="font-mono text-[10px] text-[#2BB673]">
+						SHA-256: {activeCitySummary.raw_snapshot_sha256.slice(0, 12)}
+					</span>
 				</div>
-				<button
-					type="button"
-					onClick={() => refreshServices()}
-					className="p-3 bg-zinc-900 rounded-full active:bg-zinc-800 transition-colors"
-					aria-label="Atualizar lista"
-				>
-					<RefreshCw
-						className={`w-6 h-6 text-zinc-400 ${loading ? "animate-spin" : ""}`}
-						aria-hidden="true"
-					/>
-				</button>
-			</header>
-			<div className="mb-6 rounded-xl border border-emerald-500/20 bg-emerald-950/20 px-4 py-2.5 text-xs text-emerald-200 flex flex-wrap items-center justify-between gap-2">
-				<span>
-					<strong>
-						Rede Auditada {CAMPINAS_OPEN_DATA_SUMMARY.nome} (IBGE{" "}
-						{CAMPINAS_OPEN_DATA_SUMMARY.codigo_ibge}):
-					</strong>{" "}
-					{CAMPINAS_OPEN_DATA_SUMMARY.counts.caps} CAPS ·{" "}
-					{CAMPINAS_OPEN_DATA_SUMMARY.counts.ubs} UBS ·{" "}
-					{CAMPINAS_OPEN_DATA_SUMMARY.counts.upa} UPAs (CNES/MS) ·{" "}
-					{CAMPINAS_OPEN_DATA_SUMMARY.counts.oscs_ipea.toLocaleString("pt-BR")}{" "}
-					OSCs mapeadas (IPEA)
-				</span>
-				<span className="font-mono text-[10px] text-emerald-400">
-					SHA-256: {CAMPINAS_OPEN_DATA_SUMMARY.raw_snapshot_sha256.slice(0, 12)}
-				</span>
-			</div>
-			<div className="sticky top-20 z-30 -mx-4 px-4 py-4 bg-zinc-950/90 backdrop-blur-md border-b border-zinc-800 mb-6 shadow-xl">
-				{/* [NEW] Search Bar with Voice Input */}
-				<div className="flex gap-2 mb-4">
-					<div className="flex-1 relative">
-						<Search
-							className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-zinc-500"
-							aria-hidden="true"
-						/>
-						<input
-							type="text"
-							placeholder="Buscar serviços..."
-							aria-label="Buscar serviços por nome, endereço ou categoria"
-							value={searchQuery}
-							onChange={(e) => setSearchQuery(e.target.value)}
-							className="w-full bg-zinc-900 border border-zinc-800 rounded-lg pl-10 pr-4 py-3 text-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-yellow-500/50"
+				<div className="sticky top-20 z-30 -mx-4 px-4 py-4 bg-zinc-950/90 backdrop-blur-md border-b border-zinc-800 mb-6 shadow-xl">
+					{/* [NEW] Search Bar with Voice Input */}
+					<div className="flex gap-2 mb-4">
+						<div className="flex-1 relative">
+							<Search
+								className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-zinc-500"
+								aria-hidden="true"
+							/>
+							<input
+								type="text"
+								placeholder="Buscar serviços..."
+								aria-label="Buscar serviços por nome, endereço ou categoria"
+								value={searchQuery}
+								onChange={(e) => setSearchQuery(e.target.value)}
+								className="w-full bg-zinc-900 border border-zinc-800 rounded-lg pl-10 pr-4 py-3 text-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-yellow-500/50"
+							/>
+						</div>
+						<VoiceInput
+							onTranscription={(text) => setSearchQuery(text)}
+							disabled={false}
 						/>
 					</div>
-					<VoiceInput
-						onTranscription={(text) => setSearchQuery(text)}
-						disabled={false}
-					/>
+
+					{/* [NEW] Dynamic Audio Reader */}
+					<AudioReader text={audioDescription} />
 				</div>
 
-				{/* [NEW] Dynamic Audio Reader */}
-				<AudioReader text={audioDescription} />
-			</div>
-
-			{/* Maslow Buttons (Big Targets) */}
-			<div className="grid grid-cols-2 gap-3 mb-8">
-				{categories.map((cat) => (
-					<button
-						type="button"
-						key={cat.id}
-						onClick={() => setActiveCategory(cat.type as ServiceType)}
-						className={`
+				{/* Maslow Buttons (Big Targets) */}
+				<div className="grid grid-cols-2 gap-3 mb-8">
+					{categories.map((cat) => (
+						<button
+							type="button"
+							key={cat.id}
+							onClick={() => setActiveCategory(cat.type as ServiceType)}
+							className={`
 							p-4 rounded-xl flex flex-col items-center justify-center gap-2 transition-all active:scale-95
 							${activeCategory === cat.type ? `${cat.color} text-white ring-4 ring-white/20` : "bg-zinc-900 text-zinc-300 hover:bg-zinc-800"}
 						`}
-					>
-						<div
-							className={`${activeCategory === cat.type ? "text-white" : "text-zinc-500"}`}
 						>
-							{cat.icon}
-						</div>
-						<span className="font-bold text-lg uppercase tracking-wide">
-							{cat.label}
-						</span>
-					</button>
-				))}
-			</div>
-
-			{/* Emergency Banner */}
-			<div className="bg-red-900/40 border border-red-500/30 rounded-xl p-4 mb-8 flex items-center justify-between">
-				<div>
-					<h2 className="text-red-400 font-bold uppercase text-sm">
-						Emergência Médica?
-					</h2>
-					<p className="text-white font-black text-2xl">Ligue 192</p>
-				</div>
-				<a
-					href="tel:192"
-					className="bg-red-600 text-white p-3 rounded-full animate-pulse"
-					aria-label="Ligar para emergência 192"
-				>
-					<Phone className="w-6 h-6" aria-hidden="true" />
-				</a>
-			</div>
-
-			{/* Filter Status */}
-			<div className="flex items-center justify-between mb-4">
-				<h2 className="text-zinc-400 font-medium">
-					{activeCategory === "all"
-						? "Todos os recursos"
-						: `Exibindo: ${categories.find((c) => c.type === activeCategory)?.label || activeCategory}`}
-				</h2>
-				<span className="bg-zinc-900 px-3 py-1 rounded-full text-xs font-mono text-zinc-500">
-					{displayedServices.length} locais
-				</span>
-			</div>
-
-			{/* --- Início do Patch: Resgate da Educação --- */}
-			<div className="mb-8">
-				<div className="flex items-center gap-2 mb-4">
-					<h2 className="text-xl font-bold text-gray-100 flex items-center gap-2">
-						<span className="text-yellow-500">⚡</span> Formação & Autonomia
-					</h2>
-				</div>
-
-				<a href="/educacao" className="block group">
-					<div className="bg-gradient-to-r from-slate-900 to-slate-800 border border-slate-700 rounded-xl p-6 hover:border-yellow-500/50 transition-all shadow-lg">
-						<div className="flex justify-between items-start">
-							<div>
-								<h3 className="text-lg font-bold text-white group-hover:text-yellow-400 transition-colors">
-									De Sobrevivente a Educador
-								</h3>
-								<p className="text-slate-400 text-sm mt-2 leading-relaxed">
-									Conhecimento é a única coisa que não podem levar no 'rapa'.
-									Acesse cursos sobre Direitos Humanos, Redução de Danos e
-									Acesso à Renda.
-								</p>
+							<div
+								className={`${activeCategory === cat.type ? "text-white" : "text-zinc-500"}`}
+							>
+								{cat.icon}
 							</div>
-							<div className="bg-slate-950 p-3 rounded-full group-hover:bg-yellow-500/10 transition-colors">
-								{/* Ícone de Capelo/Graduação ou Livro */}
-								<svg
-									xmlns="http://www.w3.org/2000/svg"
-									width="24"
-									height="24"
-									viewBox="0 0 24 24"
-									fill="none"
-									stroke="currentColor"
-									strokeWidth="2"
-									strokeLinecap="round"
-									strokeLinejoin="round"
-									className="text-yellow-500"
-									aria-labelledby="svg-edu-title"
-								>
-									<title id="svg-edu-title">
-										Ícone de Educação e Autonomia
-									</title>
-									<path d="M22 10v6M2 10l10-5 10 5-10 5z" />
-									<path d="M6 12v5c3 3 9 3 12 0v-5" />
-								</svg>
-							</div>
-						</div>
-						<div className="mt-4 flex items-center text-xs font-medium text-yellow-500 uppercase tracking-wider">
-							Acessar Módulos Gratuitos <span className="ml-2">→</span>
-						</div>
-					</div>
-				</a>
-			</div>
-			{/* --- Fim do Patch --- */}
-
-			{/* List */}
-			<div className="space-y-3">
-				{loading ? (
-					<p className="text-center text-zinc-500 py-10">
-						Carregando mapa de sobrevivência...
-					</p>
-				) : displayedServices.length > 0 ? (
-					displayedServices.map((service) => (
-						<ServiceCard key={service.id} service={service} />
-					))
-				) : (
-					<div className="text-center py-10 opacity-50">
-						<Search
-							className="w-12 h-12 mx-auto mb-4 text-zinc-600"
-							aria-hidden="true"
-						/>
-						<p>Nenhum serviço encontrado nesta categoria.</p>
-						<button
-							type="button"
-							onClick={() => setActiveCategory("all")}
-							className="mt-4 text-yellow-500 underline text-sm"
-						>
-							Ver tudo
+							<span className="font-bold text-lg uppercase tracking-wide">
+								{cat.label}
+							</span>
 						</button>
+					))}
+				</div>
+
+				{/* Emergency Banner */}
+				<div className="bg-red-900/40 border border-red-500/30 rounded-xl p-4 mb-8 flex items-center justify-between">
+					<div>
+						<h2 className="text-red-400 font-bold uppercase text-sm">
+							Emergência Médica?
+						</h2>
+						<p className="text-white font-black text-2xl">Ligue 192</p>
+					</div>
+					<a
+						href="tel:192"
+						className="bg-red-600 text-white p-3 rounded-full animate-pulse"
+						aria-label="Ligar para emergência 192"
+					>
+						<Phone className="w-6 h-6" aria-hidden="true" />
+					</a>
+				</div>
+
+				{/* Filter Status + View Mode Toggle */}
+				<div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+					<div className="flex items-center gap-3">
+						<h2 className="text-zinc-300 font-semibold">
+							{activeCategory === "all"
+								? `Todos os recursos em ${activeCity.nome}`
+								: `${categories.find((c) => c.type === activeCategory)?.label || activeCategory} em ${activeCity.nome}`}
+						</h2>
+						<span className="bg-[#121722] border border-white/10 px-3 py-1 rounded-full text-xs font-mono text-zinc-400">
+							{displayedServices.length} locais
+						</span>
+					</div>
+					<div className="flex items-center gap-2">
+						<div className="inline-flex rounded-xl bg-[#121722] border border-white/10 p-1">
+							<button
+								type="button"
+								onClick={() => setViewMode("list")}
+								className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+									viewMode === "list"
+										? "bg-[#E5A93B] text-[#0B0E14]"
+										: "text-zinc-400 hover:text-white"
+								}`}
+							>
+								<List className="w-3.5 h-3.5" aria-hidden="true" /> Lista
+							</button>
+							<button
+								type="button"
+								onClick={() => setViewMode("map")}
+								className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+									viewMode === "map"
+										? "bg-[#E5A93B] text-[#0B0E14]"
+										: "text-zinc-400 hover:text-white"
+								}`}
+							>
+								<MapIcon className="w-3.5 h-3.5" aria-hidden="true" /> Mapa (
+								{mapResources.length})
+							</button>
+						</div>
+						<Link
+							href="/sugerir"
+							className="text-xs font-semibold text-[#E5A93B] hover:underline px-2 py-1"
+						>
+							+ Sugerir correção
+						</Link>
+					</div>
+				</div>
+
+				{viewMode === "map" && (
+					<div className="mb-8 rounded-2xl overflow-hidden border border-white/15 h-[460px] bg-[#121722] relative">
+						<MapCore
+							userPosition={null}
+							cityCenter={activeCity.coords_centro}
+							resources={mapResources}
+						/>
 					</div>
 				)}
-			</div>
 
-			{/* Mapa do Site / Navegação Completa */}
-			<div className="mt-16 pt-8 border-t border-zinc-800">
-				<h2 className="text-2xl font-black text-blue-500 uppercase tracking-tighter mb-6">
-					Navegação do Site
-				</h2>
-				<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-					<a
-						href="/"
-						className="block bg-zinc-900/50 border border-zinc-800 p-4 rounded-xl hover:bg-zinc-800 transition-colors group"
-					>
-						<h3 className="text-white font-bold group-hover:text-blue-400">
-							🏠 Início
-						</h3>
-						<p className="text-slate-300 text-xs mt-1">
-							Página inicial e apresentação do projeto
-						</p>
+				{/* --- Início do Patch: Resgate da Educação --- */}
+				<div className="mb-8">
+					<div className="flex items-center gap-2 mb-4">
+						<h2 className="text-xl font-bold text-gray-100 flex items-center gap-2">
+							<span className="text-yellow-500">⚡</span> Formação & Autonomia
+						</h2>
+					</div>
+
+					<a href="/educacao" className="block group">
+						<div className="bg-gradient-to-r from-slate-900 to-slate-800 border border-slate-700 rounded-xl p-6 hover:border-yellow-500/50 transition-all shadow-lg">
+							<div className="flex justify-between items-start">
+								<div>
+									<h3 className="text-lg font-bold text-white group-hover:text-yellow-400 transition-colors">
+										De Sobrevivente a Educador
+									</h3>
+									<p className="text-slate-400 text-sm mt-2 leading-relaxed">
+										Conhecimento é a única coisa que não podem levar no 'rapa'.
+										Acesse cursos sobre Direitos Humanos, Redução de Danos e
+										Acesso à Renda.
+									</p>
+								</div>
+								<div className="bg-slate-950 p-3 rounded-full group-hover:bg-yellow-500/10 transition-colors">
+									{/* Ícone de Capelo/Graduação ou Livro */}
+									<svg
+										xmlns="http://www.w3.org/2000/svg"
+										width="24"
+										height="24"
+										viewBox="0 0 24 24"
+										fill="none"
+										stroke="currentColor"
+										strokeWidth="2"
+										strokeLinecap="round"
+										strokeLinejoin="round"
+										className="text-yellow-500"
+										aria-labelledby="svg-edu-title"
+									>
+										<title id="svg-edu-title">
+											Ícone de Educação e Autonomia
+										</title>
+										<path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+										<path d="M6 12v5c3 3 9 3 12 0v-5" />
+									</svg>
+								</div>
+							</div>
+							<div className="mt-4 flex items-center text-xs font-medium text-yellow-500 uppercase tracking-wider">
+								Acessar Módulos Gratuitos <span className="ml-2">→</span>
+							</div>
+						</div>
 					</a>
-					<a
-						href="/jogar"
-						className="block bg-zinc-900/50 border border-zinc-800 p-4 rounded-xl hover:bg-zinc-800 transition-colors group"
-					>
-						<h3 className="text-white font-bold group-hover:text-blue-400">
-							🎮 Simulador
-						</h3>
-						<p className="text-slate-300 text-xs mt-1">
-							Jogue o simulador de sobrevivência
+				</div>
+				{/* --- Fim do Patch --- */}
+
+				{/* List */}
+				<div className="space-y-3">
+					{loading ? (
+						<p className="text-center text-zinc-400 py-10">
+							Carregando rede de {activeCity.nome}...
 						</p>
-					</a>
-					<a
-						href="/impacto"
-						className="block bg-zinc-900/50 border border-zinc-800 p-4 rounded-xl hover:bg-zinc-800 transition-colors group"
-					>
-						<h3 className="text-white font-bold group-hover:text-blue-400">
-							📊 Dados de Impacto
-						</h3>
-						<p className="text-slate-300 text-xs mt-1">
-							Dashboard de dados abertos e telemetria
-						</p>
-					</a>
-					<a
-						href="/sobre"
-						className="block bg-zinc-900/50 border border-zinc-800 p-4 rounded-xl hover:bg-zinc-800 transition-colors group"
-					>
-						<h3 className="text-white font-bold group-hover:text-blue-400">
-							ℹ️ Sobre
-						</h3>
-						<p className="text-slate-300 text-xs mt-1">
-							Conceito, equipe e metodologia
-						</p>
-					</a>
-					<a
-						href="/apoie"
-						className="block bg-blue-900/10 border border-blue-500/30 p-4 rounded-xl hover:bg-blue-900/20 transition-colors group"
-					>
-						<h3 className="text-blue-400 font-bold group-hover:text-blue-300">
-							🤝 Apoie
-						</h3>
-						<p className="text-slate-300 text-xs mt-1">
-							Saiba como contribuir com a causa
-						</p>
-					</a>
+					) : displayedServices.length > 0 ? (
+						displayedServices.map((service) => (
+							<ServiceCard
+								key={service.id}
+								service={service}
+								cityContextLabel={`${activeCity.nome} - ${activeCity.uf}`}
+							/>
+						))
+					) : (
+						<div className="text-center py-10 opacity-50">
+							<Search
+								className="w-12 h-12 mx-auto mb-4 text-zinc-600"
+								aria-hidden="true"
+							/>
+							<p>Nenhum serviço encontrado nesta categoria.</p>
+							<button
+								type="button"
+								onClick={() => setActiveCategory("all")}
+								className="mt-4 text-yellow-500 underline text-sm"
+							>
+								Ver tudo
+							</button>
+						</div>
+					)}
+				</div>
+
+				{/* Mapa do Site / Navegação Completa */}
+				<div className="mt-16 pt-8 border-t border-zinc-800">
+					<h2 className="text-2xl font-black text-blue-500 uppercase tracking-tighter mb-6">
+						Navegação do Site
+					</h2>
+					<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+						<a
+							href="/"
+							className="block bg-zinc-900/50 border border-zinc-800 p-4 rounded-xl hover:bg-zinc-800 transition-colors group"
+						>
+							<h3 className="text-white font-bold group-hover:text-blue-400">
+								🏠 Início
+							</h3>
+							<p className="text-slate-300 text-xs mt-1">
+								Página inicial e apresentação do projeto
+							</p>
+						</a>
+						<a
+							href="/jogar"
+							className="block bg-zinc-900/50 border border-zinc-800 p-4 rounded-xl hover:bg-zinc-800 transition-colors group"
+						>
+							<h3 className="text-white font-bold group-hover:text-blue-400">
+								🎮 Simulador
+							</h3>
+							<p className="text-slate-300 text-xs mt-1">
+								Jogue o simulador de sobrevivência
+							</p>
+						</a>
+						<a
+							href="/impacto"
+							className="block bg-zinc-900/50 border border-zinc-800 p-4 rounded-xl hover:bg-zinc-800 transition-colors group"
+						>
+							<h3 className="text-white font-bold group-hover:text-blue-400">
+								📊 Dados de Impacto
+							</h3>
+							<p className="text-slate-300 text-xs mt-1">
+								Dashboard de dados abertos e telemetria
+							</p>
+						</a>
+						<a
+							href="/sobre"
+							className="block bg-zinc-900/50 border border-zinc-800 p-4 rounded-xl hover:bg-zinc-800 transition-colors group"
+						>
+							<h3 className="text-white font-bold group-hover:text-blue-400">
+								ℹ️ Sobre
+							</h3>
+							<p className="text-slate-300 text-xs mt-1">
+								Conceito, equipe e metodologia
+							</p>
+						</a>
+						<a
+							href="/apoie"
+							className="block bg-blue-900/10 border border-blue-500/30 p-4 rounded-xl hover:bg-blue-900/20 transition-colors group"
+						>
+							<h3 className="text-blue-400 font-bold group-hover:text-blue-300">
+								🤝 Apoie
+							</h3>
+							<p className="text-slate-300 text-xs mt-1">
+								Saiba como contribuir com a causa
+							</p>
+						</a>
+					</div>
 				</div>
 			</div>
 		</div>

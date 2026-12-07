@@ -226,7 +226,9 @@ Obrigado por jogar Caminhos.`,
 			className="relative w-full h-[100dvh] bg-slate-900 overflow-hidden"
 			aria-label="Ambiente de Jogo"
 		>
-			<h1 className="sr-only">Caminhos Campinas - Jornada de Sobrevivência</h1>
+			<h1 className="sr-only">
+				Caminhos Brasil — Jornada de Sobrevivência e Rede Territorial
+			</h1>
 
 			{/* World Container - applies degradation only to the game world, not UI overlays */}
 			<div className={`absolute inset-0 z-0 ${degradationClasses}`}>

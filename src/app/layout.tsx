@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import Clarity from "@/components/analytics/Clarity";
 import "leaflet/dist/leaflet.css";
@@ -21,13 +21,19 @@ import { GameEffectsLayer } from "@/features/ui/GameEffectsLayer";
 import { SurvivalModeProvider } from "@/features/ui/SurvivalModeContext";
 import { SITE_NAME, SITE_URL } from "@/lib/siteConfig";
 
-const geistSans = Geist({
-	variable: "--font-geist-sans",
+const jakartaDisplay = Plus_Jakarta_Sans({
+	variable: "--font-display",
+	subsets: ["latin"],
+	weight: ["500", "600", "700", "800"],
+});
+
+const interSans = Inter({
+	variable: "--font-sans",
 	subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-	variable: "--font-geist-mono",
+const jetbrainsMono = JetBrains_Mono({
+	variable: "--font-mono",
 	subsets: ["latin"],
 });
 
@@ -38,8 +44,12 @@ export const metadata: Metadata = {
 		template: "%s | Caminhos Brasil",
 	},
 	description:
-		"Tecnologia cívica, serious game, guia da rede socioassistencial e escola aberta sobre população em situação de rua no Brasil — piloto Campinas/SP.",
+		"Tecnologia cívica, serious game, guia da rede socioassistencial por município e escola aberta sobre população em situação de rua no Brasil.",
 	manifest: "/manifest.webmanifest",
+	icons: {
+		icon: "/icon.svg",
+		apple: "/apple-touch-icon.png",
+	},
 	alternates: {
 		canonical: "/",
 	},
@@ -50,7 +60,7 @@ export const metadata: Metadata = {
 		siteName: SITE_NAME,
 		title: SITE_NAME,
 		description:
-			"Serious game, guia de rede pública, dados abertos auditáveis e formação gratuita sobre população em situação de rua.",
+			"Serious game, mapa real da rede SUAS/SUS por cidade, dados abertos auditáveis e formação gratuita sobre população em situação de rua.",
 		images: [
 			{
 				url: "/social-share.png",
@@ -64,13 +74,13 @@ export const metadata: Metadata = {
 		card: "summary_large_image",
 		title: SITE_NAME,
 		description:
-			"Tecnologia cívica, serious game, guia de rede e escola aberta — Piloto Campinas/SP.",
+			"Tecnologia cívica, serious game, guia municipal SUAS/SUS e escola aberta no Brasil.",
 		images: ["/social-share.png"],
 	},
 };
 
 export const viewport: Viewport = {
-	themeColor: "#020617",
+	themeColor: "#0B0E14",
 	width: "device-width",
 	initialScale: 1,
 };
@@ -83,7 +93,7 @@ export default function RootLayout({
 	return (
 		<html lang="pt-BR" suppressHydrationWarning>
 			<body
-				className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+				className={`${jakartaDisplay.variable} ${interSans.variable} ${jetbrainsMono.variable} font-sans antialiased`}
 				suppressHydrationWarning
 			>
 				<Providers>

@@ -12,7 +12,9 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { CitySelector } from "@/components/ui/CitySelector";
 import { useGameContext } from "@/contexts/GameContext";
+import { useServices } from "@/contexts/ServicesContext";
 import {
 	CENSUS_REALITY,
 	COBERTURA_ACOLHIMENTO_PCT,
@@ -21,7 +23,7 @@ import {
 	POPULACAO_CENSO_2024,
 	VAGAS_ACOLHIMENTO,
 } from "@/data/census-reality";
-import { CAMPINAS_OPEN_DATA_SUMMARY } from "@/data/cities";
+import { DEFAULT_CITY_IBGE } from "@/data/cities";
 import { HiddenDataToggle } from "@/features/dashboard/HiddenDataToggle";
 import { ImpactInfographics } from "@/features/dashboard/ImpactInfographics";
 import { ODSExplainer } from "@/features/dashboard/ODSExplainer";
@@ -32,6 +34,8 @@ import {
 
 export default function ImpactPage() {
 	const { socialThermometer } = useGameContext();
+	const { activeCity, activeCitySummary } = useServices();
+	const isCampinas = activeCity.codigo_ibge === DEFAULT_CITY_IBGE;
 	const [data, setData] = useState<SimAgent[]>([]);
 
 	useEffect(() => {
@@ -89,34 +93,115 @@ export default function ImpactPage() {
 				/>
 				<div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/95 to-black" />
 			</div>
-			<div className="relative z-10">
-				<header className="mb-12">
-					<div className="space-y-4">
-						<h1 className="text-5xl font-black uppercase tracking-tighter text-white">
-							Painel de Inteligência Social
-						</h1>
-						<p className="text-slate-400 text-xl max-w-2xl leading-relaxed">
-							O "Abismo de Números": Contrastando a realidade das ruas com os
-							indicadores oficiais de Campinas através da tecnologia cívica.
-						</p>
+			<div className="relative z-10 max-w-7xl mx-auto">
+				<header className="mb-12 space-y-6">
+					<div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+						<div className="space-y-3">
+							<span className="text-xs font-mono uppercase tracking-[0.2em] text-[#E5A93B]">
+								Inteligência Territorial • {activeCity.nome}/{activeCity.uf}
+							</span>
+							<h1 className="text-4xl sm:text-5xl font-black uppercase tracking-tighter text-white">
+								Painel de Inteligência Social
+							</h1>
+							<p className="text-slate-300 text-lg max-w-2xl leading-relaxed">
+								O "Abismo de Números": contrastando a realidade das ruas com os
+								indicadores públicos de{" "}
+								<strong className="text-white">
+									{activeCity.nome}/{activeCity.uf}
+								</strong>{" "}
+								(IBGE {activeCity.codigo_ibge}).
+							</p>
+						</div>
+						<CitySelector variant="card" className="md:w-80" />
 					</div>
-					{/* ALERTA DE EMERGÊNCIA */}
-					<div className="mb-12 bg-red-950/50 border-2 border-red-500 p-6 rounded-2xl flex items-center gap-6 animate-pulse">
-						<div className="bg-red-500 p-4 rounded-full shadow-lg shadow-red-500/50">
+
+					{/* Painel resumido de dados abertos da cidade ativa */}
+					<div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3">
+						<div className="bg-[#121722] border border-white/10 rounded-xl p-4">
+							<p className="text-[11px] font-mono text-zinc-400">
+								População IBGE
+							</p>
+							<p className="text-xl font-black text-white mt-1">
+								{activeCitySummary.population_general_2022?.toLocaleString(
+									"pt-BR",
+								) ?? "—"}
+							</p>
+						</div>
+						<div className="bg-[#121722] border border-white/10 rounded-xl p-4">
+							<p className="text-[11px] font-mono text-zinc-400">Centros POP</p>
+							<p className="text-xl font-black text-[#E5A93B] mt-1">
+								{activeCitySummary.counts.centro_pop ?? 0}
+							</p>
+						</div>
+						<div className="bg-[#121722] border border-white/10 rounded-xl p-4">
+							<p className="text-[11px] font-mono text-zinc-400">
+								CRAS + CREAS
+							</p>
+							<p className="text-xl font-black text-sky-400 mt-1">
+								{(activeCitySummary.counts.cras ?? 0) +
+									(activeCitySummary.counts.creas ?? 0)}
+							</p>
+						</div>
+						<div className="bg-[#121722] border border-white/10 rounded-xl p-4">
+							<p className="text-[11px] font-mono text-zinc-400">
+								Acolhimento Adulto
+							</p>
+							<p className="text-xl font-black text-indigo-300 mt-1">
+								{activeCitySummary.counts.acolhimento ?? 0}
+							</p>
+						</div>
+						<div className="bg-[#121722] border border-white/10 rounded-xl p-4">
+							<p className="text-[11px] font-mono text-zinc-400">
+								CAPS / UBS / UPA
+							</p>
+							<p className="text-xl font-black text-[#2BB673] mt-1">
+								{activeCitySummary.counts.caps} / {activeCitySummary.counts.ubs}{" "}
+								/ {activeCitySummary.counts.upa}
+							</p>
+						</div>
+						<div className="bg-[#121722] border border-white/10 rounded-xl p-4">
+							<p className="text-[11px] font-mono text-zinc-400">OSCs (IPEA)</p>
+							<p className="text-xl font-black text-emerald-300 mt-1">
+								{activeCitySummary.counts.oscs_ipea.toLocaleString("pt-BR")}
+							</p>
+						</div>
+					</div>
+
+					{/* ALERTA DE EMERGÊNCIA / REFERÊNCIA PILOTO */}
+					<div className="mb-4 bg-red-950/40 border border-red-500/40 p-6 rounded-2xl flex items-center gap-6">
+						<div className="bg-red-500/90 p-3.5 rounded-full shrink-0">
 							<AlertTriangle
-								className="w-8 h-8 text-white"
+								className="w-7 h-7 text-white"
 								aria-label="Alerta de emergência"
 							/>
 						</div>
 						<div>
-							<h2 className="text-2xl font-black uppercase tracking-tighter text-white">
-								Estado de Emergência Habitacional
+							<h2 className="text-xl sm:text-2xl font-black uppercase tracking-tighter text-white">
+								{isCampinas
+									? "Estado de Emergência Habitacional — Campinas"
+									: `Rede Mapeada em ${activeCity.nome} + Referência Censo Piloto (Campinas)`}
 							</h2>
-							<p className="text-red-200">
-								Campinas possui um déficit real de{" "}
-								<strong>{DEFICIT_ACOLHIMENTO} vagas</strong> de acolhimento (
-								{POPULACAO_CENSO_2024} pessoas para {VAGAS_ACOLHIMENTO} vagas).
-								A invisibilidade é uma falha deliberada do sistema.
+							<p className="text-red-200 text-sm sm:text-base mt-1">
+								{isCampinas ? (
+									<>
+										Campinas possui um déficit estimado de{" "}
+										<strong>{DEFICIT_ACOLHIMENTO} vagas</strong> de acolhimento
+										({POPULACAO_CENSO_2024} pessoas no Censo FEAC 2024 para{" "}
+										{VAGAS_ACOLHIMENTO} vagas).
+									</>
+								) : (
+									<>
+										Para{" "}
+										<strong>
+											{activeCity.nome}/{activeCity.uf}
+										</strong>
+										, a rede pública (SUAS 2024 + CNES + IPEA) já está auditada
+										acima; o censo municipal exclusivo de população em situação
+										de rua está <em>em mapeamento local</em>. Os gráficos
+										comparativos abaixo mantêm o piloto Campinas (FEAC 2024:{" "}
+										{POPULACAO_CENSO_2024} pessoas) como linha de base.
+									</>
+								)}
 							</p>
 						</div>
 					</div>
@@ -539,7 +624,7 @@ export default function ImpactPage() {
 								Análise de Cobertura ODS 2030
 							</h2>
 							<p className="text-slate-300 max-w-xl">
-								Acesse o relatório completo de como o Caminhos Campinas endereça
+								Acesse o relatório completo de como o Caminhos Brasil endereça
 								cada uma das metas globais da ONU para a população de rua.
 							</p>
 						</div>
@@ -568,57 +653,64 @@ export default function ImpactPage() {
 									id="dados-abertos-auditados-titulo"
 									className="text-2xl font-black text-white mt-1"
 								>
-									Dados Abertos Auditados — {CAMPINAS_OPEN_DATA_SUMMARY.nome}/
-									{CAMPINAS_OPEN_DATA_SUMMARY.uf} (IBGE{" "}
-									{CAMPINAS_OPEN_DATA_SUMMARY.codigo_ibge})
+									Dados Abertos Auditados — {activeCitySummary.nome}/
+									{activeCitySummary.uf} (IBGE {activeCitySummary.codigo_ibge})
 								</h3>
 							</div>
 							<span className="text-xs font-mono text-slate-400">
-								Snapshot: {CAMPINAS_OPEN_DATA_SUMMARY.generated_at.slice(0, 10)}{" "}
-								• SHA-256:{" "}
-								{CAMPINAS_OPEN_DATA_SUMMARY.raw_snapshot_sha256.slice(0, 12)}
+								Snapshot: {activeCitySummary.generated_at.slice(0, 10)} •
+								SHA-256: {activeCitySummary.raw_snapshot_sha256.slice(0, 12)}
 							</span>
 						</div>
 
-						<div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+						<div className="grid grid-cols-2 md:grid-cols-6 gap-4">
 							<div className="bg-slate-950 border border-slate-800 rounded-xl p-4">
 								<p className="text-xs text-slate-400">População IBGE 2022</p>
 								<p className="text-2xl font-black text-white mt-1">
-									{CAMPINAS_OPEN_DATA_SUMMARY.population_general_2022?.toLocaleString(
+									{activeCitySummary.population_general_2022?.toLocaleString(
 										"pt-BR",
 									) ?? "—"}
 								</p>
 							</div>
 							<div className="bg-slate-950 border border-slate-800 rounded-xl p-4">
+								<p className="text-xs text-slate-400">
+									SUAS (POP+CRAS+CREAS+Ac.)
+								</p>
+								<p className="text-2xl font-black text-amber-400 mt-1">
+									{(activeCitySummary.counts.centro_pop ?? 0) +
+										(activeCitySummary.counts.cras ?? 0) +
+										(activeCitySummary.counts.creas ?? 0) +
+										(activeCitySummary.counts.acolhimento ?? 0)}
+								</p>
+							</div>
+							<div className="bg-slate-950 border border-slate-800 rounded-xl p-4">
 								<p className="text-xs text-slate-400">CAPS (CNES/SUS)</p>
 								<p className="text-2xl font-black text-purple-400 mt-1">
-									{CAMPINAS_OPEN_DATA_SUMMARY.counts.caps}
+									{activeCitySummary.counts.caps}
 								</p>
 							</div>
 							<div className="bg-slate-950 border border-slate-800 rounded-xl p-4">
 								<p className="text-xs text-slate-400">UBS (CNES/SUS)</p>
 								<p className="text-2xl font-black text-blue-400 mt-1">
-									{CAMPINAS_OPEN_DATA_SUMMARY.counts.ubs}
+									{activeCitySummary.counts.ubs}
 								</p>
 							</div>
 							<div className="bg-slate-950 border border-slate-800 rounded-xl p-4">
 								<p className="text-xs text-slate-400">UPAs (CNES/SUS)</p>
 								<p className="text-2xl font-black text-red-400 mt-1">
-									{CAMPINAS_OPEN_DATA_SUMMARY.counts.upa}
+									{activeCitySummary.counts.upa}
 								</p>
 							</div>
 							<div className="bg-slate-950 border border-slate-800 rounded-xl p-4">
 								<p className="text-xs text-slate-400">OSCs Mapeadas (IPEA)</p>
 								<p className="text-2xl font-black text-emerald-400 mt-1">
-									{CAMPINAS_OPEN_DATA_SUMMARY.counts.oscs_ipea.toLocaleString(
-										"pt-BR",
-									)}
+									{activeCitySummary.counts.oscs_ipea.toLocaleString("pt-BR")}
 								</p>
 							</div>
 						</div>
 
 						<div className="flex flex-wrap gap-3 text-xs">
-							{Object.entries(CAMPINAS_OPEN_DATA_SUMMARY.sources_status).map(
+							{Object.entries(activeCitySummary.sources_status).map(
 								([sourceKey, info]) => (
 									<a
 										key={sourceKey}

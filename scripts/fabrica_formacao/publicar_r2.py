@@ -26,6 +26,7 @@ HERE = Path(__file__).resolve().parent
 PROJECT_ROOT = HERE.parent.parent
 DEFAULT_MEDIA_DIR = PROJECT_ROOT / "public" / "formacao-midias"
 DEFAULT_GAME_VIDEOS_DIR = PROJECT_ROOT / "public" / "videos" / "percalcos"
+DEFAULT_CITIES_DIR = PROJECT_ROOT / "public" / "data" / "cities"
 RCLONE_BIN = Path.home() / "bin" / "rclone"
 DEFAULT_KEYCHAIN_SERVICE = "cloudflare-r2-caminhos"
 MAX_UNOPTIMIZED_MP4_BYTES = 20 * 1024 * 1024  # 20 MiB
@@ -93,6 +94,7 @@ def build_rclone_cmd(
 	rclone_bin: Path = RCLONE_BIN,
 	dry_run: bool = False,
 	remote_subdir: str = "formacao-midias",
+	cache_control: str = "public, max-age=31536000, immutable",
 ) -> list[str]:
 	cmd = [
 		str(rclone_bin),
@@ -100,7 +102,7 @@ def build_rclone_cmd(
 		str(local_dir),
 		f"{remote_target.rstrip('/')}/{remote_subdir.strip('/')}",
 		"--header-upload",
-		"Cache-Control: public, max-age=31536000, immutable",
+		f"Cache-Control: {cache_control}",
 		"--progress",
 	]
 	if dry_run:
@@ -113,6 +115,7 @@ def inspect_setup(
 	game_videos_dir: Path,
 	remote_target: str,
 	*,
+	cities_dir: Path = DEFAULT_CITIES_DIR,
 	rclone_bin: Path = RCLONE_BIN,
 	keychain_service: str = DEFAULT_KEYCHAIN_SERVICE,
 	lookup_fn: Callable[[str, str], str | None] = _lookup_secret_tool,
@@ -137,6 +140,11 @@ def inspect_setup(
 		if game_videos_dir.exists()
 		else []
 	)
+	city_packages = (
+		sorted(p.name for p in cities_dir.glob("*.json"))
+		if cities_dir.exists()
+		else []
+	)
 	return {
 		"rclone_exists": rclone_bin.exists(),
 		"rclone_bin": str(rclone_bin),
@@ -146,6 +154,7 @@ def inspect_setup(
 		"remote_ready": (remote_name in remotes) or keychain_ready,
 		"formacao_modules_ready": formacao_modules,
 		"game_videos_ready": game_videos,
+		"city_packages_ready": city_packages,
 	}
 
 
@@ -167,6 +176,21 @@ def main() -> int:
 		"--include-game-videos",
 		action="store_true",
 		help="Inclui envio de micro-vídeos do jogo para <remote>/videos/percalcos",
+	)
+	parser.add_argument(
+		"--cities-dir",
+		default=str(DEFAULT_CITIES_DIR),
+		help="Diretório de pacotes municipais JSON (padrão: public/data/cities)",
+	)
+	parser.add_argument(
+		"--include-cities",
+		action="store_true",
+		help="Inclui envio dos pacotes municipais JSON para <remote>/cities",
+	)
+	parser.add_argument(
+		"--cities-only",
+		action="store_true",
+		help="Envia apenas os pacotes municipais JSON para <remote>/cities",
 	)
 	parser.add_argument(
 		"--remote",
@@ -192,43 +216,66 @@ def main() -> int:
 
 	local_dir = Path(args.dir)
 	game_videos_dir = Path(args.game_videos_dir)
+	cities_dir = Path(args.cities_dir)
 
 	if args.check_setup:
-		report = inspect_setup(local_dir, game_videos_dir, args.remote)
+		report = inspect_setup(
+			local_dir,
+			game_videos_dir,
+			args.remote,
+			cities_dir=cities_dir,
+		)
 		print(json.dumps(report, ensure_ascii=False, indent=2))
 		return 0
 
-	if not local_dir.exists():
-		raise SystemExit(f"Diretório não encontrado: {local_dir}")
+	commands: list[list[str]] = []
+	large_mp4s: list[Path] = []
 
-	large_mp4s = [
-		p
-		for p in sorted(local_dir.rglob("*.mp4"))
-		if p.stat().st_size > MAX_UNOPTIMIZED_MP4_BYTES
-	]
-	if large_mp4s and not args.allow_large and not args.dry_run:
-		names = ", ".join(
-			f"{p.name} ({p.stat().st_size // (1024 * 1024)} MiB)" for p in large_mp4s
-		)
-		raise SystemExit(
-			f"MP4 acima de 20 MiB detectado ({names}). Otimize antes com otimizar_midias.py ou use --allow-large."
-		)
+	if not args.cities_only:
+		if not local_dir.exists():
+			raise SystemExit(f"Diretório não encontrado: {local_dir}")
 
-	commands: list[list[str]] = [
-		build_rclone_cmd(
-			local_dir,
-			args.remote,
-			dry_run=args.dry_run,
-			remote_subdir="formacao-midias",
-		)
-	]
-	if args.include_game_videos and game_videos_dir.exists():
+		large_mp4s = [
+			p
+			for p in sorted(local_dir.rglob("*.mp4"))
+			if p.stat().st_size > MAX_UNOPTIMIZED_MP4_BYTES
+		]
+		if large_mp4s and not args.allow_large and not args.dry_run:
+			names = ", ".join(
+				f"{p.name} ({p.stat().st_size // (1024 * 1024)} MiB)" for p in large_mp4s
+			)
+			raise SystemExit(
+				f"MP4 acima de 20 MiB detectado ({names}). Otimize antes com otimizar_midias.py ou use --allow-large."
+			)
+
 		commands.append(
 			build_rclone_cmd(
-				game_videos_dir,
+				local_dir,
 				args.remote,
 				dry_run=args.dry_run,
-				remote_subdir="videos/percalcos",
+				remote_subdir="formacao-midias",
+			)
+		)
+		if args.include_game_videos and game_videos_dir.exists():
+			commands.append(
+				build_rclone_cmd(
+					game_videos_dir,
+					args.remote,
+					dry_run=args.dry_run,
+					remote_subdir="videos/percalcos",
+				)
+			)
+
+	if args.include_cities or args.cities_only:
+		if not cities_dir.exists():
+			raise SystemExit(f"Diretório de cidades não encontrado: {cities_dir}")
+		commands.append(
+			build_rclone_cmd(
+				cities_dir,
+				args.remote,
+				dry_run=args.dry_run,
+				remote_subdir="cities",
+				cache_control="public, max-age=86400",
 			)
 		)
 

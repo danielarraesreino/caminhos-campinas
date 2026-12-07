@@ -6,12 +6,12 @@ export default function manifest(): MetadataRoute.Manifest {
 		name: SITE_NAME,
 		short_name: SITE_SHORT_NAME,
 		description:
-			"Plataforma cívica nacional com serious game, guia da rede socioassistencial, dados abertos auditáveis e escola aberta — Piloto Campinas/SP.",
+			"Plataforma cívica nacional com serious game, guia da rede socioassistencial por município, dados abertos auditáveis e escola aberta.",
 		start_url: "/",
 		display: "standalone",
 		orientation: "portrait",
-		background_color: "#020617", // Slate 950
-		theme_color: "#020617", // Slate 950
+		background_color: "#0B0E14",
+		theme_color: "#0B0E14",
 		icons: [
 			{
 				src: "/icon-192.png",

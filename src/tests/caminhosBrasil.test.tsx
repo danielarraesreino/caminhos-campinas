@@ -86,7 +86,7 @@ describe("Caminhos Brasil — Cobertura de Consolidação", () => {
 		const campinas = getCityByIbge("3509502");
 		expect(campinas).toBeDefined();
 		expect(campinas?.nome).toBe("Campinas");
-		expect(campinas?.population_pop_rua.official).toBe(1557);
+		expect(campinas?.population_pop_rua?.official).toBe(1557);
 		expect(campinas?.official_sources.length).toBeGreaterThanOrEqual(3);
 	});
 

@@ -113,13 +113,21 @@ function isPublicService(name: string): boolean {
 	);
 }
 
-function MapController({ center }: { center: [number, number] }) {
+function MapController({
+	center,
+	zoom = 13,
+}: {
+	center: [number, number];
+	zoom?: number;
+}) {
 	const map = useMap();
+	const lat = center[0];
+	const lng = center[1];
 	useEffect(() => {
-		if (center) {
-			map.flyTo(center, 15);
+		if (lat != null && lng != null) {
+			map.flyTo([lat, lng], zoom);
 		}
-	}, [center, map]);
+	}, [lat, lng, zoom, map]);
 	return null;
 }
 
@@ -133,6 +141,7 @@ interface DenialPoint {
 
 interface MapCoreProps {
 	userPosition: [number, number] | null;
+	cityCenter?: [number, number];
 	resources: {
 		id: string | number;
 		name: string;
@@ -150,20 +159,22 @@ interface MapCoreProps {
 
 const MapCore = memo(function MapCore({
 	userPosition,
+	cityCenter,
 	resources,
 	denialPoints = [],
 	showDenials = false,
 	onTravel,
 	onResourceInteract,
 }: MapCoreProps) {
-	// Default to Campinas center if no user position
-	const defaultPosition: [number, number] = [-22.90556, -47.06083];
-	const initialPosition = userPosition || defaultPosition;
+	const fallbackCenter: [number, number] = cityCenter || [-22.90556, -47.06083];
+	const initialPosition = userPosition || fallbackCenter;
+	const targetCenter = cityCenter || initialPosition;
+	const targetZoom = userPosition && !cityCenter ? 15 : 13;
 
 	return (
 		<MapContainer
-			center={initialPosition}
-			zoom={13}
+			center={targetCenter}
+			zoom={targetZoom}
 			scrollWheelZoom={true}
 			className="h-full w-full z-0"
 		>
@@ -172,7 +183,7 @@ const MapCore = memo(function MapCore({
 				url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
 			/>
 
-			<MapController center={initialPosition} />
+			<MapController center={targetCenter} zoom={targetZoom} />
 
 			{/* Denial Heatmap Layer (Círculos com cores ODS) */}
 			{showDenials &&

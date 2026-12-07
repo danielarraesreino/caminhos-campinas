@@ -3,9 +3,9 @@ export const SITE_URL =
 
 export const SITE_HOST = "www.caminhos-cps.social";
 
-export const SITE_NAME = "Caminhos Brasil — Piloto Campinas";
+export const SITE_NAME = "Caminhos Brasil";
 
-export const SITE_SHORT_NAME = "Caminhos";
+export const SITE_SHORT_NAME = "Caminhos Brasil";
 
 export const PROJECT_AUTHOR = "Daniel Arraes Reino";
 

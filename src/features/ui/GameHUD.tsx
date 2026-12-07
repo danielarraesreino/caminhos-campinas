@@ -21,6 +21,7 @@ import {
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { CitySelector } from "@/components/ui/CitySelector";
 import { useGameContext } from "@/contexts/GameContext";
 import { useNarration } from "@/contexts/NarrationContext";
 import { useAudioSystem } from "@/hooks/useAudioSystem";
@@ -183,8 +184,9 @@ export function GameHUD({
 					</div>
 				)}
 
-				{/* RIGHT: RESOURCES & TIME */}
-				<div className="flex items-center gap-3 font-mono">
+				{/* RIGHT: CITY, RESOURCES & TIME */}
+				<div className="flex items-center gap-2 sm:gap-3 font-mono">
+					<CitySelector variant="compact" className="hidden md:block" />
 					<div
 						data-testid="hud-time"
 						className="flex items-center gap-1.5 bg-slate-900/50 px-2 py-1 rounded-md border border-slate-800"

@@ -1,13 +1,14 @@
-const CACHE_NAME = "caminhos-brasil-v7";
+const CACHE_NAME = "caminhos-brasil-v8";
 const AUDIO_CACHE = "caminhos-audio-v4";
 
 const ASSETS_TO_CACHE = [
 	"/",
 	"/manifest.webmanifest",
-	"/logo-cropped.png",
+	"/brand/caminhos-brasil-mark.svg",
 	"/icon-192.png",
 	"/icon-512.png",
 	"/data/services-campinas.json",
+	"/data/cities/3509502.json",
 ];
 
 // Audio files que serão pré-cacheados (adicione conforme necessário)
@@ -127,6 +128,34 @@ self.addEventListener("fetch", (event) => {
 								statusText: "Service Unavailable",
 							}),
 					);
+			}),
+		);
+		return;
+	}
+
+	// Pacotes municipais R2 ou locais: Cache-First / Stale-While-Revalidate mesmo cross-origin (r2.dev)
+	if (/(\/cities\/|\/data\/cities\/)[0-9]{7}\.json$/i.test(url.pathname)) {
+		event.respondWith(
+			caches.match(event.request).then((cachedResponse) => {
+				const networkFetch = fetch(event.request)
+					.then((networkResponse) => {
+						if (networkResponse && networkResponse.status === 200) {
+							const copy = networkResponse.clone();
+							caches.open(CACHE_NAME).then((cache) => {
+								cache.put(event.request, copy);
+							});
+						}
+						return networkResponse;
+					})
+					.catch(
+						() =>
+							cachedResponse ||
+							new Response(null, {
+								status: 503,
+								statusText: "Service Unavailable",
+							}),
+					);
+				return cachedResponse || networkFetch;
 			}),
 		);
 		return;

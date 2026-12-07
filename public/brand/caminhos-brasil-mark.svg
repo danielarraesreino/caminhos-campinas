@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Caminhos Brasil">
+  <title>Caminhos Brasil</title>
+  <!-- Malha cartográfica sutil -->
+  <path d="M10 46H54" stroke="#9BA3B0" stroke-opacity="0.24" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M16 14V52" stroke="#9BA3B0" stroke-opacity="0.2" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- Encruzilhada urbana em Marfim -->
+  <path d="M16 50C16 37 22 31 32 31" stroke="#F5F3EE" stroke-width="5.2" stroke-linecap="round"/>
+  <path d="M11 31H29" stroke="#F5F3EE" stroke-opacity="0.52" stroke-width="3.6" stroke-linecap="round"/>
+  <!-- Caminho principal para o acolhimento (Âmbar Ocre) -->
+  <path d="M32 31C41 31 46 26 46 18" stroke="#E5A93B" stroke-width="5.2" stroke-linecap="round"/>
+  <!-- Ramificação cívica secundária (Esmeralda) -->
+  <path d="M31 31C35 35 39 40 44 46" stroke="#2BB673" stroke-opacity="0.85" stroke-width="3.6" stroke-linecap="round"/>
+  <!-- Farol / Ponto de apoio territorial -->
+  <circle cx="46" cy="17" r="7.5" fill="#E5A93B" fill-opacity="0.18"/>
+  <circle cx="46" cy="17" r="4.6" fill="#2BB673" stroke="#F5F3EE" stroke-width="1.6"/>
+  <!-- Nó central de encontro -->
+  <circle cx="31" cy="31" r="3" fill="#0B0E14" stroke="#F5F3EE" stroke-width="1.8"/>
+</svg>
