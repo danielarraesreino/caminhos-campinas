@@ -5,17 +5,85 @@
       "statusMidia": "disponivel",
       "files": [
         {
+          "filename": "flashcards_mod07.json",
+          "size_bytes": 30618,
+          "sha256": "d24321bf89fe2ac467cffcc0787a0e9e524cab132e0fffae1c10b2d4ea19d443",
+          "valid": false
+        },
+        {
           "filename": "infografico_mod07.png",
           "size_bytes": 4922497,
           "sha256": "996950c5cf275dd166d9fe3e49cff429636d51dd80976366c331353421de87b3",
           "valid": true
+        },
+        {
+          "filename": "mapa_mental_mod07.json",
+          "size_bytes": 3784,
+          "sha256": "0ef789d6150ad6c86a029e5a0ce91e892eb90bea44c37fb5815b5df790d0c0f7",
+          "valid": false
+        },
+        {
+          "filename": "podcast.m4a",
+          "size_bytes": 9194953,
+          "sha256": "325be018b92c3c10d9258959ebaa83644dd123fdbed2225ede4f9464229b4045",
+          "ffprobe_checked": true,
+          "valid": true,
+          "duration_seconds": 1461.86,
+          "codecs": [
+            "aac"
+          ]
+        },
+        {
+          "filename": "quiz_mod07.json",
+          "size_bytes": 18458,
+          "sha256": "79b853e33aef3f8f0d9b2a17fa068ab595034118611af5a569dc2df3e9af2093",
+          "valid": false
+        },
+        {
+          "filename": "slides_mod07.pdf",
+          "size_bytes": 3633398,
+          "sha256": "43f8f75eb8f4a4315ddda0e9c6387714c480dd89a764a18936dcb4293ad3bfb0",
+          "valid": true
+        },
+        {
+          "filename": "video_mod07.mp4",
+          "size_bytes": 8589582,
+          "sha256": "4487e8d085c4856b343ac41a74c294aa74cdccc257412555cb370445d9091182",
+          "ffprobe_checked": true,
+          "valid": true,
+          "duration_seconds": 503.83,
+          "codecs": [
+            "h264",
+            "aac"
+          ]
         }
       ],
-      "infograficoUrl": "/formacao-midias/abordagem-vinculo-escuta/infografico_mod07.png"
+      "infograficoUrl": "/formacao-midias/abordagem-vinculo-escuta/infografico_mod07.png",
+      "audioUrl": "/formacao-midias/abordagem-vinculo-escuta/podcast.m4a",
+      "slidesUrl": "/formacao-midias/abordagem-vinculo-escuta/slides_mod07.pdf",
+      "videoUrl": "/formacao-midias/abordagem-vinculo-escuta/video_mod07.mp4"
     },
     "estigma-direitos-interseccionalidade": {
       "statusMidia": "disponivel",
       "files": [
+        {
+          "filename": "flashcards_mod06.json",
+          "size_bytes": 21774,
+          "sha256": "df426802a36f02e8b4f0289ef69a36d5f5d092d186a8a1247d6441e43168dcbb",
+          "valid": false
+        },
+        {
+          "filename": "infografico_mod06.png",
+          "size_bytes": 5092387,
+          "sha256": "627e1f00c802e9180d259f47e31e9398a2b30f955b06654f5ec52977bf71623b",
+          "valid": true
+        },
+        {
+          "filename": "mapa_mental_mod06.json",
+          "size_bytes": 2207,
+          "sha256": "050ee158c67d45c29d1bdf90e3fefcbceda347d227c39bd23f733769351a3d17",
+          "valid": false
+        },
         {
           "filename": "podcast.m4a",
           "size_bytes": 8605965,
@@ -26,9 +94,36 @@
           "codecs": [
             "aac"
           ]
+        },
+        {
+          "filename": "quiz_mod06.json",
+          "size_bytes": 17110,
+          "sha256": "633ef4efce0d099cedcbaddce8601bf3095845532cca137a72e4b31b060f81e1",
+          "valid": false
+        },
+        {
+          "filename": "slides_mod06.pdf",
+          "size_bytes": 2376471,
+          "sha256": "143630654798ada0d21e2838fa34fd5569bb27f932b47ef29eb15926423f4147",
+          "valid": true
+        },
+        {
+          "filename": "video_mod06.mp4",
+          "size_bytes": 8206407,
+          "sha256": "f0e1a268353e0b972eb526fb56ce572a3896df18deda2d4ec66d489542827c37",
+          "ffprobe_checked": true,
+          "valid": true,
+          "duration_seconds": 486.75,
+          "codecs": [
+            "h264",
+            "aac"
+          ]
         }
       ],
-      "audioUrl": "/formacao-midias/estigma-direitos-interseccionalidade/podcast.m4a"
+      "infograficoUrl": "/formacao-midias/estigma-direitos-interseccionalidade/infografico_mod06.png",
+      "audioUrl": "/formacao-midias/estigma-direitos-interseccionalidade/podcast.m4a",
+      "slidesUrl": "/formacao-midias/estigma-direitos-interseccionalidade/slides_mod06.pdf",
+      "videoUrl": "/formacao-midias/estigma-direitos-interseccionalidade/video_mod06.mp4"
     },
     "o-estar-na-rua": {
       "statusMidia": "disponivel",
@@ -93,8 +188,66 @@
       "videoUrl": "/formacao-midias/o-estar-na-rua/video_mod01.mp4"
     },
     "plano-autonomia-e-jogo": {
-      "statusMidia": "em_producao",
-      "files": []
+      "statusMidia": "disponivel",
+      "files": [
+        {
+          "filename": "flashcards_mod08.json",
+          "size_bytes": 27271,
+          "sha256": "6bcc71a7ae0bb5a45da78bebd4e0667e22c99c883f86e12cd7aafaf24695af20",
+          "valid": false
+        },
+        {
+          "filename": "infografico_mod08.png",
+          "size_bytes": 3509489,
+          "sha256": "565cfd8d85d6223f81a58f1b15d152af7feb9615cbdfa809f5e53fcc1b7cfb62",
+          "valid": true
+        },
+        {
+          "filename": "mapa_mental_mod08.json",
+          "size_bytes": 2767,
+          "sha256": "72183f927ef8237a0ff4f436a397ba33759e790bc85803629443647cba0ebe9b",
+          "valid": false
+        },
+        {
+          "filename": "podcast.m4a",
+          "size_bytes": 6560456,
+          "sha256": "f90bd20bb891c9ee28c4d138e109f2605629d702938031bdf1c62db7ca00dc1d",
+          "ffprobe_checked": true,
+          "valid": true,
+          "duration_seconds": 1043.57,
+          "codecs": [
+            "aac"
+          ]
+        },
+        {
+          "filename": "quiz_mod08.json",
+          "size_bytes": 17245,
+          "sha256": "21dfc9d90d8418ec6c457d1fc2a9cb92b4586f9bbb853f041aafdc2387169abf",
+          "valid": false
+        },
+        {
+          "filename": "slides_mod08.pdf",
+          "size_bytes": 2521151,
+          "sha256": "93f1264b39967db7398862cb7c401026ece3460cdd285011bf969a07b7d2d879",
+          "valid": true
+        },
+        {
+          "filename": "video_mod08.mp4",
+          "size_bytes": 6083782,
+          "sha256": "f6e8277563afcddc3e7fd5ad1ffb09161b5c56782d8c3a128eb7c242a04118d8",
+          "ffprobe_checked": true,
+          "valid": true,
+          "duration_seconds": 358.17,
+          "codecs": [
+            "h264",
+            "aac"
+          ]
+        }
+      ],
+      "infograficoUrl": "/formacao-midias/plano-autonomia-e-jogo/infografico_mod08.png",
+      "audioUrl": "/formacao-midias/plano-autonomia-e-jogo/podcast.m4a",
+      "slidesUrl": "/formacao-midias/plano-autonomia-e-jogo/slides_mod08.pdf",
+      "videoUrl": "/formacao-midias/plano-autonomia-e-jogo/video_mod08.mp4"
     },
     "politicas-publicas-suas-sus": {
       "statusMidia": "disponivel",
@@ -195,10 +348,30 @@
           "size_bytes": 18256,
           "sha256": "14bc5dba72c03ebf5d9d6f534ab6dab542b62552d2ce202a703c054781ccc052",
           "valid": false
+        },
+        {
+          "filename": "slides_mod05.pdf",
+          "size_bytes": 2091609,
+          "sha256": "8ad84b0fe2703f21f4e9e578b0a32de3ba0d4bb8bda00c1206ee2383c96ec7fb",
+          "valid": true
+        },
+        {
+          "filename": "video_mod05.mp4",
+          "size_bytes": 6660169,
+          "sha256": "0ad0b57a1254ddd59e6f62cdb9087713dadc5cafa7fd269b82ebbc464732c15e",
+          "ffprobe_checked": true,
+          "valid": true,
+          "duration_seconds": 391.67,
+          "codecs": [
+            "h264",
+            "aac"
+          ]
         }
       ],
       "infograficoUrl": "/formacao-midias/reducao-de-danos-na-pratica/infografico_mod05.png",
-      "audioUrl": "/formacao-midias/reducao-de-danos-na-pratica/podcast.m4a"
+      "audioUrl": "/formacao-midias/reducao-de-danos-na-pratica/podcast.m4a",
+      "slidesUrl": "/formacao-midias/reducao-de-danos-na-pratica/slides_mod05.pdf",
+      "videoUrl": "/formacao-midias/reducao-de-danos-na-pratica/video_mod05.mp4"
     },
     "retrato-real-brasil": {
       "statusMidia": "disponivel",

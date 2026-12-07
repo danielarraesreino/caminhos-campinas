@@ -4,124 +4,238 @@
   "notebook_id": "2798c297-2fa5-48d9-9dc8-8e47f0cbde7a",
   "notebook_title": "Caminhos Brasil - Modulo 08 - Plano de Autonomia CadUnico e Jogo",
   "profile": "saidaepicurista",
-  "executed_at": "2026-12-06T18:29:41.754556+00:00",
+  "executed_at": "2026-12-07T18:13:32.082447+00:00",
   "sources_added": [
     {
       "title": "Documentação Gratuita (Lei 13.484), CadÚnico MDS sem Endereço Fixo e BPC/LOAS",
       "type": "file",
-      "source_id": "ede2ebe1-b7dd-4755-846e-433a986b020e",
+      "filename": "lei_13484_cadunico_mds_bpc_loas.md",
+      "skipped_already_ready": true,
       "ok": true,
-      "wait_ok": true,
-      "output": "{\n  \"source\": {\n    \"id\": \"ede2ebe1-b7dd-4755-846e-433a986b020e\",\n    \"title\": \"Documentação Gratuita (Lei 13.484), CadÚnico MDS sem Endereço Fixo e BPC/LOAS\",\n    \"type\": \"unknown\",\n    \"url\": null\n  }\n}",
-      "wait_output": "{\n  \"source_id\": \"ede2ebe1-b7dd-4755-846e-433a986b020e\",\n  \"title\": \"Documentação Gratuita (Lei 13.484), CadÚnico MDS sem Endereço Fixo e BPC/LOAS\",\n  \"status\": \"ready\",\n  \"status_code\": 2\n}"
+      "wait_ok": true
     },
     {
       "title": "Decreto Federal nº 7.053/2009 — Política Nacional Pop Rua (Câmara / Senado)",
       "type": "file",
-      "source_id": "aaa27d29-d516-4942-b51d-99edd4737af7",
+      "filename": "decreto_7053_2009_camara_senado.md",
+      "skipped_already_ready": true,
       "ok": true,
-      "wait_ok": true,
-      "output": "{\n  \"source\": {\n    \"id\": \"aaa27d29-d516-4942-b51d-99edd4737af7\",\n    \"title\": \"Decreto Federal nº 7.053/2009 — Política Nacional Pop Rua (Câmara / Senado)\",\n    \"type\": \"unknown\",\n    \"url\": null\n  }\n}",
-      "wait_output": "{\n  \"source_id\": \"aaa27d29-d516-4942-b51d-99edd4737af7\",\n  \"title\": \"decreto_7053_2009_camara_senado.md\",\n  \"status\": \"ready\",\n  \"status_code\": 2\n}"
+      "wait_ok": true
     },
     {
       "title": "Roteiro Autoral Caminhos Brasil — Módulo 08 (Autonomia, CadÚnico e Jogo)",
       "type": "file",
-      "source_id": "51380b75-933a-4631-b8cf-700358723159",
+      "filename": "roteiro_autoral_mod08.md",
+      "skipped_already_ready": true,
       "ok": true,
-      "wait_ok": true,
-      "output": "{\n  \"source\": {\n    \"id\": \"51380b75-933a-4631-b8cf-700358723159\",\n    \"title\": \"Roteiro Autoral Caminhos Brasil — Módulo 08 (Autonomia, CadÚnico e Jogo)\",\n    \"type\": \"unknown\",\n    \"url\": null\n  }\n}",
-      "wait_output": "{\n  \"source_id\": \"51380b75-933a-4631-b8cf-700358723159\",\n  \"title\": \"roteiro_autoral_mod08.md\",\n  \"status\": \"ready\",\n  \"status_code\": 2\n}"
+      "wait_ok": true
     }
   ],
   "artifacts": {
     "audio": {
-      "ok": false,
-      "artifact_id": null,
-      "output": "{\n  \"error\": true,\n  \"code\": \"RATE_LIMITED\",\n  \"message\": \"Error: Rate limited.\",\n  \"recovery_action\": \"none\",\n  \"commit_state\": \"rejected\",\n  \"operation\": \"artifacts.generate\"\n}"
+      "ok": true,
+      "artifact_id": "5131d0ca-96cf-4d66-b8eb-2b8321b69425",
+      "output": "{\n  \"task_id\": \"5131d0ca-96cf-4d66-b8eb-2b8321b69425\",\n  \"status\": \"pending\"\n}"
     },
     "video": {
-      "ok": false,
-      "artifact_id": null,
-      "output": "{\n  \"error\": true,\n  \"code\": \"RATE_LIMITED\",\n  \"message\": \"Error: Rate limited.\",\n  \"recovery_action\": \"none\",\n  \"commit_state\": \"rejected\",\n  \"operation\": \"artifacts.generate\"\n}"
+      "ok": true,
+      "artifact_id": "2c8ac925-97f6-45d5-8272-e7841a5b22a9",
+      "output": "{\n  \"task_id\": \"2c8ac925-97f6-45d5-8272-e7841a5b22a9\",\n  \"status\": \"pending\"\n}"
     },
     "slide-deck": {
-      "ok": false,
-      "artifact_id": null,
-      "output": "{\n  \"error\": true,\n  \"code\": \"RATE_LIMITED\",\n  \"message\": \"Error: Rate limited.\",\n  \"recovery_action\": \"none\",\n  \"commit_state\": \"rejected\",\n  \"operation\": \"artifacts.generate\"\n}"
+      "ok": true,
+      "artifact_id": "3f8385bd-4c36-42aa-84d1-4d3f22f5dc65",
+      "output": "{\n  \"task_id\": \"3f8385bd-4c36-42aa-84d1-4d3f22f5dc65\",\n  \"status\": \"pending\"\n}"
     },
     "infographic": {
-      "ok": false,
-      "artifact_id": null,
-      "output": "{\n  \"error\": true,\n  \"code\": \"RATE_LIMITED\",\n  \"message\": \"Error: Rate limited.\",\n  \"recovery_action\": \"none\",\n  \"commit_state\": \"rejected\",\n  \"operation\": \"artifacts.generate\"\n}"
+      "ok": true,
+      "artifact_id": "f76015a5-6ce3-4cc4-a8b1-f10c93cdb569",
+      "output": "{\n  \"task_id\": \"f76015a5-6ce3-4cc4-a8b1-f10c93cdb569\",\n  \"status\": \"pending\"\n}"
     },
     "mind-map": {
-      "ok": false,
+      "ok": true,
       "artifact_id": null,
-      "output": "{\n  \"error\": true,\n  \"code\": \"RATE_LIMITED\",\n  \"message\": \"Error: Rate limited.\",\n  \"recovery_action\": \"none\",\n  \"commit_state\": \"rejected\",\n  \"operation\": \"create_artifact\"\n}"
+      "output": "{\n  \"mind_map\": {\n    \"name\": \"Módulo 8: Autonomia, CadÚnico e Benefícios\",\n    \"children\": [\n      {\n        \"name\": \"Reconstrução Documental Gratuita\",\n        \"children\": [\n          {\n            \"name\": \"Certidão Civil\",\n            \"children\": [\n              {\n                \"name\": \"Gratuidade: Lei nº 13.484/2017 e normas do CNJ\"\n              },\n              {\n                \"name\": \"2ª via de Nascimento ou Casamento\"\n              },\n              {\n                \"name\": \"Encaminhamento via SUAS (Centro POP, CRAS, CREAS) ou Defensoria Pública\"\n              }\n            ]\n          },\n          {\n            \"name\": \"Documentos Subsequentes\",\n            \"children\": [\n              {\n                \"name\": \"CPF: Receita Federal e unidades conveniadas (Banco do Brasil e Correios)\"\n              },\n              {\n                \"name\": \"RG: Isenção social estadual\"\n              },\n              {\n                \"name\": \"CTPS Digital: Carteira de Trabalho Digital\"\n              }\n            ]\n          }\n        ]\n      },\n      {\n        \"name\": \"CadÚnico sem Endereço Fixo\",\n        \"children\": [\n          {\n            \"name\": \"Diretrizes e Inscrição\",\n            \"children\": [\n              {\n                \"name\": \"Endereço institucional do Centro POP ou unidade do SUAS\"\n              },\n              {\n                \"name\": \"Proibição de impedir cadastro por falta de comprovante de residência\"\n              },\n              {\n                \"name\": \"Amparo do Decreto nº 7.053/2009 e manuais do MDS\"\n              }\n            ]\n          },\n          {\n            \"name\": \"Benefícios Destravados\",\n            \"children\": [\n              {\n                \"name\": \"Bolsa Família: Transferência de renda condicionada\"\n              },\n              {\n                \"name\": \"BPC/LOAS: Idosos 65+ ou pessoas com deficiência de baixa renda via INSS/MDS\"\n              },\n              {\n                \"name\": \"Tarifa Social e programas habitacionais\"\n              }\n            ]\n          }\n        ]\n      },\n      {\n        \"name\": \"Laboratório Pedagógico no Serious Game\",\n        \"children\": [\n          {\n            \"name\": \"Simulador Caminhos Brasil\",\n            \"children\": [\n              {\n                \"name\": \"Dinâmica prática de 72 horas em Campinas\"\n              },\n              {\n                \"name\": \"Análise de gargalos institucionais e rede real (/recursos)\"\n              },\n              {\n                \"name\": \"Geração do Dossiê de Impacto e ODS\"\n              }\n            ]\n          },\n          {\n            \"name\": \"Certificação e Transparência\",\n            \"children\": [\n              {\n                \"name\": \"Declaração gratuita com código verificador\"\n              },\n              {\n                \"name\": \"Curso Livre Aberto de educação cívica (Lei nº 9.394/1996)\"\n              }\n            ]\n          }\n        ]\n      }\n    ]\n  },\n  \"note_id\": \"c439a1fc-27b0-4962-b146-053d56a7976a\",\n  \"kind\": \"interactive\"\n}"
     },
     "flashcards": {
-      "ok": false,
-      "artifact_id": null,
-      "output": "{\n  \"error\": true,\n  \"code\": \"RATE_LIMITED\",\n  \"message\": \"Error: Rate limited.\",\n  \"recovery_action\": \"none\",\n  \"commit_state\": \"rejected\",\n  \"operation\": \"artifacts.generate\"\n}"
+      "ok": true,
+      "artifact_id": "1f55802f-2f0d-4835-bbf6-d8757041447e",
+      "output": "{\n  \"task_id\": \"1f55802f-2f0d-4835-bbf6-d8757041447e\",\n  \"status\": \"pending\"\n}"
     },
     "quiz": {
-      "ok": false,
-      "artifact_id": null,
-      "output": "{\n  \"error\": true,\n  \"code\": \"RATE_LIMITED\",\n  \"message\": \"Error: Rate limited.\",\n  \"recovery_action\": \"none\",\n  \"commit_state\": \"rejected\",\n  \"operation\": \"artifacts.generate\"\n}"
+      "ok": true,
+      "artifact_id": "0471fb59-0637-4930-a5f6-04e20a2180cd",
+      "output": "{\n  \"task_id\": \"0471fb59-0637-4930-a5f6-04e20a2180cd\",\n  \"status\": \"pending\"\n}"
     }
   },
+  "rate_limited": false,
   "download_summary": {
-    "waited": [],
+    "waited": [
+      {
+        "artifact_id": "2c8ac925-97f6-45d5-8272-e7841a5b22a9",
+        "ok": true,
+        "output": "{\n  \"artifact_id\": \"2c8ac925-97f6-45d5-8272-e7841a5b22a9\",\n  \"status\": \"completed\",\n  \"url\": \"https://lh3.googleusercontent.com/notebooklm/ABzcPv1Uly616d-5YNupg19-KCNolf9ztz-mSLupB0fofJ9Ld4doQ-T-Up_aQn7GctNCRH6jBlgzvMYDufkqqbF-gAroBnyywlSeyeDUZz9B0XHFhmGUwe4rXMRZqHRpeR8s3bggBiUwIQrKRroedGJP00AFNgi_dQ=m22-dv\",\n  \"error\": null\n}"
+      },
+      {
+        "artifact_id": "0471fb59-0637-4930-a5f6-04e20a2180cd",
+        "ok": true,
+        "output": "{\n  \"artifact_id\": \"0471fb59-0637-4930-a5f6-04e20a2180cd\",\n  \"status\": \"completed\",\n  \"url\": null,\n  \"error\": null\n}"
+      },
+      {
+        "artifact_id": "3f8385bd-4c36-42aa-84d1-4d3f22f5dc65",
+        "ok": true,
+        "output": "{\n  \"artifact_id\": \"3f8385bd-4c36-42aa-84d1-4d3f22f5dc65\",\n  \"status\": \"completed\",\n  \"url\": \"https://contribution.usercontent.google.com/download?c=Cgpub3RlYm9va2xtEkYSD2FydGlmYWN0c19tZWRpYRozCiQyZGU2MDBjOS04NzY1LTQwMjMtOGQzZS1mYWU4MDFhNDZmMTASCxIHEMTU5qL1EBgB&filename=Plano_de_Autonomia.pdf&opi=96797242\",\n  \"error\": null\n}"
+      },
+      {
+        "artifact_id": "1f55802f-2f0d-4835-bbf6-d8757041447e",
+        "ok": true,
+        "output": "{\n  \"artifact_id\": \"1f55802f-2f0d-4835-bbf6-d8757041447e\",\n  \"status\": \"completed\",\n  \"url\": null,\n  \"error\": null\n}"
+      },
+      {
+        "artifact_id": "f76015a5-6ce3-4cc4-a8b1-f10c93cdb569",
+        "ok": true,
+        "output": "{\n  \"artifact_id\": \"f76015a5-6ce3-4cc4-a8b1-f10c93cdb569\",\n  \"status\": \"completed\",\n  \"url\": \"https://lh3.googleusercontent.com/notebooklm/ABzcPv3Vi8xvsRqaXB-jjp2DgjRCARyztdCBYk05C0Et4GBtq9OEZgYrU_Ynk-neSkymdLfu67IR0esNArmYnYTN7BImP-oCw1z1Tp-xe5OevswwPAXM4CjIn_gmTHHvTtxh7Se2wT-6uvoDvDa0j_2j7FuOZLrQT_s=w2752-d-h1536-mp2\",\n  \"error\": null\n}"
+      },
+      {
+        "artifact_id": "5131d0ca-96cf-4d66-b8eb-2b8321b69425",
+        "ok": true,
+        "output": "{\n  \"artifact_id\": \"5131d0ca-96cf-4d66-b8eb-2b8321b69425\",\n  \"status\": \"completed\",\n  \"url\": \"https://lh3.googleusercontent.com/notebooklm/ABzcPv3hMIRb7_3GJMPN_0WveXejOCi6-hFuhD1SVkStw2YKhutSSMwZynD-lRneP_opZVS9OylM7hTX275_Z_ywhT-d95gPcvuLg_EJlm1t6ep6zzqtEpVkwb3b3ulefOLOmKmYe8s0rWl6ZdKnONb7U3vI5KsCjfU=dv-mp2\",\n  \"error\": null\n}"
+      }
+    ],
     "downloads": {
       "audio": {
-        "ok": false,
-        "path": null,
-        "output": "{\n  \"error\": \"No completed audio artifacts found\",\n  \"suggestion\": \"Generate one with: notebooklm generate audio\"\n}"
+        "ok": true,
+        "path": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/plano-autonomia-e-jogo/podcast.m4a",
+        "output": "{\n  \"operation\": \"download_single\",\n  \"artifact\": {\n    \"id\": \"5131d0ca-96cf-4d66-b8eb-2b8321b69425\",\n    \"title\": \"Hackeando a burocracia das ruas\",\n    \"selection_reason\": \"only artifact\"\n  },\n  \"output_path\": \"/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/plano-autonomia-e-jogo/podcast.m4a\",\n  \"status\": \"downloaded\"\n}"
       },
       "video": {
-        "ok": false,
-        "path": null,
-        "output": "{\n  \"error\": \"No completed video artifacts found\",\n  \"suggestion\": \"Generate one with: notebooklm generate video\"\n}"
+        "ok": true,
+        "path": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/plano-autonomia-e-jogo/video_mod08.mp4",
+        "output": "{\n  \"operation\": \"download_single\",\n  \"artifact\": {\n    \"id\": \"2c8ac925-97f6-45d5-8272-e7841a5b22a9\",\n    \"title\": \"Roteiro de Autonomia\",\n    \"selection_reason\": \"only artifact\"\n  },\n  \"output_path\": \"/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/plano-autonomia-e-jogo/video_mod08.mp4\",\n  \"status\": \"downloaded\"\n}"
       },
       "slide-deck": {
-        "ok": false,
-        "path": null,
-        "output": "{\n  \"error\": \"No completed slide-deck artifacts found\",\n  \"suggestion\": \"Generate one with: notebooklm generate slide-deck\"\n}"
+        "ok": true,
+        "path": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/plano-autonomia-e-jogo/slides_mod08.pdf",
+        "output": "{\n  \"operation\": \"download_single\",\n  \"artifact\": {\n    \"id\": \"3f8385bd-4c36-42aa-84d1-4d3f22f5dc65\",\n    \"title\": \"Plano de Autonomia\",\n    \"selection_reason\": \"only artifact\"\n  },\n  \"output_path\": \"/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/plano-autonomia-e-jogo/slides_mod08.pdf\",\n  \"status\": \"downloaded\"\n}"
       },
       "infographic": {
-        "ok": false,
-        "path": null,
-        "output": "{\n  \"error\": \"No completed infographic artifacts found\",\n  \"suggestion\": \"Generate one with: notebooklm generate infographic\"\n}"
+        "ok": true,
+        "path": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/plano-autonomia-e-jogo/infografico_mod08.png",
+        "output": "{\n  \"operation\": \"download_single\",\n  \"artifact\": {\n    \"id\": \"f76015a5-6ce3-4cc4-a8b1-f10c93cdb569\",\n    \"title\": \"Reconstrução da Cidadania Documental\",\n    \"selection_reason\": \"only artifact\"\n  },\n  \"output_path\": \"/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/plano-autonomia-e-jogo/infografico_mod08.png\",\n  \"status\": \"downloaded\"\n}"
       },
       "mind-map": {
-        "ok": false,
-        "path": null,
-        "output": "{\n  \"error\": \"No completed mind-map artifacts found\",\n  \"suggestion\": \"Generate one with: notebooklm generate mind-map\"\n}"
+        "ok": true,
+        "path": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/plano-autonomia-e-jogo/mapa_mental_mod08.json",
+        "output": "{\n  \"operation\": \"download_single\",\n  \"artifact\": {\n    \"id\": \"c439a1fc-27b0-4962-b146-053d56a7976a\",\n    \"title\": \"Citizenship Simulator\",\n    \"selection_reason\": \"only artifact\"\n  },\n  \"output_path\": \"/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/plano-autonomia-e-jogo/mapa_mental_mod08.json\",\n  \"status\": \"downloaded\"\n}"
       },
       "flashcards": {
-        "ok": false,
-        "path": null,
-        "output": "{\n  \"error\": \"No completed flashcards artifacts found\",\n  \"suggestion\": \"Generate one with: notebooklm generate flashcards\"\n}"
+        "ok": true,
+        "path": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/plano-autonomia-e-jogo/flashcards_mod08.json",
+        "output": "{\n  \"operation\": \"download_single\",\n  \"artifact\": {\n    \"id\": \"1f55802f-2f0d-4835-bbf6-d8757041447e\",\n    \"title\": \"Direitos Sociais Flashcards\",\n    \"selection_reason\": \"only artifact\"\n  },\n  \"output_path\": \"/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/plano-autonomia-e-jogo/flashcards_mod08.json\",\n  \"status\": \"downloaded\"\n}"
       },
       "quiz": {
-        "ok": false,
-        "path": null,
-        "output": "{\n  \"error\": \"No completed quiz artifacts found\",\n  \"suggestion\": \"Generate one with: notebooklm generate quiz\"\n}"
+        "ok": true,
+        "path": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/plano-autonomia-e-jogo/quiz_mod08.json",
+        "output": "{\n  \"operation\": \"download_single\",\n  \"artifact\": {\n    \"id\": \"0471fb59-0637-4930-a5f6-04e20a2180cd\",\n    \"title\": \"Assistência Social Quiz\",\n    \"selection_reason\": \"only artifact\"\n  },\n  \"output_path\": \"/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/plano-autonomia-e-jogo/quiz_mod08.json\",\n  \"status\": \"downloaded\"\n}"
       }
     },
     "logo_cleanup": {
       "skipped": false,
       "media_dir": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/plano-autonomia-e-jogo",
-      "processed": []
+      "processed": [
+        {
+          "path": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/plano-autonomia-e-jogo/video_mod08.mp4",
+          "kind": "video",
+          "width": 1280,
+          "height": 720,
+          "codec": "h264",
+          "box": [
+            1139,
+            688,
+            135,
+            25
+          ],
+          "ok": true
+        },
+        {
+          "path": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/plano-autonomia-e-jogo/infografico_mod08.png",
+          "kind": "image",
+          "preset": "infographic",
+          "mode": "RGBA",
+          "width": 2752,
+          "height": 1536,
+          "box": [
+            2454,
+            1471,
+            2746,
+            1532
+          ],
+          "ok": true
+        },
+        {
+          "path": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/plano-autonomia-e-jogo/slides_mod08.pdf",
+          "kind": "pdf",
+          "pages": 15,
+          "dpi": 72,
+          "box": [
+            1254,
+            741,
+            1370,
+            761
+          ],
+          "ok": true
+        }
+      ]
     },
     "media_optimization": {
       "skipped": false,
       "media_dir": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/plano-autonomia-e-jogo",
-      "processed": []
+      "processed": [
+        {
+          "ok": true,
+          "kind": "video",
+          "src": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/plano-autonomia-e-jogo/video_mod08.mp4",
+          "dest": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/plano-autonomia-e-jogo/video_mod08.mp4",
+          "size_before": 12308823,
+          "size_after": 6083782,
+          "reduction_pct": 50.57,
+          "kept_original": false,
+          "duration": 358.166667,
+          "width": 1280,
+          "height": 720,
+          "bit_rate": 135887
+        },
+        {
+          "ok": true,
+          "kind": "audio",
+          "src": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/plano-autonomia-e-jogo/podcast.m4a",
+          "dest": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/plano-autonomia-e-jogo/podcast.m4a",
+          "size_before": 12728792,
+          "size_after": 6560456,
+          "reduction_pct": 48.46,
+          "kept_original": false,
+          "duration": 1043.573991,
+          "bit_rate": 50292
+        },
+        {
+          "ok": true,
+          "kind": "pdf",
+          "src": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/plano-autonomia-e-jogo/slides_mod08.pdf",
+          "dest": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/plano-autonomia-e-jogo/slides_mod08.pdf",
+          "size_before": 3537452,
+          "size_after": 2521151,
+          "reduction_pct": 28.73,
+          "kept_original": false,
+          "pages": 15,
+          "dpi": 72,
+          "quality": 82
+        }
+      ]
     },
     "media_manifest": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/scripts/fabrica_formacao/midias_manifest.json",
-    "copied_videos": []
+    "copied_videos": [
+      "/home/dan/Área de trabalho/OUTPUTS_VIDEOS_CENTRAL/caminhos_brasil/mod08_plano_autonomia_e_jogo/video_mod08.mp4"
+    ]
   },
   "next_steps": [
     "Baixar e auditar quando prontos: python3 scripts/fabrica_formacao/rodar_modulo_piloto.py --manifest scripts/fabrica_formacao/mod08_plano_autonomia_e_jogo/sources_manifest.json --download-only 2798c297-2fa5-48d9-9dc8-8e47f0cbde7a",

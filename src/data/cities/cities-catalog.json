@@ -1,7 +1,7 @@
 {
 	"schema_version": "2.2",
 	"wave": "wave2",
-	"generated_at": "2026-12-07T15:31:15.097899+00:00",
+	"generated_at": "2026-12-07T17:28:17.480897+00:00",
 	"total_cities": 229,
 	"total_ufs": 27,
 	"total_services": 9453,
@@ -42,7 +42,15 @@
 			"pib_pc": 80741,
 			"prefeito": "DÁRIO SAADI",
 			"partido": "REPUBLICANOS",
-			"camara": 33
+			"camara": 33,
+			"pop_rua": 3094,
+			"pop_rua_fam": 3080,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS",
+			"pop_rua_local": 1557,
+			"pop_rua_local_ano": 2024,
+			"pop_rua_local_fonte": "FEAC 2024",
+			"pop_rua_ong": 3000
 		},
 		{
 			"ibge": "3550308",
@@ -79,7 +87,11 @@
 			"pib_pc": 93156,
 			"prefeito": "RICARDO NUNES",
 			"partido": "MDB",
-			"camara": 55
+			"camara": 55,
+			"pop_rua": 106036,
+			"pop_rua_fam": 101649,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3304557",
@@ -116,7 +128,11 @@
 			"pib_pc": 67372,
 			"prefeito": "EDUARDO PAES",
 			"partido": "PSD",
-			"camara": 51
+			"camara": 51,
+			"pop_rua": 26816,
+			"pop_rua_fam": 26681,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "5300108",
@@ -150,7 +166,11 @@
 			"gen": "2026-12-07",
 			"idhm": 0.824,
 			"gini": 0.63,
-			"pib_pc": 129790
+			"pib_pc": 129790,
+			"pop_rua": 10297,
+			"pop_rua_fam": 9866,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "2304400",
@@ -187,7 +207,11 @@
 			"pib_pc": 35797,
 			"prefeito": "EVANDRO LEITÃO",
 			"partido": "PT",
-			"camara": 43
+			"camara": 43,
+			"pop_rua": 13503,
+			"pop_rua_fam": 13192,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "2927408",
@@ -224,7 +248,11 @@
 			"pib_pc": 31724,
 			"prefeito": "BRUNO REIS",
 			"partido": "UNIÃO",
-			"camara": 43
+			"camara": 43,
+			"pop_rua": 11080,
+			"pop_rua_fam": 10528,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3106200",
@@ -261,7 +289,11 @@
 			"pib_pc": 56227,
 			"prefeito": "FUAD NOMAN",
 			"partido": "PSD",
-			"camara": 41
+			"camara": 41,
+			"pop_rua": 17445,
+			"pop_rua_fam": 17375,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "1302603",
@@ -298,7 +330,11 @@
 			"pib_pc": 61855,
 			"prefeito": "DAVID ALMEIDA",
 			"partido": "AVANTE",
-			"camara": 41
+			"camara": 41,
+			"pop_rua": 4423,
+			"pop_rua_fam": 4308,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "4106902",
@@ -335,7 +371,11 @@
 			"pib_pc": 67691,
 			"prefeito": "EDUARDO PIMENTEL",
 			"partido": "PSD",
-			"camara": 38
+			"camara": 38,
+			"pop_rua": 4728,
+			"pop_rua_fam": 4724,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "2611606",
@@ -372,7 +412,11 @@
 			"pib_pc": 44563,
 			"prefeito": "JOÃO CAMPOS",
 			"partido": "PSB",
-			"camara": 37
+			"camara": 37,
+			"pop_rua": 6143,
+			"pop_rua_fam": 6041,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "5208707",
@@ -409,7 +453,11 @@
 			"pib_pc": 52722,
 			"prefeito": "MABEL",
 			"partido": "UNIÃO",
-			"camara": 37
+			"camara": 37,
+			"pop_rua": 1376,
+			"pop_rua_fam": 1366,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "4314902",
@@ -446,7 +494,11 @@
 			"pib_pc": 78587,
 			"prefeito": "SEBASTIÃO MELO",
 			"partido": "MDB",
-			"camara": 35
+			"camara": 35,
+			"pop_rua": 8060,
+			"pop_rua_fam": 8012,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "1501402",
@@ -483,7 +535,11 @@
 			"pib_pc": 31100,
 			"prefeito": "IGOR",
 			"partido": "MDB",
-			"camara": 35
+			"camara": 35,
+			"pop_rua": 3007,
+			"pop_rua_fam": 2945,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "2111300",
@@ -520,7 +576,11 @@
 			"pib_pc": 40846,
 			"prefeito": "EDUARDO BRAIDE",
 			"partido": "PSD",
-			"camara": 31
+			"camara": 31,
+			"pop_rua": 1941,
+			"pop_rua_fam": 1909,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "2704302",
@@ -557,7 +617,11 @@
 			"pib_pc": 35232,
 			"prefeito": "JHC",
 			"partido": "PL",
-			"camara": 27
+			"camara": 27,
+			"pop_rua": 2955,
+			"pop_rua_fam": 2846,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "5002704",
@@ -594,7 +658,11 @@
 			"pib_pc": 47066,
 			"prefeito": "ADRIANE LOPES",
 			"partido": "PP",
-			"camara": 29
+			"camara": 29,
+			"pop_rua": 2867,
+			"pop_rua_fam": 2737,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "2211001",
@@ -631,7 +699,11 @@
 			"pib_pc": 33994,
 			"prefeito": "SILVIO MENDES",
 			"partido": "UNIÃO",
-			"camara": 29
+			"camara": 29,
+			"pop_rua": 1297,
+			"pop_rua_fam": 1285,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "2507507",
@@ -668,7 +740,11 @@
 			"pib_pc": 34106,
 			"prefeito": "CICERO LUCENA",
 			"partido": "PP",
-			"camara": 29
+			"camara": 29,
+			"pop_rua": 1019,
+			"pop_rua_fam": 1004,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "2408102",
@@ -705,7 +781,11 @@
 			"pib_pc": 41478,
 			"prefeito": "PAULINHO FREIRE",
 			"partido": "UNIÃO",
-			"camara": 29
+			"camara": 29,
+			"pop_rua": 2747,
+			"pop_rua_fam": 2733,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "5103403",
@@ -742,7 +822,11 @@
 			"pib_pc": 59997,
 			"prefeito": "ABILIO",
 			"partido": "PL",
-			"camara": 27
+			"camara": 27,
+			"pop_rua": 1883,
+			"pop_rua_fam": 1849,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "2800308",
@@ -779,7 +863,11 @@
 			"pib_pc": 36983,
 			"prefeito": "EMILIA CORREA",
 			"partido": "PL",
-			"camara": 26
+			"camara": 26,
+			"pop_rua": 1545,
+			"pop_rua_fam": 1528,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "4205407",
@@ -816,7 +904,11 @@
 			"pib_pc": 58059,
 			"prefeito": "TOPÁZIO",
 			"partido": "PSD",
-			"camara": 23
+			"camara": 23,
+			"pop_rua": 3623,
+			"pop_rua_fam": 3540,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "1100205",
@@ -853,7 +945,11 @@
 			"pib_pc": 55170,
 			"prefeito": "LÉO",
 			"partido": "PODE",
-			"camara": 23
+			"camara": 23,
+			"pop_rua": 1132,
+			"pop_rua_fam": 1100,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "1600303",
@@ -890,7 +986,11 @@
 			"pib_pc": 41701,
 			"prefeito": "DR FURLAN",
 			"partido": "MDB",
-			"camara": 23
+			"camara": 23,
+			"pop_rua": 303,
+			"pop_rua_fam": 302,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "1400100",
@@ -927,7 +1027,11 @@
 			"pib_pc": 44099,
 			"prefeito": "ARTHUR HENRIQUE",
 			"partido": "MDB",
-			"camara": 23
+			"camara": 23,
+			"pop_rua": 8140,
+			"pop_rua_fam": 4319,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "1200401",
@@ -964,7 +1068,11 @@
 			"pib_pc": 35533,
 			"prefeito": "TIÃO BOCALOM",
 			"partido": "PL",
-			"camara": 21
+			"camara": 21,
+			"pop_rua": 483,
+			"pop_rua_fam": 480,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3205309",
@@ -1001,7 +1109,11 @@
 			"pib_pc": 87520,
 			"prefeito": "LORENZO PAZOLINI",
 			"partido": "REPUBLICANOS",
-			"camara": 21
+			"camara": 21,
+			"pop_rua": 1340,
+			"pop_rua_fam": 1336,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "1721000",
@@ -1038,7 +1150,11 @@
 			"pib_pc": 46808,
 			"prefeito": "EDUARDO SIQUEIRA CAMPOS",
 			"partido": "PODE",
-			"camara": 23
+			"camara": 23,
+			"pop_rua": 487,
+			"pop_rua_fam": 466,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3518800",
@@ -1075,7 +1191,11 @@
 			"pib_pc": 75522,
 			"prefeito": "LUCAS SANCHES",
 			"partido": "PL",
-			"camara": 34
+			"camara": 34,
+			"pop_rua": 3228,
+			"pop_rua_fam": 3179,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3304904",
@@ -1112,7 +1232,11 @@
 			"pib_pc": 25719,
 			"prefeito": "CAPITÃO NELSON",
 			"partido": "PL",
-			"camara": 27
+			"camara": 27,
+			"pop_rua": 623,
+			"pop_rua_fam": 619,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3548708",
@@ -1149,7 +1273,11 @@
 			"pib_pc": 88767,
 			"prefeito": "MARCELO LIMA",
 			"partido": "PODE",
-			"camara": 28
+			"camara": 28,
+			"pop_rua": 1023,
+			"pop_rua_fam": 1023,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3301702",
@@ -1186,7 +1314,11 @@
 			"pib_pc": 86701,
 			"prefeito": "NETINHO REIS",
 			"partido": "MDB",
-			"camara": 29
+			"camara": 29,
+			"pop_rua": 1422,
+			"pop_rua_fam": 1405,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3303500",
@@ -1223,7 +1355,11 @@
 			"pib_pc": 26110,
 			"prefeito": "DUDU REINA",
 			"partido": "PP",
-			"camara": 23
+			"camara": 23,
+			"pop_rua": 845,
+			"pop_rua_fam": 835,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3547809",
@@ -1260,7 +1396,11 @@
 			"pib_pc": 49313,
 			"prefeito": "GILVAN",
 			"partido": "PSDB",
-			"camara": 27
+			"camara": 27,
+			"pop_rua": 648,
+			"pop_rua_fam": 645,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3534401",
@@ -1297,7 +1437,11 @@
 			"pib_pc": 163878,
 			"prefeito": "GERSON PESSOA",
 			"partido": "PODE",
-			"camara": 21
+			"camara": 21,
+			"pop_rua": 1335,
+			"pop_rua_fam": 1314,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3552205",
@@ -1334,7 +1478,11 @@
 			"pib_pc": 81274,
 			"prefeito": "RODRIGO MANGA",
 			"partido": "REPUBLICANOS",
-			"camara": 25
+			"camara": 25,
+			"pop_rua": 1348,
+			"pop_rua_fam": 1347,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3170206",
@@ -1371,7 +1519,11 @@
 			"pib_pc": 71598,
 			"prefeito": "PAULO SÉRGIO",
 			"partido": "PP",
-			"camara": 27
+			"camara": 27,
+			"pop_rua": 1981,
+			"pop_rua_fam": 1979,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3543402",
@@ -1408,7 +1560,11 @@
 			"pib_pc": 74869,
 			"prefeito": "RICARDO SILVA",
 			"partido": "PSD",
-			"camara": 22
+			"camara": 22,
+			"pop_rua": 1430,
+			"pop_rua_fam": 1422,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3549904",
@@ -1445,7 +1601,11 @@
 			"pib_pc": 88077,
 			"prefeito": "ANDERSON",
 			"partido": "PSD",
-			"camara": 21
+			"camara": 21,
+			"pop_rua": 1281,
+			"pop_rua_fam": 1275,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "2607901",
@@ -1482,7 +1642,11 @@
 			"pib_pc": 31491,
 			"prefeito": "MANO MEDEIROS",
 			"partido": "PL",
-			"camara": 27
+			"camara": 27,
+			"pop_rua": 581,
+			"pop_rua_fam": 570,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3118601",
@@ -1519,7 +1683,11 @@
 			"pib_pc": 72512,
 			"prefeito": "MARÍLIA",
 			"partido": "PT",
-			"camara": 25
+			"camara": 25,
+			"pop_rua": 1659,
+			"pop_rua_fam": 1655,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "4209102",
@@ -1556,7 +1724,11 @@
 			"pib_pc": 80828,
 			"prefeito": "ADRIANO SILVA",
 			"partido": "NOVO",
-			"camara": 19
+			"camara": 19,
+			"pop_rua": 697,
+			"pop_rua_fam": 683,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "2910800",
@@ -1593,7 +1765,11 @@
 			"pib_pc": 35449,
 			"prefeito": "JOSE RONALDO",
 			"partido": "UNIÃO",
-			"camara": 21
+			"camara": 21,
+			"pop_rua": 1417,
+			"pop_rua_fam": 1372,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "4113700",
@@ -1630,7 +1806,11 @@
 			"pib_pc": 50362,
 			"prefeito": "TIAGO AMARAL",
 			"partido": "PSD",
-			"camara": 19
+			"camara": 19,
+			"pop_rua": 962,
+			"pop_rua_fam": 954,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3136702",
@@ -1667,7 +1847,11 @@
 			"pib_pc": 43035,
 			"prefeito": "MARGARIDA SALOMÃO",
 			"partido": "PT",
-			"camara": 23
+			"camara": 23,
+			"pop_rua": 1657,
+			"pop_rua_fam": 1652,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "5201405",
@@ -1704,7 +1888,11 @@
 			"pib_pc": 39578,
 			"prefeito": "LEANDRO VILELA",
 			"partido": "MDB",
-			"camara": 25
+			"camara": 25,
+			"pop_rua": 628,
+			"pop_rua_fam": 627,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3205002",
@@ -1741,7 +1929,11 @@
 			"pib_pc": 72311,
 			"prefeito": "WEVERSON MEIRELES",
 			"partido": "PDT",
-			"camara": 23
+			"camara": 23,
+			"pop_rua": 884,
+			"pop_rua_fam": 884,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3301009",
@@ -1778,7 +1970,11 @@
 			"pib_pc": 88831,
 			"prefeito": "WLADIMIR GAROTINHO",
 			"partido": "PP",
-			"camara": 25
+			"camara": 25,
+			"pop_rua": 330,
+			"pop_rua_fam": 327,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3300456",
@@ -1815,7 +2011,11 @@
 			"pib_pc": 20051,
 			"prefeito": "MÁRCIO CANELLA",
 			"partido": "UNIÃO",
-			"camara": 25
+			"camara": 25,
+			"pop_rua": 200,
+			"pop_rua_fam": 199,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3303302",
@@ -1852,7 +2052,11 @@
 			"pib_pc": 158315,
 			"prefeito": "RODRIGO NEVES",
 			"partido": "PDT",
-			"camara": 21
+			"camara": 21,
+			"pop_rua": 1039,
+			"pop_rua_fam": 1016,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3549805",
@@ -1889,7 +2093,11 @@
 			"pib_pc": 54934,
 			"prefeito": "CORONEL FABIO CANDIDO",
 			"partido": "PL",
-			"camara": 23
+			"camara": 23,
+			"pop_rua": 802,
+			"pop_rua_fam": 802,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "1500800",
@@ -1925,7 +2133,11 @@
 			"gini": 0.52,
 			"pib_pc": 23965,
 			"prefeito": "DR DANIEL",
-			"partido": "PSB"
+			"partido": "PSB",
+			"pop_rua": 217,
+			"pop_rua_fam": 216,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3205200",
@@ -1962,7 +2174,11 @@
 			"pib_pc": 42143,
 			"prefeito": "ARNALDINHO BORGO",
 			"partido": "PODE",
-			"camara": 21
+			"camara": 21,
+			"pop_rua": 697,
+			"pop_rua_fam": 693,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "4305108",
@@ -1999,7 +2215,11 @@
 			"pib_pc": 81684,
 			"prefeito": "ADILÓ",
 			"partido": "PSDB",
-			"camara": 23
+			"camara": 23,
+			"pop_rua": 1006,
+			"pop_rua_fam": 997,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3530607",
@@ -2036,7 +2256,11 @@
 			"pib_pc": 57746,
 			"prefeito": "MARA BERTAIOLLI",
 			"partido": "PL",
-			"camara": 23
+			"camara": 23,
+			"pop_rua": 528,
+			"pop_rua_fam": 517,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3525904",
@@ -2073,7 +2297,11 @@
 			"pib_pc": 147598,
 			"prefeito": "GUSTAVO MARTINELLI",
 			"partido": "UNIÃO",
-			"camara": 19
+			"camara": 19,
+			"pop_rua": 336,
+			"pop_rua_fam": 334,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3305109",
@@ -2110,7 +2338,11 @@
 			"pib_pc": 26157,
 			"prefeito": "LEO VIEIRA",
 			"partido": "REPUBLICANOS",
-			"camara": 15
+			"camara": 15,
+			"pop_rua": 1037,
+			"pop_rua_fam": 1031,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3538709",
@@ -2147,7 +2379,11 @@
 			"pib_pc": 104770,
 			"prefeito": "HELINHO ZANATTA",
 			"partido": "PSD",
-			"camara": 23
+			"camara": 23,
+			"pop_rua": 834,
+			"pop_rua_fam": 834,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "2504009",
@@ -2184,7 +2420,11 @@
 			"pib_pc": 30781,
 			"prefeito": "BRUNO CUNHA LIMA",
 			"partido": "UNIÃO",
-			"camara": 23
+			"camara": 23,
+			"pop_rua": 530,
+			"pop_rua_fam": 529,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3548500",
@@ -2221,7 +2461,11 @@
 			"pib_pc": 73964,
 			"prefeito": "ROGÉRIO SANTOS",
 			"partido": "REPUBLICANOS",
-			"camara": 21
+			"camara": 21,
+			"pop_rua": 2162,
+			"pop_rua_fam": 2160,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3529401",
@@ -2258,7 +2502,11 @@
 			"pib_pc": 59773,
 			"prefeito": "MARCELO OLIVEIRA",
 			"partido": "PT",
-			"camara": 23
+			"camara": 23,
+			"pop_rua": 233,
+			"pop_rua_fam": 232,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3143302",
@@ -2295,7 +2543,11 @@
 			"pib_pc": 32170,
 			"prefeito": "GUILHERME GUIMARÃES",
 			"partido": "UNIÃO",
-			"camara": 23
+			"camara": 23,
+			"pop_rua": 456,
+			"pop_rua_fam": 454,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3106705",
@@ -2332,7 +2584,11 @@
 			"pib_pc": 127752,
 			"prefeito": "HERON GUIMARAES",
 			"partido": "UNIÃO",
-			"camara": 23
+			"camara": 23,
+			"pop_rua": 273,
+			"pop_rua_fam": 272,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "4115200",
@@ -2369,7 +2625,11 @@
 			"pib_pc": 67904,
 			"prefeito": "SILVIO BARROS",
 			"partido": "PP",
-			"camara": 23
+			"camara": 23,
+			"pop_rua": 964,
+			"pop_rua_fam": 956,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "5201108",
@@ -2406,7 +2666,11 @@
 			"pib_pc": 51225,
 			"prefeito": "MARCIO CORREA",
 			"partido": "PL",
-			"camara": 23
+			"camara": 23,
+			"pop_rua": 164,
+			"pop_rua_fam": 163,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3513801",
@@ -2443,7 +2707,11 @@
 			"pib_pc": 53985,
 			"prefeito": "TAKA YAMAUCHI",
 			"partido": "MDB",
-			"camara": 21
+			"camara": 21,
+			"pop_rua": 409,
+			"pop_rua_fam": 409,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "2611101",
@@ -2480,7 +2748,11 @@
 			"pib_pc": 27347,
 			"prefeito": "SIMÃO DURANDO",
 			"partido": "UNIÃO",
-			"camara": 23
+			"camara": 23,
+			"pop_rua": 211,
+			"pop_rua_fam": 211,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3506003",
@@ -2517,7 +2789,11 @@
 			"pib_pc": 54477,
 			"prefeito": "SUÉLLEN ROSIM",
 			"partido": "PSD",
-			"camara": 21
+			"camara": 21,
+			"pop_rua": 840,
+			"pop_rua_fam": 836,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "2604106",
@@ -2554,7 +2830,11 @@
 			"pib_pc": 29738,
 			"prefeito": "RODRIGO PINHEIRO",
 			"partido": "PSDB",
-			"camara": 23
+			"camara": 23,
+			"pop_rua": 685,
+			"pop_rua_fam": 673,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "2933307",
@@ -2591,7 +2871,11 @@
 			"pib_pc": 34153,
 			"prefeito": "SHEILA LEMOS",
 			"partido": "UNIÃO",
-			"camara": 23
+			"camara": 23,
+			"pop_rua": 809,
+			"pop_rua_fam": 796,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3523107",
@@ -2628,7 +2912,11 @@
 			"pib_pc": 32440,
 			"prefeito": "DELEGADO EDUARDO BOIGUES",
 			"partido": "PL",
-			"camara": 19
+			"camara": 19,
+			"pop_rua": 230,
+			"pop_rua_fam": 230,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "4202404",
@@ -2665,7 +2953,11 @@
 			"pib_pc": 68848,
 			"prefeito": "DELEGADO EGIDIO",
 			"partido": "PL",
-			"camara": 15
+			"camara": 15,
+			"pop_rua": 586,
+			"pop_rua_fam": 580,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "4119905",
@@ -2702,7 +2994,11 @@
 			"pib_pc": 71388,
 			"prefeito": "ELIZABETH SCHMIDT",
 			"partido": "UNIÃO",
-			"camara": 19
+			"camara": 19,
+			"pop_rua": 1282,
+			"pop_rua_fam": 1263,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "2303709",
@@ -2739,7 +3035,11 @@
 			"pib_pc": 27760,
 			"prefeito": "NAUMI AMORIM",
 			"partido": "PSD",
-			"camara": 23
+			"camara": 23,
+			"pop_rua": 511,
+			"pop_rua_fam": 509,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3201308",
@@ -2776,7 +3076,11 @@
 			"pib_pc": 55761,
 			"prefeito": "EUCLERIO SAMPAIO",
 			"partido": "MDB",
-			"camara": 19
+			"camara": 19,
+			"pop_rua": 424,
+			"pop_rua_fam": 422,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3516200",
@@ -2813,7 +3117,11 @@
 			"pib_pc": 40778,
 			"prefeito": "ALEXANDRE FERREIRA",
 			"partido": "MDB",
-			"camara": 15
+			"camara": 15,
+			"pop_rua": 805,
+			"pop_rua_fam": 797,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "2609600",
@@ -2850,7 +3158,11 @@
 			"pib_pc": 20073,
 			"prefeito": "MIRELLA",
 			"partido": "PSD",
-			"camara": 17
+			"camara": 17,
+			"pop_rua": 662,
+			"pop_rua_fam": 656,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3541000",
@@ -2887,7 +3199,11 @@
 			"pib_pc": 32568,
 			"prefeito": "MOURÃO",
 			"partido": "MDB",
-			"camara": 23
+			"camara": 23,
+			"pop_rua": 340,
+			"pop_rua_fam": 340,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "4104808",
@@ -2924,7 +3240,11 @@
 			"pib_pc": 55176,
 			"prefeito": "RENATO SILVA",
 			"partido": "PL",
-			"camara": 21
+			"camara": 21,
+			"pop_rua": 609,
+			"pop_rua_fam": 590,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "2610707",
@@ -2961,7 +3281,11 @@
 			"pib_pc": 20455,
 			"prefeito": "RAMOS",
 			"partido": "PSDB",
-			"camara": 15
+			"camara": 15,
+			"pop_rua": 373,
+			"pop_rua_fam": 370,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3170107",
@@ -2998,7 +3322,11 @@
 			"pib_pc": 70121,
 			"prefeito": "ELISA ARAÚJO",
 			"partido": "PSD",
-			"camara": 21
+			"camara": 21,
+			"pop_rua": 384,
+			"pop_rua_fam": 383,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "1506807",
@@ -3035,7 +3363,11 @@
 			"pib_pc": 26155,
 			"prefeito": "ZÉ MARIA TAPAJÓS",
 			"partido": "MDB",
-			"camara": 23
+			"camara": 23,
+			"pop_rua": 304,
+			"pop_rua_fam": 304,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3551009",
@@ -3072,7 +3404,11 @@
 			"pib_pc": 22475,
 			"prefeito": "KAYO AMADO",
 			"partido": "PODE",
-			"camara": 15
+			"camara": 15,
+			"pop_rua": 533,
+			"pop_rua_fam": 529,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "4125506",
@@ -3109,7 +3445,11 @@
 			"pib_pc": 103019,
 			"prefeito": "NINA SINGER",
 			"partido": "PSD",
-			"camara": 21
+			"camara": 21,
+			"pop_rua": 860,
+			"pop_rua_fam": 858,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "4314407",
@@ -3146,7 +3486,11 @@
 			"pib_pc": 38322,
 			"prefeito": "MARRONI",
 			"partido": "PT",
-			"camara": 21
+			"camara": 21,
+			"pop_rua": 943,
+			"pop_rua_fam": 933,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3554102",
@@ -3183,7 +3527,11 @@
 			"pib_pc": 72755,
 			"prefeito": "SERGIO VICTOR",
 			"partido": "NOVO",
-			"camara": 19
+			"camara": 19,
+			"pop_rua": 422,
+			"pop_rua_fam": 421,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "2905701",
@@ -3220,7 +3568,11 @@
 			"pib_pc": 91283,
 			"prefeito": "CAETANO",
 			"partido": "PT",
-			"camara": 23
+			"camara": 23,
+			"pop_rua": 227,
+			"pop_rua_fam": 224,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "5108402",
@@ -3257,7 +3609,11 @@
 			"pib_pc": 46602,
 			"prefeito": "FLÁVIA MORETTI",
 			"partido": "PL",
-			"camara": 23
+			"camara": 23,
+			"pop_rua": 493,
+			"pop_rua_fam": 482,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3526902",
@@ -3294,7 +3650,11 @@
 			"pib_pc": 71528,
 			"prefeito": "MURILO FÉLIX",
 			"partido": "PODE",
-			"camara": 21
+			"camara": 21,
+			"pop_rua": 558,
+			"pop_rua_fam": 550,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3518701",
@@ -3331,7 +3691,11 @@
 			"pib_pc": 40108,
 			"prefeito": "FARID MADI",
 			"partido": "PODE",
-			"camara": 19
+			"camara": 19,
+			"pop_rua": 628,
+			"pop_rua_fam": 627,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "2307304",
@@ -3368,7 +3732,11 @@
 			"pib_pc": 22569,
 			"prefeito": "GLÊDSON BEZERRA",
 			"partido": "PODE",
-			"camara": 21
+			"camara": 21,
+			"pop_rua": 164,
+			"pop_rua_fam": 163,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "4108304",
@@ -3405,7 +3773,11 @@
 			"pib_pc": 59469,
 			"prefeito": "GENERAL SILVA E LUNA",
 			"partido": "PL",
-			"camara": 15
+			"camara": 15,
+			"pop_rua": 1111,
+			"pop_rua_fam": 1071,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3303906",
@@ -3442,7 +3814,11 @@
 			"pib_pc": 71383,
 			"prefeito": "HINGO HAMMES",
 			"partido": "PP",
-			"camara": 15
+			"camara": 15,
+			"pop_rua": 556,
+			"pop_rua_fam": 556,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3552809",
@@ -3479,7 +3855,11 @@
 			"pib_pc": 44177,
 			"prefeito": "ENGENHEIRO DANIEL",
 			"partido": "UNIÃO",
-			"camara": 13
+			"camara": 13,
+			"pop_rua": 339,
+			"pop_rua_fam": 333,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "2105302",
@@ -3516,7 +3896,11 @@
 			"pib_pc": 34696,
 			"prefeito": "RILDO AMARAL",
 			"partido": "PP",
-			"camara": 21
+			"camara": 21,
+			"pop_rua": 696,
+			"pop_rua_fam": 683,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "4216602",
@@ -3553,7 +3937,11 @@
 			"pib_pc": 57624,
 			"prefeito": "ORVINO",
 			"partido": "PSD",
-			"camara": 19
+			"camara": 19,
+			"pop_rua": 481,
+			"pop_rua_fam": 480,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "4309209",
@@ -3590,7 +3978,11 @@
 			"pib_pc": 58646,
 			"prefeito": "ZAFFA",
 			"partido": "PSDB",
-			"camara": 21
+			"camara": 21,
+			"pop_rua": 252,
+			"pop_rua_fam": 247,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "4208203",
@@ -3627,7 +4019,11 @@
 			"pib_pc": 182523,
 			"prefeito": "ROBISON COELHO",
 			"partido": "PL",
-			"camara": 17
+			"camara": 17,
+			"pop_rua": 816,
+			"pop_rua_fam": 799,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3306305",
@@ -3664,7 +4060,11 @@
 			"pib_pc": 58524,
 			"prefeito": "NETO",
 			"partido": "PP",
-			"camara": 21
+			"camara": 21,
+			"pop_rua": 645,
+			"pop_rua_fam": 644,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3127701",
@@ -3701,7 +4101,11 @@
 			"pib_pc": 33488,
 			"prefeito": "CORONEL SANDRO",
 			"partido": "PL",
-			"camara": 21
+			"camara": 21,
+			"pop_rua": 492,
+			"pop_rua_fam": 483,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3548906",
@@ -3738,7 +4142,11 @@
 			"pib_pc": 72146,
 			"prefeito": "NETTO DONATO",
 			"partido": "PP",
-			"camara": 21
+			"camara": 21,
+			"pop_rua": 587,
+			"pop_rua_fam": 583,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "2403251",
@@ -3775,7 +4183,11 @@
 			"pib_pc": 30107,
 			"prefeito": "PROFESSORA NILDA",
 			"partido": "SOLIDARIEDADE",
-			"camara": 21
+			"camara": 21,
+			"pop_rua": 338,
+			"pop_rua_fam": 337,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3515004",
@@ -3812,7 +4224,11 @@
 			"pib_pc": 68972,
 			"prefeito": "HUGO PRADO",
 			"partido": "REPUBLICANOS",
-			"camara": 21
+			"camara": 21,
+			"pop_rua": 225,
+			"pop_rua_fam": 224,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3302403",
@@ -3849,7 +4265,11 @@
 			"pib_pc": 90892,
 			"prefeito": "WELBERTH REZENDE",
 			"partido": "CIDADANIA",
-			"camara": 17
+			"camara": 17,
+			"pop_rua": 445,
+			"pop_rua_fam": 444,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "5107602",
@@ -3886,7 +4306,11 @@
 			"pib_pc": 67650,
 			"prefeito": "CLAUDIO FERREIRA",
 			"partido": "PL",
-			"camara": 21
+			"camara": 21,
+			"pop_rua": 214,
+			"pop_rua_fam": 213,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "2111201",
@@ -3923,7 +4347,11 @@
 			"pib_pc": 12820,
 			"prefeito": "DR. JULINHO",
 			"partido": "PODE",
-			"camara": 21
+			"camara": 21,
+			"pop_rua": 255,
+			"pop_rua_fam": 253,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "5003702",
@@ -3960,7 +4388,11 @@
 			"pib_pc": 83240,
 			"prefeito": "MARÇAL FILHO",
 			"partido": "PSDB",
-			"camara": 21
+			"camara": 21,
+			"pop_rua": 507,
+			"pop_rua_fam": 498,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3503208",
@@ -3997,7 +4429,11 @@
 			"pib_pc": 60643,
 			"prefeito": "DR. LAPENA",
 			"partido": "PL",
-			"camara": 18
+			"camara": 18,
+			"pop_rua": 507,
+			"pop_rua_fam": 503,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3524402",
@@ -4034,7 +4470,11 @@
 			"pib_pc": 81960,
 			"prefeito": "CELSO FLORÊNCIO",
 			"partido": "PL",
-			"camara": 13
+			"camara": 13,
+			"pop_rua": 316,
+			"pop_rua_fam": 316,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "2918407",
@@ -4071,7 +4511,11 @@
 			"pib_pc": 25900,
 			"prefeito": "ANDREI",
 			"partido": "MDB",
-			"camara": 21
+			"camara": 21,
+			"pop_rua": 568,
+			"pop_rua_fam": 558,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3529005",
@@ -4108,7 +4552,11 @@
 			"pib_pc": 52635,
 			"prefeito": "VINICIUS CAMARINHA",
 			"partido": "PSDB",
-			"camara": 17
+			"camara": 17,
+			"pop_rua": 250,
+			"pop_rua_fam": 249,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3519071",
@@ -4145,7 +4593,11 @@
 			"pib_pc": 93661,
 			"prefeito": "ZEZÉ GOMES",
 			"partido": "REPUBLICANOS",
-			"camara": 19
+			"camara": 19,
+			"pop_rua": 406,
+			"pop_rua_fam": 393,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "2700300",
@@ -4182,7 +4634,11 @@
 			"pib_pc": 29319,
 			"prefeito": "LUCIANO BARBOSA",
 			"partido": "MDB",
-			"camara": 19
+			"camara": 19,
+			"pop_rua": 388,
+			"pop_rua_fam": 386,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "2307650",
@@ -4219,7 +4675,11 @@
 			"pib_pc": 57738,
 			"prefeito": "ROBERTO PESSOA",
 			"partido": "UNIÃO",
-			"camara": 21
+			"camara": 21,
+			"pop_rua": 340,
+			"pop_rua_fam": 335,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3522505",
@@ -4256,7 +4716,11 @@
 			"pib_pc": 67220,
 			"prefeito": "TECO",
 			"partido": "PODE",
-			"camara": 17
+			"camara": 17,
+			"pop_rua": 60,
+			"pop_rua_fam": 58,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "4105805",
@@ -4293,7 +4757,11 @@
 			"pib_pc": 32853,
 			"prefeito": "HELDER LAZAROTTO",
 			"partido": "PSD",
-			"camara": 17
+			"camara": 17,
+			"pop_rua": 280,
+			"pop_rua_fam": 278,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3302502",
@@ -4330,7 +4798,11 @@
 			"pib_pc": 23239,
 			"prefeito": "RENATO COZZOLINO",
 			"partido": "PP",
-			"camara": 17
+			"camara": 17,
+			"pop_rua": 205,
+			"pop_rua_fam": 205,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3131307",
@@ -4367,7 +4839,11 @@
 			"pib_pc": 74080,
 			"prefeito": "GUSTAVO NUNES",
 			"partido": "PL",
-			"camara": 19
+			"camara": 19,
+			"pop_rua": 285,
+			"pop_rua_fam": 284,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "4313409",
@@ -4404,7 +4880,11 @@
 			"pib_pc": 52435,
 			"prefeito": "GUSTAVO FINCK",
 			"partido": "PP",
-			"camara": 14
+			"camara": 14,
+			"pop_rua": 419,
+			"pop_rua_fam": 416,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3167202",
@@ -4441,7 +4921,11 @@
 			"pib_pc": 65544,
 			"prefeito": "DOUGLAS MELO",
 			"partido": "PSD",
-			"camara": 19
+			"camara": 19,
+			"pop_rua": 238,
+			"pop_rua_fam": 238,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3541406",
@@ -4478,7 +4962,11 @@
 			"pib_pc": 51481,
 			"prefeito": "MILTON CARLOS DE MELLO - TUPÃ",
 			"partido": "REPUBLICANOS",
-			"camara": 13
+			"camara": 13,
+			"pop_rua": 224,
+			"pop_rua_fam": 224,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3301900",
@@ -4515,7 +5003,11 @@
 			"pib_pc": 27995,
 			"prefeito": "MARCELO DELAROLI",
 			"partido": "PL",
-			"camara": 11
+			"camara": 11,
+			"pop_rua": 336,
+			"pop_rua_fam": 330,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "4323002",
@@ -4552,7 +5044,11 @@
 			"pib_pc": 24742,
 			"prefeito": "RAFAEL BORTOLETTI",
 			"partido": "PSDB",
-			"camara": 21
+			"camara": 21,
+			"pop_rua": 127,
+			"pop_rua_fam": 126,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3157807",
@@ -4589,7 +5085,11 @@
 			"pib_pc": 30156,
 			"prefeito": "PAULO BIGODINHO",
 			"partido": "AVANTE",
-			"camara": 21
+			"camara": 21,
+			"pop_rua": 132,
+			"pop_rua_fam": 132,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "4318705",
@@ -4626,7 +5126,11 @@
 			"pib_pc": 54004,
 			"prefeito": "DELEGADO HELIOMAR",
 			"partido": "PL",
-			"camara": 13
+			"camara": 13,
+			"pop_rua": 407,
+			"pop_rua_fam": 407,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "4204608",
@@ -4663,7 +5167,11 @@
 			"pib_pc": 57529,
 			"prefeito": "VAGUINHO",
 			"partido": "PSD",
-			"camara": 17
+			"camara": 17,
+			"pop_rua": 481,
+			"pop_rua_fam": 478,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "4314100",
@@ -4700,7 +5208,11 @@
 			"pib_pc": 68228,
 			"prefeito": "PEDRO ALMEIDA",
 			"partido": "PSD",
-			"camara": 21
+			"camara": 21,
+			"pop_rua": 258,
+			"pop_rua_fam": 256,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "2312908",
@@ -4737,7 +5249,11 @@
 			"pib_pc": 32454,
 			"prefeito": "OSCAR RODRIGUES",
 			"partido": "UNIÃO",
-			"camara": 21
+			"camara": 21,
+			"pop_rua": 320,
+			"pop_rua_fam": 317,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3502804",
@@ -4774,7 +5290,11 @@
 			"pib_pc": 57253,
 			"prefeito": "ZANATTA",
 			"partido": "PL",
-			"camara": 15
+			"camara": 15,
+			"pop_rua": 486,
+			"pop_rua_fam": 486,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "5221858",
@@ -4810,7 +5330,11 @@
 			"gini": 0.5,
 			"pib_pc": 18213,
 			"prefeito": "MARCUS VINICIUS",
-			"partido": "MDB"
+			"partido": "MDB",
+			"pop_rua": 72,
+			"pop_rua_fam": 70,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3302700",
@@ -4847,7 +5371,11 @@
 			"pib_pc": 679714,
 			"prefeito": "QUAQUÁ",
 			"partido": "PT",
-			"camara": 21
+			"camara": 21,
+			"pop_rua": 657,
+			"pop_rua_fam": 656,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "4315602",
@@ -4884,7 +5412,11 @@
 			"pib_pc": 73511,
 			"prefeito": "DARLENE",
 			"partido": "PT",
-			"camara": 21
+			"camara": 21,
+			"pop_rua": 442,
+			"pop_rua_fam": 435,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3303401",
@@ -4921,7 +5453,11 @@
 			"pib_pc": 38789,
 			"prefeito": "JOHNNY MAYCON",
 			"partido": "PL",
-			"camara": 21
+			"camara": 21,
+			"pop_rua": 165,
+			"pop_rua_fam": 162,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "2914802",
@@ -4958,7 +5494,11 @@
 			"pib_pc": 27596,
 			"prefeito": "AUGUSTO CASTRO",
 			"partido": "PSD",
-			"camara": 21
+			"camara": 21,
+			"pop_rua": 283,
+			"pop_rua_fam": 282,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3201209",
@@ -4995,7 +5535,11 @@
 			"pib_pc": 40873,
 			"prefeito": "FERRAÇO",
 			"partido": "PP",
-			"camara": 19
+			"camara": 19,
+			"pop_rua": 402,
+			"pop_rua_fam": 396,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3545803",
@@ -5032,7 +5576,11 @@
 			"pib_pc": 58926,
 			"prefeito": "RAFAEL PIOVEZAN",
 			"partido": "PL",
-			"camara": 19
+			"camara": 19,
+			"pop_rua": 102,
+			"pop_rua_fam": 101,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "2913606",
@@ -5069,7 +5617,11 @@
 			"pib_pc": 40495,
 			"prefeito": "VALDERICO JÚNIOR",
 			"partido": "UNIÃO",
-			"camara": 21
+			"camara": 21,
+			"pop_rua": 382,
+			"pop_rua_fam": 377,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3507605",
@@ -5106,7 +5658,11 @@
 			"pib_pc": 59065,
 			"prefeito": "EDMIR CHEDID",
 			"partido": "UNIÃO",
-			"camara": 19
+			"camara": 19,
+			"pop_rua": 98,
+			"pop_rua_fam": 98,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "2112209",
@@ -5143,7 +5699,11 @@
 			"pib_pc": 16279,
 			"prefeito": "RAFAEL",
 			"partido": "PSB",
-			"camara": 21
+			"camara": 21,
+			"pop_rua": 410,
+			"pop_rua_fam": 410,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3129806",
@@ -5180,7 +5740,11 @@
 			"pib_pc": 18973,
 			"prefeito": "DINIS PINHEIRO",
 			"partido": "REPUBLICANOS",
-			"camara": 15
+			"camara": 15,
+			"pop_rua": 152,
+			"pop_rua_fam": 152,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3300407",
@@ -5217,7 +5781,11 @@
 			"pib_pc": 40208,
 			"prefeito": "FURLANI",
 			"partido": "PL",
-			"camara": 19
+			"camara": 19,
+			"pop_rua": 218,
+			"pop_rua_fam": 218,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "2925303",
@@ -5254,7 +5822,11 @@
 			"pib_pc": 29763,
 			"prefeito": "JANIO NATAL",
 			"partido": "PL",
-			"camara": 17
+			"camara": 17,
+			"pop_rua": 270,
+			"pop_rua_fam": 265,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3523909",
@@ -5291,7 +5863,11 @@
 			"pib_pc": 83289,
 			"prefeito": "HERCULANO",
 			"partido": "REPUBLICANOS",
-			"camara": 13
+			"camara": 13,
+			"pop_rua": 248,
+			"pop_rua_fam": 247,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3516309",
@@ -5328,7 +5904,11 @@
 			"pib_pc": 13549,
 			"prefeito": "ILDO GUSMÃO",
 			"partido": "REPUBLICANOS",
-			"camara": 12
+			"camara": 12,
+			"pop_rua": 127,
+			"pop_rua_fam": 127,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "4209300",
@@ -5365,7 +5945,11 @@
 			"pib_pc": 50561,
 			"prefeito": "CARMEN ZANOTTO",
 			"partido": "CIDADANIA",
-			"camara": 16
+			"camara": 16,
+			"pop_rua": 460,
+			"pop_rua_fam": 455,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3151800",
@@ -5402,7 +5986,11 @@
 			"pib_pc": 65548,
 			"prefeito": "PAULO NEY",
 			"partido": "PSDB",
-			"camara": 15
+			"camara": 15,
+			"pop_rua": 334,
+			"pop_rua_fam": 334,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "2207702",
@@ -5439,7 +6027,11 @@
 			"pib_pc": 22707,
 			"prefeito": "NOVO FRANCISCO",
 			"partido": "PP",
-			"camara": 19
+			"camara": 19,
+			"pop_rua": 420,
+			"pop_rua_fam": 419,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "2903201",
@@ -5476,7 +6068,11 @@
 			"pib_pc": 59471,
 			"prefeito": "OTONIEL",
 			"partido": "UNIÃO",
-			"camara": 19
+			"camara": 19,
+			"pop_rua": 151,
+			"pop_rua_fam": 146,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "2918001",
@@ -5513,7 +6109,11 @@
 			"pib_pc": 24448,
 			"prefeito": "ZÉ COCÁ",
 			"partido": "PP",
-			"camara": 19
+			"camara": 19,
+			"pop_rua": 139,
+			"pop_rua_fam": 138,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3504107",
@@ -5550,7 +6150,11 @@
 			"pib_pc": 59419,
 			"prefeito": "DANIEL MARTINI",
 			"partido": "PL",
-			"camara": 11
+			"camara": 11,
+			"pop_rua": 251,
+			"pop_rua_fam": 251,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "2103000",
@@ -5587,7 +6191,11 @@
 			"pib_pc": 17175,
 			"prefeito": "GENTIL NETO",
 			"partido": "PP",
-			"camara": 19
+			"camara": 19,
+			"pop_rua": 102,
+			"pop_rua_fam": 101,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3152501",
@@ -5624,7 +6232,11 @@
 			"pib_pc": 93296,
 			"prefeito": "CORONEL DIMAS",
 			"partido": "REPUBLICANOS",
-			"camara": 15
+			"camara": 15,
+			"pop_rua": 242,
+			"pop_rua_fam": 241,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "4101804",
@@ -5661,7 +6273,11 @@
 			"pib_pc": 224672,
 			"prefeito": "DR GUSTAVO",
 			"partido": "PL",
-			"camara": 13
+			"camara": 13,
+			"pop_rua": 419,
+			"pop_rua_fam": 415,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "2900702",
@@ -5698,7 +6314,11 @@
 			"pib_pc": 37769,
 			"prefeito": "GUSTAVO CARMO",
 			"partido": "PSD",
-			"camara": 17
+			"camara": 17,
+			"pop_rua": 154,
+			"pop_rua_fam": 149,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "2513703",
@@ -5735,7 +6355,11 @@
 			"pib_pc": 21103,
 			"prefeito": "JACKSON",
 			"partido": "PP",
-			"camara": 19
+			"camara": 19,
+			"pop_rua": 59,
+			"pop_rua_fam": 59,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "4107652",
@@ -5772,7 +6396,11 @@
 			"pib_pc": 27805,
 			"prefeito": "MARCO MARCONDES",
 			"partido": "PSD",
-			"camara": 13
+			"camara": 13,
+			"pop_rua": 269,
+			"pop_rua_fam": 269,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "4118204",
@@ -5809,7 +6437,11 @@
 			"pib_pc": 104861,
 			"prefeito": "ADRIANO RAMOS",
 			"partido": "REPUBLICANOS",
-			"camara": 19
+			"camara": 19,
+			"pop_rua": 383,
+			"pop_rua_fam": 383,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "2107506",
@@ -5846,7 +6478,11 @@
 			"pib_pc": 11285,
 			"prefeito": "FRED CAMPOS",
 			"partido": "PSB",
-			"camara": 19
+			"camara": 19,
+			"pop_rua": 91,
+			"pop_rua_fam": 91,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "2931350",
@@ -5883,7 +6519,11 @@
 			"pib_pc": 25278,
 			"prefeito": "DOUTOR MARCELO BELITARDO",
 			"partido": "UNIÃO",
-			"camara": 19
+			"camara": 19,
+			"pop_rua": 185,
+			"pop_rua_fam": 185,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3516408",
@@ -5920,7 +6560,11 @@
 			"pib_pc": 37543,
 			"prefeito": "LORENA OLIVEIRA",
 			"partido": "SOLIDARIEDADE",
-			"camara": 13
+			"camara": 13,
+			"pop_rua": 112,
+			"pop_rua_fam": 112,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "4202909",
@@ -5957,7 +6601,11 @@
 			"pib_pc": 78308,
 			"prefeito": "ANDRE VECHI",
 			"partido": "PL",
-			"camara": 15
+			"camara": 15,
+			"pop_rua": 238,
+			"pop_rua_fam": 238,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3168606",
@@ -5994,7 +6642,11 @@
 			"pib_pc": 25763,
 			"prefeito": "MARINHO",
 			"partido": "PL",
-			"camara": 19
+			"camara": 19,
+			"pop_rua": 134,
+			"pop_rua_fam": 133,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3170701",
@@ -6031,7 +6683,11 @@
 			"pib_pc": 73780,
 			"prefeito": "LEONARDO CIACCI",
 			"partido": "PSD",
-			"camara": 15
+			"camara": 15,
+			"pop_rua": 158,
+			"pop_rua_fam": 158,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "4104204",
@@ -6068,7 +6724,11 @@
 			"pib_pc": 51863,
 			"prefeito": "MAURICIO RIVABEM",
 			"partido": "PSD",
-			"camara": 15
+			"camara": 15,
+			"pop_rua": 311,
+			"pop_rua_fam": 310,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "4303103",
@@ -6105,7 +6765,11 @@
 			"pib_pc": 57111,
 			"prefeito": "CRISTIAN WASEM",
 			"partido": "MDB",
-			"camara": 17
+			"camara": 17,
+			"pop_rua": 136,
+			"pop_rua_fam": 136,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3510500",
@@ -6142,7 +6806,11 @@
 			"pib_pc": 43173,
 			"prefeito": "MATEUS SILVA",
 			"partido": "PSD",
-			"camara": 15
+			"camara": 15,
+			"pop_rua": 589,
+			"pop_rua_fam": 587,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3545209",
@@ -6179,7 +6847,11 @@
 			"pib_pc": 85609,
 			"prefeito": "GERALDO GARCIA",
 			"partido": "PP",
-			"camara": 11
+			"camara": 11,
+			"pop_rua": 184,
+			"pop_rua_fam": 184,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "2616407",
@@ -6216,7 +6888,11 @@
 			"pib_pc": 44767,
 			"prefeito": "PAULO ROBERTO",
 			"partido": "MDB",
-			"camara": 19
+			"camara": 19,
+			"pop_rua": 102,
+			"pop_rua_fam": 102,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3525300",
@@ -6253,7 +6929,11 @@
 			"pib_pc": 49012,
 			"prefeito": "IVAN CASSARO",
 			"partido": "PSD",
-			"camara": 17
+			"camara": 17,
+			"pop_rua": 221,
+			"pop_rua_fam": 221,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "5008305",
@@ -6290,7 +6970,11 @@
 			"pib_pc": 111703,
 			"prefeito": "DR CASSIANO MAIA",
 			"partido": "PSDB",
-			"camara": 15
+			"camara": 15,
+			"pop_rua": 197,
+			"pop_rua_fam": 197,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3118304",
@@ -6327,7 +7011,11 @@
 			"pib_pc": 26460,
 			"prefeito": "LEANDRO CHAGAS",
 			"partido": "PRD",
-			"camara": 13
+			"camara": 13,
+			"pop_rua": 94,
+			"pop_rua_fam": 94,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "2304202",
@@ -6364,7 +7052,11 @@
 			"pib_pc": 18661,
 			"prefeito": "ANDRÉ BARRETO",
 			"partido": "PT",
-			"camara": 19
+			"camara": 19,
+			"pop_rua": 137,
+			"pop_rua_fam": 137,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3503307",
@@ -6401,7 +7093,11 @@
 			"pib_pc": 76589,
 			"prefeito": "IRINEU MARRETTO",
 			"partido": "PSD",
-			"camara": 11
+			"camara": 11,
+			"pop_rua": 236,
+			"pop_rua_fam": 235,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "4101408",
@@ -6438,7 +7134,11 @@
 			"pib_pc": 37146,
 			"prefeito": "RODOLFO MOTA",
 			"partido": "UNIÃO",
-			"camara": 11
+			"camara": 11,
+			"pop_rua": 337,
+			"pop_rua_fam": 337,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3300209",
@@ -6475,7 +7175,11 @@
 			"pib_pc": 101458,
 			"prefeito": "DANIELA DE LIVIA",
 			"partido": "MDB",
-			"camara": 17
+			"camara": 17,
+			"pop_rua": 210,
+			"pop_rua_fam": 209,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3304201",
@@ -6512,7 +7216,11 @@
 			"pib_pc": 94649,
 			"prefeito": "TANDE",
 			"partido": "PP",
-			"camara": 17
+			"camara": 17,
+			"pop_rua": 115,
+			"pop_rua_fam": 115,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3171204",
@@ -6549,7 +7257,11 @@
 			"pib_pc": 28050,
 			"prefeito": "ZÉ WILSON",
 			"partido": "PSDB",
-			"camara": 19
+			"camara": 19,
+			"pop_rua": 205,
+			"pop_rua_fam": 205,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3551702",
@@ -6586,7 +7298,11 @@
 			"pib_pc": 71520,
 			"prefeito": "ZEZINHO GIMENEZ",
 			"partido": "MDB",
-			"camara": 19
+			"camara": 19,
+			"pop_rua": 161,
+			"pop_rua_fam": 161,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3202405",
@@ -6623,7 +7339,11 @@
 			"pib_pc": 27204,
 			"prefeito": "RODRIGO BORGES",
 			"partido": "REPUBLICANOS",
-			"camara": 17
+			"camara": 17,
+			"pop_rua": 130,
+			"pop_rua_fam": 129,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "1501709",
@@ -6660,7 +7380,11 @@
 			"pib_pc": 16065,
 			"prefeito": "DR. MÁRIO",
 			"partido": "MDB",
-			"camara": 19
+			"camara": 19,
+			"pop_rua": 94,
+			"pop_rua_fam": 94,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3201506",
@@ -6697,7 +7421,11 @@
 			"pib_pc": 42971,
 			"prefeito": "RENZO VASCONCELOS",
 			"partido": "PSD",
-			"camara": 15
+			"camara": 15,
+			"pop_rua": 246,
+			"pop_rua_fam": 242,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "4101507",
@@ -6734,7 +7462,11 @@
 			"pib_pc": 47974,
 			"prefeito": "RAFAEL CITA",
 			"partido": "PSD",
-			"camara": 15
+			"camara": 15,
+			"pop_rua": 197,
+			"pop_rua_fam": 197,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3506508",
@@ -6771,7 +7503,11 @@
 			"pib_pc": 40902,
 			"prefeito": "SAMANTA BORINI",
 			"partido": "PSD",
-			"camara": 15
+			"camara": 15,
+			"pop_rua": 231,
+			"pop_rua_fam": 230,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "4119509",
@@ -6808,7 +7544,11 @@
 			"pib_pc": 16016,
 			"prefeito": "MARQUINHOS",
 			"partido": "PSD",
-			"camara": 13
+			"camara": 13,
+			"pop_rua": 209,
+			"pop_rua_fam": 205,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "4128104",
@@ -6845,7 +7585,11 @@
 			"pib_pc": 43529,
 			"prefeito": "FERNANDO SCANAVACA",
 			"partido": "REPUBLICANOS",
-			"camara": 10
+			"camara": 10,
+			"pop_rua": 402,
+			"pop_rua_fam": 400,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3302007",
@@ -6880,7 +7624,11 @@
 			"idhm": 0.715,
 			"gini": 0.47,
 			"pib_pc": 97431,
-			"camara": 11
+			"camara": 11,
+			"pop_rua": 234,
+			"pop_rua_fam": 233,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "5208004",
@@ -6917,7 +7665,11 @@
 			"pib_pc": 33807,
 			"prefeito": "SIMONE RIBEIRO",
 			"partido": "PL",
-			"camara": 17
+			"camara": 17,
+			"pop_rua": 245,
+			"pop_rua_fam": 245,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3511102",
@@ -6954,7 +7706,11 @@
 			"pib_pc": 60712,
 			"prefeito": "PADRE OSVALDO",
 			"partido": "PL",
-			"camara": 13
+			"camara": 13,
+			"pop_rua": 83,
+			"pop_rua_fam": 82,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "2103307",
@@ -6991,7 +7747,11 @@
 			"pib_pc": 15822,
 			"prefeito": "CHIQUINHO FC",
 			"partido": "PT",
-			"camara": 19
+			"camara": 19,
+			"pop_rua": 82,
+			"pop_rua_fam": 82,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "2910727",
@@ -7028,7 +7788,11 @@
 			"pib_pc": 37503,
 			"prefeito": "ROBÉRIO OLIVEIRA",
 			"partido": "PSD",
-			"camara": 17
+			"camara": 17,
+			"pop_rua": 111,
+			"pop_rua_fam": 111,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3513504",
@@ -7065,7 +7829,11 @@
 			"pib_pc": 247283,
 			"prefeito": "CESAR",
 			"partido": "PSD",
-			"camara": 15
+			"camara": 15,
+			"pop_rua": 347,
+			"pop_rua_fam": 346,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3522109",
@@ -7102,7 +7870,11 @@
 			"pib_pc": 26285,
 			"prefeito": "TIAGO CERVANTES",
 			"partido": "REPUBLICANOS",
-			"camara": 10
+			"camara": 10,
+			"pop_rua": 166,
+			"pop_rua_fam": 165,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3147907",
@@ -7139,7 +7911,11 @@
 			"pib_pc": 36449,
 			"prefeito": "DIEGO OLIVEIRA",
 			"partido": "PSD",
-			"camara": 11
+			"camara": 11,
+			"pop_rua": 196,
+			"pop_rua_fam": 193,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3104007",
@@ -7176,7 +7952,11 @@
 			"pib_pc": 79212,
 			"prefeito": "ROBSON MAGELA",
 			"partido": "CIDADANIA",
-			"camara": 15
+			"camara": 15,
+			"pop_rua": 157,
+			"pop_rua_fam": 157,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "2919553",
@@ -7213,7 +7993,11 @@
 			"pib_pc": 107118,
 			"prefeito": "JUNIOR MARABÁ",
 			"partido": "PP",
-			"camara": 17
+			"camara": 17,
+			"pop_rua": 248,
+			"pop_rua_fam": 245,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3145208",
@@ -7250,7 +8034,11 @@
 			"pib_pc": 37293,
 			"prefeito": "FABIO AVELAR",
 			"partido": "AVANTE",
-			"camara": 17
+			"camara": 17,
+			"pop_rua": 135,
+			"pop_rua_fam": 133,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3119401",
@@ -7287,7 +8075,11 @@
 			"pib_pc": 22799,
 			"prefeito": "SADI LUCCA",
 			"partido": "PL",
-			"camara": 17
+			"camara": 17,
+			"pop_rua": 88,
+			"pop_rua_fam": 88,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3143906",
@@ -7324,7 +8116,11 @@
 			"pib_pc": 30847,
 			"prefeito": "DR MARCOS GUARINO",
 			"partido": "PSB",
-			"camara": 17
+			"camara": 17,
+			"pop_rua": 87,
+			"pop_rua_fam": 87,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3534708",
@@ -7361,7 +8157,11 @@
 			"pib_pc": 47156,
 			"prefeito": "GUILHERME GONÇALVES",
 			"partido": "PODE",
-			"camara": 15
+			"camara": 15,
+			"pop_rua": 238,
+			"pop_rua_fam": 237,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "2101202",
@@ -7398,7 +8198,11 @@
 			"pib_pc": 18444,
 			"prefeito": "ROBERTO COSTA",
 			"partido": "MDB",
-			"camara": 17
+			"camara": 17,
+			"pop_rua": 37,
+			"pop_rua_fam": 36,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3169901",
@@ -7435,7 +8239,11 @@
 			"pib_pc": 43169,
 			"prefeito": "PROFESSOR JOSE DAMATO",
 			"partido": "PSD",
-			"camara": 15
+			"camara": 15,
+			"pop_rua": 190,
+			"pop_rua_fam": 190,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "2510808",
@@ -7472,7 +8280,11 @@
 			"pib_pc": 24768,
 			"prefeito": "NABOR",
 			"partido": "REPUBLICANOS",
-			"camara": 17
+			"camara": 17,
+			"pop_rua": 53,
+			"pop_rua_fam": 53,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "2928703",
@@ -7509,7 +8321,11 @@
 			"pib_pc": 29386,
 			"prefeito": "GENIVAL",
 			"partido": "PSDB",
-			"camara": 15
+			"camara": 15,
+			"pop_rua": 95,
+			"pop_rua_fam": 95,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "1302504",
@@ -7546,7 +8362,11 @@
 			"pib_pc": 18820,
 			"prefeito": "VALCILEIA MACIEL",
 			"partido": "MDB",
-			"camara": 21
+			"camara": 21,
+			"pop_rua": 139,
+			"pop_rua_fam": 137,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "4104303",
@@ -7583,7 +8403,11 @@
 			"pib_pc": 60261,
 			"prefeito": "DOUGLAS FABRÍCIO",
 			"partido": "CIDADANIA",
-			"camara": 13
+			"camara": 13,
+			"pop_rua": 315,
+			"pop_rua_fam": 314,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "2600054",
@@ -7620,7 +8444,11 @@
 			"pib_pc": 21630,
 			"prefeito": "FLAVIO GADELHA",
 			"partido": "PSB",
-			"camara": 13
+			"camara": 13,
+			"pop_rua": 66,
+			"pop_rua_fam": 66,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3526704",
@@ -7657,7 +8485,11 @@
 			"pib_pc": 50310,
 			"prefeito": "CLAUDEMIR BORGES",
 			"partido": "PSD",
-			"camara": 13
+			"camara": 13,
+			"pop_rua": 157,
+			"pop_rua_fam": 156,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3147105",
@@ -7694,7 +8526,11 @@
 			"pib_pc": 53134,
 			"prefeito": "INÁCIO FRANCO",
 			"partido": "PL",
-			"camara": 17
+			"camara": 17,
+			"pop_rua": 140,
+			"pop_rua_fam": 140,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "5003207",
@@ -7731,7 +8567,11 @@
 			"pib_pc": 43498,
 			"prefeito": "DR. GABRIEL",
 			"partido": "PSB",
-			"camara": 15
+			"camara": 15,
+			"pop_rua": 101,
+			"pop_rua_fam": 100,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3300308",
@@ -7768,7 +8608,11 @@
 			"pib_pc": 34729,
 			"prefeito": "KATIA MIKI",
 			"partido": "SOLIDARIEDADE",
-			"camara": 11
+			"camara": 11,
+			"pop_rua": 145,
+			"pop_rua_fam": 142,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "5006606",
@@ -7805,7 +8649,11 @@
 			"pib_pc": 65964,
 			"prefeito": "EDUARDO CAMPOS",
 			"partido": "PSDB",
-			"camara": 17
+			"camara": 17,
+			"pop_rua": 56,
+			"pop_rua_fam": 53,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "2501807",
@@ -7842,7 +8690,11 @@
 			"pib_pc": 22951,
 			"prefeito": "TACYANA LEITÃO",
 			"partido": "PSB",
-			"camara": 17
+			"camara": 17,
+			"pop_rua": 87,
+			"pop_rua_fam": 83,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "2309706",
@@ -7879,7 +8731,11 @@
 			"pib_pc": 21029,
 			"prefeito": "LARISSSA CAMURÇA",
 			"partido": "UNIÃO",
-			"camara": 17
+			"camara": 17,
+			"pop_rua": 93,
+			"pop_rua_fam": 93,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "4105508",
@@ -7916,7 +8772,11 @@
 			"pib_pc": 50130,
 			"prefeito": "MARCO FRANZATO",
 			"partido": "PSD",
-			"camara": 11
+			"camara": 11,
+			"pop_rua": 172,
+			"pop_rua_fam": 170,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "4202305",
@@ -7953,7 +8813,11 @@
 			"pib_pc": 45893,
 			"prefeito": "SALMIR DA SILVA",
 			"partido": "MDB",
-			"camara": 15
+			"camara": 15,
+			"pop_rua": 198,
+			"pop_rua_fam": 196,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3506102",
@@ -7990,7 +8854,11 @@
 			"pib_pc": 69968,
 			"prefeito": "LUCAS SEREN",
 			"partido": "PL",
-			"camara": 11
+			"camara": 11,
+			"pop_rua": 164,
+			"pop_rua_fam": 160,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3137601",
@@ -8027,7 +8895,11 @@
 			"pib_pc": 37599,
 			"prefeito": "BRENO SALOMÃO",
 			"partido": "CIDADANIA",
-			"camara": 15
+			"camara": 15,
+			"pop_rua": 78,
+			"pop_rua_fam": 78,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3146107",
@@ -8064,7 +8936,11 @@
 			"pib_pc": 90427,
 			"prefeito": "ANGELO OSWALDO",
 			"partido": "PV",
-			"camara": 15
+			"camara": 15,
+			"pop_rua": 73,
+			"pop_rua_fam": 73,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "2906501",
@@ -8101,7 +8977,11 @@
 			"pib_pc": 79440,
 			"prefeito": "ERITON RAMOS",
 			"partido": "PP",
-			"camara": 15
+			"camara": 15,
+			"pop_rua": 95,
+			"pop_rua_fam": 94,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3522604",
@@ -8138,7 +9018,11 @@
 			"pib_pc": 88389,
 			"prefeito": "TONINHO BELLINI",
 			"partido": "PSD",
-			"camara": 13
+			"camara": 13,
+			"pop_rua": 165,
+			"pop_rua_fam": 163,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "2706307",
@@ -8175,7 +9059,11 @@
 			"pib_pc": 19103,
 			"prefeito": "TIA JULIA",
 			"partido": "MDB",
-			"camara": 15
+			"camara": 15,
+			"pop_rua": 100,
+			"pop_rua_fam": 100,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "2309607",
@@ -8212,7 +9100,11 @@
 			"pib_pc": 25472,
 			"prefeito": "EDILSON DAS CASAS",
 			"partido": "UNIÃO",
-			"camara": 15
+			"camara": 15,
+			"pop_rua": 23,
+			"pop_rua_fam": 23,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3306107",
@@ -8249,7 +9141,11 @@
 			"pib_pc": 45595,
 			"prefeito": "SAULO CORREA",
 			"partido": "MDB",
-			"camara": 12
+			"camara": 12,
+			"pop_rua": 88,
+			"pop_rua_fam": 88,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "2503209",
@@ -8284,7 +9180,11 @@
 			"idhm": 0.748,
 			"gini": 0.7,
 			"pib_pc": 61528,
-			"camara": 15
+			"camara": 15,
+			"pop_rua": 18,
+			"pop_rua_fam": 18,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3140001",
@@ -8321,7 +9221,11 @@
 			"pib_pc": 75862,
 			"prefeito": "JULIANO DUARTE",
 			"partido": "PSB",
-			"camara": 15
+			"camara": 15,
+			"pop_rua": 98,
+			"pop_rua_fam": 96,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "1302900",
@@ -8358,7 +9262,11 @@
 			"pib_pc": 11370,
 			"prefeito": "MACELLY VERAS",
 			"partido": "PDT",
-			"camara": 15
+			"camara": 15,
+			"pop_rua": 8,
+			"pop_rua_fam": 8,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3151206",
@@ -8395,7 +9303,11 @@
 			"pib_pc": 60448,
 			"prefeito": "ALEX CESAR",
 			"partido": "UNIÃO",
-			"camara": 15
+			"camara": 15,
+			"pop_rua": 88,
+			"pop_rua_fam": 88,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "3203320",
@@ -8432,7 +9344,11 @@
 			"pib_pc": 169392,
 			"prefeito": "TONINHO BITENCOURT",
 			"partido": "PODE",
-			"camara": 13
+			"camara": 13,
+			"pop_rua": 154,
+			"pop_rua_fam": 154,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		},
 		{
 			"ibge": "4101200",
@@ -8469,7 +9385,11 @@
 			"pib_pc": 55369,
 			"prefeito": "ROZANE OSAKI",
 			"partido": "PSD",
-			"camara": 11
+			"camara": 11,
+			"pop_rua": 39,
+			"pop_rua_fam": 39,
+			"pop_rua_ref": "11/2026",
+			"pop_rua_fonte": "CadÚnico/MDS"
 		}
 	]
 }

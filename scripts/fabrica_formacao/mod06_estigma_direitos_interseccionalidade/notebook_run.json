@@ -4,79 +4,97 @@
   "notebook_id": "11276d41-d940-414b-8763-8ea5d193c624",
   "notebook_title": "Caminhos Brasil - Modulo 06 - Estigma Direitos Humanos Raca e Genero",
   "profile": "saidaepicurista",
-  "executed_at": "2026-12-06T18:25:02.955016+00:00",
+  "executed_at": "2026-12-07T17:46:53.901951+00:00",
   "sources_added": [
     {
       "title": "MDHC Disque 100, Diretrizes CNAS/MDS de Gênero e Direitos Humanos na Rua",
       "type": "file",
-      "source_id": "b50c5046-a10d-47b9-8cd6-df05d161814e",
+      "filename": "mdhc_disque_100_cnas_direitos_humanos.md",
+      "skipped_already_ready": true,
       "ok": true,
-      "wait_ok": true,
-      "output": "{\n  \"source\": {\n    \"id\": \"b50c5046-a10d-47b9-8cd6-df05d161814e\",\n    \"title\": \"MDHC Disque 100, Diretrizes CNAS/MDS de Gênero e Direitos Humanos na Rua\",\n    \"type\": \"unknown\",\n    \"url\": null\n  }\n}",
-      "wait_output": "{\n  \"source_id\": \"b50c5046-a10d-47b9-8cd6-df05d161814e\",\n  \"title\": \"mdhc_disque_100_cnas_direitos_humanos.md\",\n  \"status\": \"ready\",\n  \"status_code\": 2\n}"
+      "wait_ok": true
     },
     {
       "title": "Dados Oficiais Auditáveis — Campinas/SP (IBGE 3509502, Censo FEAC 2024 e IPEA)",
       "type": "file",
-      "source_id": "b0bc4bdd-25f1-46b5-b56b-e95820225b38",
+      "filename": "dados_oficiais_campinas_3509502.md",
+      "skipped_already_ready": true,
       "ok": true,
-      "wait_ok": true,
-      "output": "{\n  \"source\": {\n    \"id\": \"b0bc4bdd-25f1-46b5-b56b-e95820225b38\",\n    \"title\": \"Dados Oficiais Auditáveis — Campinas/SP (IBGE 3509502, Censo FEAC 2024 e IPEA)\",\n    \"type\": \"unknown\",\n    \"url\": null\n  }\n}",
-      "wait_output": "{\n  \"source_id\": \"b0bc4bdd-25f1-46b5-b56b-e95820225b38\",\n  \"title\": \"Dados Oficiais Auditáveis — Campinas/SP (IBGE 3509502, Censo FEAC 2024 e IPEA)\",\n  \"status\": \"ready\",\n  \"status_code\": 2\n}"
+      "wait_ok": true
     },
     {
       "title": "Roteiro Autoral Caminhos Brasil — Módulo 06 (Estigma, Direitos, Raça e Gênero)",
       "type": "file",
-      "source_id": "5d4b96e7-1e4f-4f62-a775-de11541b2e17",
+      "filename": "roteiro_autoral_mod06.md",
+      "skipped_already_ready": true,
       "ok": true,
-      "wait_ok": true,
-      "output": "{\n  \"source\": {\n    \"id\": \"5d4b96e7-1e4f-4f62-a775-de11541b2e17\",\n    \"title\": \"Roteiro Autoral Caminhos Brasil — Módulo 06 (Estigma, Direitos, Raça e Gênero)\",\n    \"type\": \"unknown\",\n    \"url\": null\n  }\n}",
-      "wait_output": "{\n  \"source_id\": \"5d4b96e7-1e4f-4f62-a775-de11541b2e17\",\n  \"title\": \"roteiro_autoral_mod06.md\",\n  \"status\": \"ready\",\n  \"status_code\": 2\n}"
+      "wait_ok": true
     }
   ],
   "artifacts": {
     "audio": {
       "ok": true,
-      "artifact_id": "23dbdc3d-19d3-464c-ac95-9062e544b2eb",
-      "output": "{\n  \"task_id\": \"23dbdc3d-19d3-464c-ac95-9062e544b2eb\",\n  \"status\": \"pending\"\n}"
+      "skipped_already_exists": true,
+      "artifact_id": "23dbdc3d-19d3-464c-ac95-9062e544b2eb"
     },
     "video": {
-      "ok": false,
-      "artifact_id": null,
-      "output": "{\n  \"error\": true,\n  \"code\": \"RATE_LIMITED\",\n  \"message\": \"Error: Rate limited.\",\n  \"recovery_action\": \"none\",\n  \"commit_state\": \"rejected\",\n  \"operation\": \"artifacts.generate\"\n}"
+      "ok": true,
+      "artifact_id": "5de07a0b-a001-4e8e-b4cd-57b5c00fb470",
+      "output": "{\n  \"task_id\": \"5de07a0b-a001-4e8e-b4cd-57b5c00fb470\",\n  \"status\": \"pending\"\n}"
     },
     "slide-deck": {
-      "ok": false,
-      "artifact_id": null,
-      "output": "{\n  \"error\": true,\n  \"code\": \"RATE_LIMITED\",\n  \"message\": \"Error: Rate limited.\",\n  \"recovery_action\": \"none\",\n  \"commit_state\": \"rejected\",\n  \"operation\": \"artifacts.generate\"\n}"
+      "ok": true,
+      "artifact_id": "a97d5bcf-586d-47cc-96cc-deddaeba4bec",
+      "output": "{\n  \"task_id\": \"a97d5bcf-586d-47cc-96cc-deddaeba4bec\",\n  \"status\": \"pending\"\n}"
     },
     "infographic": {
-      "ok": false,
-      "artifact_id": null,
-      "output": "{\n  \"error\": true,\n  \"code\": \"RATE_LIMITED\",\n  \"message\": \"Error: Rate limited.\",\n  \"recovery_action\": \"none\",\n  \"commit_state\": \"rejected\",\n  \"operation\": \"artifacts.generate\"\n}"
+      "ok": true,
+      "artifact_id": "5f809db3-d343-45bd-a27d-23bc205172c4",
+      "output": "{\n  \"task_id\": \"5f809db3-d343-45bd-a27d-23bc205172c4\",\n  \"status\": \"pending\"\n}"
     },
     "mind-map": {
-      "ok": false,
+      "ok": true,
       "artifact_id": null,
-      "output": "{\n  \"error\": true,\n  \"code\": \"RATE_LIMITED\",\n  \"message\": \"Error: Rate limited.\",\n  \"recovery_action\": \"none\",\n  \"commit_state\": \"rejected\",\n  \"operation\": \"create_artifact\"\n}"
+      "output": "{\n  \"mind_map\": {\n    \"name\": \"Módulo 6: Estigma, Direitos Humanos, Raça e Gênero\",\n    \"children\": [\n      {\n        \"name\": \"Aporofobia e Racismo Estrutural\",\n        \"children\": [\n          {\n            \"name\": \"Aporofobia: Aversão e hostilidade à pobreza\"\n          },\n          {\n            \"name\": \"Sobrerrepresentação Racial: 67,8% pretos e pardos em Campinas\"\n          },\n          {\n            \"name\": \"Manifestações: Seletividade policial e exclusão no trabalho\"\n          }\n        ]\n      },\n      {\n        \"name\": \"Mulheres em Situação de Rua\",\n        \"children\": [\n          {\n            \"name\": \"Violência: Alta exposição à violência física e sexual\"\n          },\n          {\n            \"name\": \"Pobreza Menstrual: Falta de absorventes, água limpa e banheiros seguros\"\n          },\n          {\n            \"name\": \"Guarda de Filhos: Medo de intervenções punitivas e afastamento dos abrigos\"\n          }\n        ]\n      },\n      {\n        \"name\": \"População LGBTQIA+ e o SUAS\",\n        \"children\": [\n          {\n            \"name\": \"Expulsão Familiar: Rompimento precoce e chegada às ruas\"\n          },\n          {\n            \"name\": \"Barreiras de Acolhimento: Organização binária rígida\"\n          },\n          {\n            \"name\": \"Identidade de Gênero: Respeito obrigatório ao nome social (CNAS/MDS)\"\n          }\n        ]\n      },\n      {\n        \"name\": \"Atendimento Digno e Postura Profissional\",\n        \"children\": [\n          {\n            \"name\": \"Nome Escolhido: Chamar a pessoa pelo nome de preferência\"\n          },\n          {\n            \"name\": \"Postura Anti-estigmatizante: Olhar na mesma altura e garantir privacidade\"\n          },\n          {\n            \"name\": \"Mediação no Balcão: Garantir atendimento público igualitário\"\n          }\n        ]\n      },\n      {\n        \"name\": \"Exigibilidade de Direitos e Canais\",\n        \"children\": [\n          {\n            \"name\": \"Consentimento Prévio: Registro de fatos apoiado pela vítima\"\n          },\n          {\n            \"name\": \"Disque 100: Ouvidoria Nacional de Direitos Humanos (MDHC)\"\n          },\n          {\n            \"name\": \"Defensoria Pública: Assistência jurídica gratuita\"\n          },\n          {\n            \"name\": \"Ministério Público: Fiscalização e combate à arquitetura hostil\"\n          }\n        ]\n      }\n    ]\n  },\n  \"note_id\": \"a07cff67-26d2-4b7e-bd43-14c11ab7c130\",\n  \"kind\": \"interactive\"\n}"
     },
     "flashcards": {
-      "ok": false,
-      "artifact_id": null,
-      "output": "{\n  \"error\": true,\n  \"code\": \"RATE_LIMITED\",\n  \"message\": \"Error: Rate limited.\",\n  \"recovery_action\": \"none\",\n  \"commit_state\": \"rejected\",\n  \"operation\": \"artifacts.generate\"\n}"
+      "ok": true,
+      "artifact_id": "80acd016-404e-41cf-90af-545904c85f16",
+      "output": "{\n  \"task_id\": \"80acd016-404e-41cf-90af-545904c85f16\",\n  \"status\": \"pending\"\n}"
     },
     "quiz": {
-      "ok": false,
-      "artifact_id": null,
-      "output": "{\n  \"error\": true,\n  \"code\": \"RATE_LIMITED\",\n  \"message\": \"Error: Rate limited.\",\n  \"recovery_action\": \"none\",\n  \"commit_state\": \"rejected\",\n  \"operation\": \"artifacts.generate\"\n}"
+      "ok": true,
+      "artifact_id": "19fe8061-da3e-49e2-ba10-38d90d8d17cb",
+      "output": "{\n  \"task_id\": \"19fe8061-da3e-49e2-ba10-38d90d8d17cb\",\n  \"status\": \"pending\"\n}"
     }
   },
+  "rate_limited": false,
   "download_summary": {
     "waited": [
       {
-        "artifact_id": "23dbdc3d-19d3-464c-ac95-9062e544b2eb",
+        "artifact_id": "19fe8061-da3e-49e2-ba10-38d90d8d17cb",
         "ok": true,
-        "output": "{\n  \"artifact_id\": \"23dbdc3d-19d3-464c-ac95-9062e544b2eb\",\n  \"status\": \"completed\",\n  \"url\": \"https://lh3.googleusercontent.com/notebooklm/ABzcPv1AWqEiIObhAL0bjV2ViCSCidYAlZzGpLvDlVxVZk1G7j04vQ9U3mN7KSfp6Jky2ubHtEOro5U_CwiI85KFD9E1AQ5pttNaCaQ19dQVyzwc4fPrJYLhjCszHfRWQHyZRYeIWomXXcaPmj9YShUr5nn7xZ_QlSQ=dv-mp2\",\n  \"error\": null\n}"
+        "output": "{\n  \"artifact_id\": \"19fe8061-da3e-49e2-ba10-38d90d8d17cb\",\n  \"status\": \"completed\",\n  \"url\": null,\n  \"error\": null\n}"
+      },
+      {
+        "artifact_id": "80acd016-404e-41cf-90af-545904c85f16",
+        "ok": true,
+        "output": "{\n  \"artifact_id\": \"80acd016-404e-41cf-90af-545904c85f16\",\n  \"status\": \"completed\",\n  \"url\": null,\n  \"error\": null\n}"
+      },
+      {
+        "artifact_id": "a97d5bcf-586d-47cc-96cc-deddaeba4bec",
+        "ok": true,
+        "output": "{\n  \"artifact_id\": \"a97d5bcf-586d-47cc-96cc-deddaeba4bec\",\n  \"status\": \"completed\",\n  \"url\": \"https://contribution.usercontent.google.com/download?c=Cgpub3RlYm9va2xtEkYSD2FydGlmYWN0c19tZWRpYRozCiQyNDc4M2Q5OC00Yjg4LTQ3NzQtYTgwZC1lMmJmMzA2YTRmNDISCxIHEMTU5qL1EBgB&filename=Cartografia_da_Cidadania.pdf&opi=96797242\",\n  \"error\": null\n}"
+      },
+      {
+        "artifact_id": "5de07a0b-a001-4e8e-b4cd-57b5c00fb470",
+        "ok": true,
+        "output": "{\n  \"artifact_id\": \"5de07a0b-a001-4e8e-b4cd-57b5c00fb470\",\n  \"status\": \"completed\",\n  \"url\": \"https://lh3.googleusercontent.com/notebooklm/ABzcPv367zyFo5yBje26vpCwSCxNI6eBhK9sR8v9kl2eOf0maXmGbYzqTxJX3LvPJLysppQIMMyXWyyxIIudeWXrVC_E-avUneyxEPmTPqHJEbkzgMjl5ymogNLGrQa2_jNJ1p3zqY0G9YHJGZAJjDLckEqd_uO39rk=m22-dv\",\n  \"error\": null\n}"
+      },
+      {
+        "artifact_id": "5f809db3-d343-45bd-a27d-23bc205172c4",
+        "ok": true,
+        "output": "{\n  \"artifact_id\": \"5f809db3-d343-45bd-a27d-23bc205172c4\",\n  \"status\": \"completed\",\n  \"url\": \"https://lh3.googleusercontent.com/notebooklm/ABzcPv3-UGNL8R0088MkV_OovrHFXDHa_OrI5r-ILx3rhbq4I5T74z_zZimTw6Jk7bCiFjc3c1S09QxN57ENuF5N__kQvcXZl3ESwAAXBQjVd8OHKuohgJUrJjV8QWY4L5hzCltD3xzZpIYQsTceoDczDOlQPw7ZUT0=w2752-d-h1536-mp2\",\n  \"error\": null\n}"
       }
     ],
     "downloads": {
@@ -86,45 +104,102 @@
         "output": "{\n  \"operation\": \"download_single\",\n  \"artifact\": {\n    \"id\": \"23dbdc3d-19d3-464c-ac95-9062e544b2eb\",\n    \"title\": \"Da carteira assinada para as ruas\",\n    \"selection_reason\": \"only artifact\"\n  },\n  \"output_path\": \"/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/estigma-direitos-interseccionalidade/podcast.m4a\",\n  \"status\": \"downloaded\"\n}"
       },
       "video": {
-        "ok": false,
-        "path": null,
-        "output": "{\n  \"error\": \"No completed video artifacts found\",\n  \"suggestion\": \"Generate one with: notebooklm generate video\"\n}"
+        "ok": true,
+        "path": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/estigma-direitos-interseccionalidade/video_mod06.mp4",
+        "output": "{\n  \"operation\": \"download_single\",\n  \"artifact\": {\n    \"id\": \"5de07a0b-a001-4e8e-b4cd-57b5c00fb470\",\n    \"title\": \"Estigma e Direitos nas Ruas\",\n    \"selection_reason\": \"only artifact\"\n  },\n  \"output_path\": \"/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/estigma-direitos-interseccionalidade/video_mod06.mp4\",\n  \"status\": \"downloaded\"\n}"
       },
       "slide-deck": {
-        "ok": false,
-        "path": null,
-        "output": "{\n  \"error\": \"No completed slide-deck artifacts found\",\n  \"suggestion\": \"Generate one with: notebooklm generate slide-deck\"\n}"
+        "ok": true,
+        "path": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/estigma-direitos-interseccionalidade/slides_mod06.pdf",
+        "output": "{\n  \"operation\": \"download_single\",\n  \"artifact\": {\n    \"id\": \"a97d5bcf-586d-47cc-96cc-deddaeba4bec\",\n    \"title\": \"Cartografia da Cidadania\",\n    \"selection_reason\": \"only artifact\"\n  },\n  \"output_path\": \"/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/estigma-direitos-interseccionalidade/slides_mod06.pdf\",\n  \"status\": \"downloaded\"\n}"
       },
       "infographic": {
-        "ok": false,
-        "path": null,
-        "output": "{\n  \"error\": \"No completed infographic artifacts found\",\n  \"suggestion\": \"Generate one with: notebooklm generate infographic\"\n}"
+        "ok": true,
+        "path": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/estigma-direitos-interseccionalidade/infografico_mod06.png",
+        "output": "{\n  \"operation\": \"download_single\",\n  \"artifact\": {\n    \"id\": \"5f809db3-d343-45bd-a27d-23bc205172c4\",\n    \"title\": \"Direitos Humanos na Rua\",\n    \"selection_reason\": \"only artifact\"\n  },\n  \"output_path\": \"/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/estigma-direitos-interseccionalidade/infografico_mod06.png\",\n  \"status\": \"downloaded\"\n}"
       },
       "mind-map": {
-        "ok": false,
-        "path": null,
-        "output": "{\n  \"error\": \"No completed mind-map artifacts found\",\n  \"suggestion\": \"Generate one with: notebooklm generate mind-map\"\n}"
+        "ok": true,
+        "path": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/estigma-direitos-interseccionalidade/mapa_mental_mod06.json",
+        "output": "{\n  \"operation\": \"download_single\",\n  \"artifact\": {\n    \"id\": \"a07cff67-26d2-4b7e-bd43-14c11ab7c130\",\n    \"title\": \"Human Rights Mind Map\",\n    \"selection_reason\": \"only artifact\"\n  },\n  \"output_path\": \"/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/estigma-direitos-interseccionalidade/mapa_mental_mod06.json\",\n  \"status\": \"downloaded\"\n}"
       },
       "flashcards": {
-        "ok": false,
-        "path": null,
-        "output": "{\n  \"error\": \"No completed flashcards artifacts found\",\n  \"suggestion\": \"Generate one with: notebooklm generate flashcards\"\n}"
+        "ok": true,
+        "path": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/estigma-direitos-interseccionalidade/flashcards_mod06.json",
+        "output": "{\n  \"operation\": \"download_single\",\n  \"artifact\": {\n    \"id\": \"80acd016-404e-41cf-90af-545904c85f16\",\n    \"title\": \"População de Rua Flashcards\",\n    \"selection_reason\": \"only artifact\"\n  },\n  \"output_path\": \"/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/estigma-direitos-interseccionalidade/flashcards_mod06.json\",\n  \"status\": \"downloaded\"\n}"
       },
       "quiz": {
-        "ok": false,
-        "path": null,
-        "output": "{\n  \"error\": \"No completed quiz artifacts found\",\n  \"suggestion\": \"Generate one with: notebooklm generate quiz\"\n}"
+        "ok": true,
+        "path": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/estigma-direitos-interseccionalidade/quiz_mod06.json",
+        "output": "{\n  \"operation\": \"download_single\",\n  \"artifact\": {\n    \"id\": \"19fe8061-da3e-49e2-ba10-38d90d8d17cb\",\n    \"title\": \"População Quiz\",\n    \"selection_reason\": \"only artifact\"\n  },\n  \"output_path\": \"/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/estigma-direitos-interseccionalidade/quiz_mod06.json\",\n  \"status\": \"downloaded\"\n}"
       }
     },
     "logo_cleanup": {
       "skipped": false,
       "media_dir": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/estigma-direitos-interseccionalidade",
-      "processed": []
+      "processed": [
+        {
+          "path": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/estigma-direitos-interseccionalidade/video_mod06.mp4",
+          "kind": "video",
+          "width": 1280,
+          "height": 720,
+          "codec": "h264",
+          "box": [
+            1139,
+            688,
+            135,
+            25
+          ],
+          "ok": true
+        },
+        {
+          "path": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/estigma-direitos-interseccionalidade/infografico_mod06.png",
+          "kind": "image",
+          "preset": "infographic",
+          "mode": "RGBA",
+          "width": 2752,
+          "height": 1536,
+          "box": [
+            2454,
+            1471,
+            2746,
+            1532
+          ],
+          "ok": true
+        },
+        {
+          "path": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/estigma-direitos-interseccionalidade/slides_mod06.pdf",
+          "kind": "pdf",
+          "pages": 13,
+          "dpi": 72,
+          "box": [
+            1254,
+            741,
+            1370,
+            761
+          ],
+          "ok": true
+        }
+      ]
     },
     "media_optimization": {
       "skipped": false,
       "media_dir": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/estigma-direitos-interseccionalidade",
       "processed": [
+        {
+          "ok": true,
+          "kind": "video",
+          "src": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/estigma-direitos-interseccionalidade/video_mod06.mp4",
+          "dest": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/estigma-direitos-interseccionalidade/video_mod06.mp4",
+          "size_before": 16441656,
+          "size_after": 8206407,
+          "reduction_pct": 50.09,
+          "kept_original": false,
+          "duration": 486.75,
+          "width": 1280,
+          "height": 720,
+          "bit_rate": 134876
+        },
         {
           "ok": true,
           "kind": "audio",
@@ -136,11 +211,26 @@
           "kept_original": false,
           "duration": 1368.375011,
           "bit_rate": 50313
+        },
+        {
+          "ok": true,
+          "kind": "pdf",
+          "src": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/estigma-direitos-interseccionalidade/slides_mod06.pdf",
+          "dest": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/estigma-direitos-interseccionalidade/slides_mod06.pdf",
+          "size_before": 3366215,
+          "size_after": 2376471,
+          "reduction_pct": 29.4,
+          "kept_original": false,
+          "pages": 13,
+          "dpi": 72,
+          "quality": 82
         }
       ]
     },
     "media_manifest": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/scripts/fabrica_formacao/midias_manifest.json",
-    "copied_videos": []
+    "copied_videos": [
+      "/home/dan/Área de trabalho/OUTPUTS_VIDEOS_CENTRAL/caminhos_brasil/mod06_estigma_direitos_interseccionalidade/video_mod06.mp4"
+    ]
   },
   "next_steps": [
     "Baixar e auditar quando prontos: python3 scripts/fabrica_formacao/rodar_modulo_piloto.py --manifest scripts/fabrica_formacao/mod06_estigma_direitos_interseccionalidade/sources_manifest.json --download-only 11276d41-d940-414b-8763-8ea5d193c624",

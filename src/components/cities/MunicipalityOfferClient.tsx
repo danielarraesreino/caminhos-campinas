@@ -19,6 +19,7 @@ import {
 	Scale,
 	ShieldCheck,
 	Target,
+	Users,
 } from "lucide-react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
@@ -190,6 +191,27 @@ export function MunicipalityOfferClient({
 	};
 
 	const pop22 = effectiveCity.population_general?.total;
+	const popRua = effectiveCity.population_pop_rua;
+	const cadunicoCount =
+		popRua?.cadunico_count ??
+		(popRua?.source_org?.includes("Cadastro Único") ? popRua.official : null);
+	const cadunicoFamilies = popRua?.cadunico_families ?? null;
+	const cadunicoRef =
+		popRua?.cadunico_reference ||
+		(popRua?.reference_month && popRua?.reference_year
+			? `${String(popRua.reference_month).padStart(2, "0")}/${popRua.reference_year}`
+			: null);
+	const cadunicoSourceOrg =
+		popRua?.cadunico_source_org ||
+		(popRua?.source_org?.includes("Cadastro Único")
+			? popRua.source_org
+			: "MDS / SAGICAD / DECAU — Cadastro Único (VIS Data 3)");
+	const cadunicoSourceUrl =
+		popRua?.cadunico_source_url || popRua?.source_url || null;
+	const hasDistinctLocalCensus =
+		popRua?.official != null &&
+		!popRua.source_org.includes("Cadastro Único") &&
+		popRua.verification_status === "verified";
 	const verifiedActions =
 		effectiveCity.ods_accountability?.verified_actions || [];
 
@@ -373,6 +395,103 @@ export function MunicipalityOfferClient({
 									: "—"}
 							</strong>
 						</div>
+					</div>
+
+					{/* População em Situação de Rua (CadÚnico Federal + Censo Municipal quando houver) */}
+					<div className="rounded-2xl bg-[#0B0E14] border border-[#E5A93B]/30 p-5 space-y-3">
+						<div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+							<div className="flex items-center gap-2">
+								<Users className="w-4 h-4 text-[#E5A93B] shrink-0" />
+								<span className="text-xs font-mono uppercase tracking-wider text-[#E5A93B]">
+									População em Situação de Rua (Pessoas Cadastradas no
+									Município)
+								</span>
+							</div>
+							{cadunicoRef && (
+								<span className="text-[11px] font-mono text-[#9BA3B0]">
+									Competência CadÚnico: {cadunicoRef}
+								</span>
+							)}
+						</div>
+
+						{hasDistinctLocalCensus ? (
+							<div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+								<div className="rounded-xl bg-[#121722] border border-white/10 p-3.5 space-y-1">
+									<span className="text-[10px] font-mono uppercase tracking-wider text-[#9BA3B0] block">
+										Cadastro Único Federal ({cadunicoRef || "MDS"})
+									</span>
+									<strong className="text-2xl font-extrabold text-[#E5A93B] block">
+										{cadunicoCount != null
+											? `${cadunicoCount.toLocaleString("pt-BR")} pessoas`
+											: "—"}
+									</strong>
+									<span className="text-xs text-[#9BA3B0] block">
+										{cadunicoFamilies != null
+											? `${cadunicoFamilies.toLocaleString("pt-BR")} famílias cadastradas`
+											: "Registro federal sem endereço fixo"}
+									</span>
+								</div>
+								<div className="rounded-xl bg-[#121722] border border-[#2BB673]/30 p-3.5 space-y-1">
+									<span className="text-[10px] font-mono uppercase tracking-wider text-[#2BB673] block">
+										Censo Municipal Presencial ({popRua?.reference_year})
+									</span>
+									<strong className="text-2xl font-extrabold text-[#F5F3EE] block">
+										{popRua?.official != null
+											? `${popRua.official.toLocaleString("pt-BR")} pessoas`
+											: "—"}
+									</strong>
+									<span className="text-xs text-[#9BA3B0] block">
+										{popRua?.source_org}
+										{popRua?.ngo_estimate != null
+											? ` · Estimativa rede social: ~${popRua.ngo_estimate.toLocaleString("pt-BR")}`
+											: ""}
+									</span>
+								</div>
+							</div>
+						) : cadunicoCount != null ? (
+							<div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+								<strong className="text-2xl sm:text-3xl font-extrabold text-[#E5A93B]">
+									{cadunicoCount.toLocaleString("pt-BR")} pessoas
+								</strong>
+								{cadunicoFamilies != null && (
+									<span className="text-sm font-semibold text-[#F5F3EE]">
+										({cadunicoFamilies.toLocaleString("pt-BR")} famílias)
+									</span>
+								)}
+								<span className="text-xs text-[#9BA3B0]">
+									inscritas no Cadastro Único do Governo Federal em{" "}
+									{effectiveCity.nome}/{effectiveCity.uf}
+								</span>
+							</div>
+						) : (
+							<p className="text-xs text-[#9BA3B0]">
+								Contagem oficial em integração com o Cadastro Único federal /
+								censo municipal.
+							</p>
+						)}
+
+						<p className="text-xs text-[#9BA3B0] leading-relaxed">
+							<strong className="text-[#F5F3EE]">Em linguagem simples:</strong>{" "}
+							o Cadastro Único (CadÚnico) registra quantas pessoas em situação
+							de rua já foram atendidas e incluídas no cadastro social federal
+							no município. Como há subnotificação natural nas ruas, esse valor
+							representa o piso oficial registrado — contagens locais
+							presenciais ajudam a enxergar quem ainda está fora do cadastro.
+						</p>
+
+						{cadunicoSourceUrl && (
+							<div className="pt-1">
+								<a
+									href={cadunicoSourceUrl}
+									target="_blank"
+									rel="noopener noreferrer"
+									className="inline-flex items-center gap-1.5 text-[11px] font-mono text-sky-400 hover:underline"
+								>
+									Fonte oficial: {cadunicoSourceOrg} ({cadunicoRef || "MDS"})
+									<ExternalLink className="w-3 h-3" />
+								</a>
+							</div>
+						)}
 					</div>
 				</section>
 
@@ -870,10 +989,10 @@ export function MunicipalityOfferClient({
 								<ShieldCheck className="w-4 h-4 text-[#2BB673] shrink-0 mt-0.5" />
 								<span>
 									Transparência: esta página exibe exclusivamente dados públicos
-									abertos (IBGE, MDS/SUAS, CNES/SUS, IPEA, Ipeadata e TSE 2024).
-									A presença de {effectiveCity.nome}/{effectiveCity.uf} não
-									representa convênio nem patrocínio da prefeitura local até
-									validação formal.
+									abertos (IBGE, MDS/SUAS, MDS/CadÚnico VIS Data 3, CNES/SUS,
+									IPEA, Ipeadata e TSE 2024). A presença de {effectiveCity.nome}
+									/{effectiveCity.uf} não representa convênio nem patrocínio da
+									prefeitura local até validação formal.
 								</span>
 							</p>
 						</div>

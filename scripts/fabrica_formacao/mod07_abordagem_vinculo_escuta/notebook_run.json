@@ -4,96 +4,114 @@
   "notebook_id": "27f57cbd-d9ab-41df-8fdb-622b8e56a803",
   "notebook_title": "Caminhos Brasil - Modulo 07 - Abordagem Vinculo e Escuta Qualificada",
   "profile": "saidaepicurista",
-  "executed_at": "2026-12-06T18:27:55.061120+00:00",
+  "executed_at": "2026-12-07T18:02:17.263492+00:00",
   "sources_added": [
     {
       "title": "CBO 5153-05 (MTE) — Educador Social e Caderno SEAS (MDS)",
       "type": "file",
-      "source_id": "e95e68bd-9345-494d-b4c5-e6346603b06f",
+      "filename": "cbo_5153_05_mte_caderno_seas_mds.md",
+      "skipped_already_ready": true,
       "ok": true,
-      "wait_ok": true,
-      "output": "{\n  \"source\": {\n    \"id\": \"e95e68bd-9345-494d-b4c5-e6346603b06f\",\n    \"title\": \"CBO 5153-05 (MTE) — Educador Social e Caderno SEAS (MDS)\",\n    \"type\": \"unknown\",\n    \"url\": null\n  }\n}",
-      "wait_output": "{\n  \"source_id\": \"e95e68bd-9345-494d-b4c5-e6346603b06f\",\n  \"title\": \"cbo_5153_05_mte_caderno_seas_mds.md\",\n  \"status\": \"ready\",\n  \"status_code\": 2\n}"
+      "wait_ok": true
     },
     {
       "title": "Decreto Federal nº 7.053/2009 — Diretrizes Pop Rua (Câmara / Senado)",
       "type": "file",
-      "source_id": "17d589bc-685b-43c9-8811-1c1866b99f02",
+      "filename": "decreto_7053_2009_camara_senado.md",
+      "skipped_already_ready": true,
       "ok": true,
-      "wait_ok": true,
-      "output": "{\n  \"source\": {\n    \"id\": \"17d589bc-685b-43c9-8811-1c1866b99f02\",\n    \"title\": \"Decreto Federal nº 7.053/2009 — Diretrizes Pop Rua (Câmara / Senado)\",\n    \"type\": \"unknown\",\n    \"url\": null\n  }\n}",
-      "wait_output": "{\n  \"source_id\": \"17d589bc-685b-43c9-8811-1c1866b99f02\",\n  \"title\": \"decreto_7053_2009_camara_senado.md\",\n  \"status\": \"ready\",\n  \"status_code\": 2\n}"
+      "wait_ok": true
     },
     {
       "title": "Roteiro Autoral Caminhos Brasil — Módulo 07 (Abordagem, Vínculo e Escuta)",
       "type": "file",
-      "source_id": "8424b2a9-ffbc-4ab3-a455-f74859cc3390",
+      "filename": "roteiro_autoral_mod07.md",
+      "skipped_already_ready": true,
       "ok": true,
-      "wait_ok": true,
-      "output": "{\n  \"source\": {\n    \"id\": \"8424b2a9-ffbc-4ab3-a455-f74859cc3390\",\n    \"title\": \"Roteiro Autoral Caminhos Brasil — Módulo 07 (Abordagem, Vínculo e Escuta)\",\n    \"type\": \"unknown\",\n    \"url\": null\n  }\n}",
-      "wait_output": "{\n  \"source_id\": \"8424b2a9-ffbc-4ab3-a455-f74859cc3390\",\n  \"title\": \"Roteiro Autoral Caminhos Brasil — Módulo 07 (Abordagem, Vínculo e Escuta)\",\n  \"status\": \"ready\",\n  \"status_code\": 2\n}"
+      "wait_ok": true
     }
   ],
   "artifacts": {
     "audio": {
-      "ok": false,
-      "artifact_id": null,
-      "output": "{\n  \"error\": true,\n  \"code\": \"RATE_LIMITED\",\n  \"message\": \"Error: Rate limited.\",\n  \"recovery_action\": \"none\",\n  \"commit_state\": \"rejected\",\n  \"operation\": \"artifacts.generate\"\n}"
+      "ok": true,
+      "artifact_id": "963d4f52-f6cc-4986-bb2d-fdf48052fe7a",
+      "output": "{\n  \"task_id\": \"963d4f52-f6cc-4986-bb2d-fdf48052fe7a\",\n  \"status\": \"pending\"\n}"
     },
     "video": {
-      "ok": false,
-      "artifact_id": null,
-      "output": "{\n  \"error\": true,\n  \"code\": \"RATE_LIMITED\",\n  \"message\": \"Error: Rate limited.\",\n  \"recovery_action\": \"none\",\n  \"commit_state\": \"rejected\",\n  \"operation\": \"artifacts.generate\"\n}"
+      "ok": true,
+      "artifact_id": "854eb5f1-73c5-4b92-bd6f-2bd96b3ba9be",
+      "output": "{\n  \"task_id\": \"854eb5f1-73c5-4b92-bd6f-2bd96b3ba9be\",\n  \"status\": \"pending\"\n}"
     },
     "slide-deck": {
-      "ok": false,
-      "artifact_id": null,
-      "output": "{\n  \"error\": true,\n  \"code\": \"RATE_LIMITED\",\n  \"message\": \"Error: Rate limited.\",\n  \"recovery_action\": \"none\",\n  \"commit_state\": \"rejected\",\n  \"operation\": \"artifacts.generate\"\n}"
+      "ok": true,
+      "artifact_id": "645efadc-96c6-480f-a2e7-9343e70ce1c9",
+      "output": "{\n  \"task_id\": \"645efadc-96c6-480f-a2e7-9343e70ce1c9\",\n  \"status\": \"pending\"\n}"
     },
     "infographic": {
       "ok": true,
-      "artifact_id": "8df8dda8-46d5-4923-9085-31e6b528f424",
-      "output": "{\n  \"task_id\": \"8df8dda8-46d5-4923-9085-31e6b528f424\",\n  \"status\": \"pending\"\n}"
+      "skipped_already_exists": true,
+      "artifact_id": "8df8dda8-46d5-4923-9085-31e6b528f424"
     },
     "mind-map": {
-      "ok": false,
+      "ok": true,
       "artifact_id": null,
-      "output": "{\n  \"error\": true,\n  \"code\": \"RATE_LIMITED\",\n  \"message\": \"Error: Rate limited.\",\n  \"recovery_action\": \"none\",\n  \"commit_state\": \"rejected\",\n  \"operation\": \"create_artifact\"\n}"
+      "output": "{\n  \"mind_map\": {\n    \"name\": \"Módulo 7 — Abordagem, Vínculo e Escuta\",\n    \"children\": [\n      {\n        \"name\": \"CBO 5153-05 (Educador Social)\",\n        \"children\": [\n          {\n            \"name\": \"Papel Oficial\",\n            \"children\": [\n              {\n                \"name\": \"Fortalecer autonomia e cidadania\"\n              },\n              {\n                \"name\": \"Promover cultura, convivência e direitos\"\n              },\n              {\n                \"name\": \"Atuar como mediador de vínculos\"\n              }\n            ]\n          },\n          {\n            \"name\": \"Limites da Função\",\n            \"children\": [\n              {\n                \"name\": \"Não substitui assistentes sociais ou psicólogos\"\n              },\n              {\n                \"name\": \"Não realiza policiamento ou fiscalização punitiva\"\n              }\n            ]\n          },\n          {\n            \"name\": \"Rede Interdisciplinar\",\n            \"children\": [\n              {\n                \"name\": \"SUAS: CRAS, CREAS, Centro POP e SEAS\"\n              },\n              {\n                \"name\": \"SUS: Consultório na Rua, UBS e CAPS\"\n              }\n            ]\n          }\n        ]\n      },\n      {\n        \"name\": \"Abordagem Ética na Calçada\",\n        \"children\": [\n          {\n            \"name\": \"Técnicas de Aproximação\",\n            \"children\": [\n              {\n                \"name\": \"Respeitar espaço físico, sono e privacidade\"\n              },\n              {\n                \"name\": \"Anunciar-se de frente com voz tranquila\"\n              },\n              {\n                \"name\": \"Nivelar a altura do olhar\"\n              },\n              {\n                \"name\": \"Pedir licença antes de agir ou sentar\"\n              }\n            ]\n          },\n          {\n            \"name\": \"Proibições e Cuidados\",\n            \"children\": [\n              {\n                \"name\": \"Nunca surpreender por trás\"\n              },\n              {\n                \"name\": \"Nunca mexer em mochilas ou cobertores\"\n              },\n              {\n                \"name\": \"Nunca fotografar sem consentimento livre\"\n              }\n            ]\n          }\n        ]\n      },\n      {\n        \"name\": \"Escuta Qualificada (Freireana)\",\n        \"children\": [\n          {\n            \"name\": \"Diretrizes Práticas\",\n            \"children\": [\n              {\n                \"name\": \"Partir da realidade concreta\"\n              },\n              {\n                \"name\": \"Priorizar a demanda expressa pela pessoa\"\n              },\n              {\n                \"name\": \"Praticar escuta sem julgamento moral\"\n              }\n            ]\n          }\n        ]\n      },\n      {\n        \"name\": \"Transparência nos Combinados\",\n        \"children\": [\n          {\n            \"name\": \"Regra da Confiança\",\n            \"children\": [\n              {\n                \"name\": \"Nunca prometer vaga de abrigo incerta\"\n              },\n              {\n                \"name\": \"Evitar promessas impossíveis de cumprir\"\n              }\n            ]\n          },\n          {\n            \"name\": \"Ações Verificáveis\",\n            \"children\": [\n              {\n                \"name\": \"Confirmar horário e telefonar na frente\"\n              },\n              {\n                \"name\": \"Ir junto até o serviço combinado\"\n              },\n              {\n                \"name\": \"Preservar vínculo mesmo com falhas do Estado\"\n              }\n            ]\n          }\n        ]\n      },\n      {\n        \"name\": \"Cuidado e Sustentabilidade da Equipe\",\n        \"children\": [\n          {\n            \"name\": \"Estratégias de Proteção\",\n            \"children\": [\n              {\n                \"name\": \"Estabelecer limites claros de atuação\"\n              },\n              {\n                \"name\": \"Trabalhar em dupla ou equipe\"\n              },\n              {\n                \"name\": \"Manter registro ético de campo\"\n              },\n              {\n                \"name\": \"Buscar suporte institucional contra burnout\"\n              }\n            ]\n          }\n        ]\n      }\n    ]\n  },\n  \"note_id\": \"d9b70eb0-6ff1-4fe5-ab90-41c92363a837\",\n  \"kind\": \"interactive\"\n}"
     },
     "flashcards": {
-      "ok": false,
-      "artifact_id": null,
-      "output": "{\n  \"error\": true,\n  \"code\": \"RATE_LIMITED\",\n  \"message\": \"Error: Rate limited.\",\n  \"recovery_action\": \"none\",\n  \"commit_state\": \"rejected\",\n  \"operation\": \"artifacts.generate\"\n}"
+      "ok": true,
+      "artifact_id": "07439091-2b20-492f-ba70-57886d200557",
+      "output": "{\n  \"task_id\": \"07439091-2b20-492f-ba70-57886d200557\",\n  \"status\": \"pending\"\n}"
     },
     "quiz": {
-      "ok": false,
-      "artifact_id": null,
-      "output": "{\n  \"error\": true,\n  \"code\": \"RATE_LIMITED\",\n  \"message\": \"Error: Rate limited.\",\n  \"recovery_action\": \"none\",\n  \"commit_state\": \"rejected\",\n  \"operation\": \"artifacts.generate\"\n}"
+      "ok": true,
+      "artifact_id": "62ba884b-f70a-4e10-9485-33329e92d2cb",
+      "output": "{\n  \"task_id\": \"62ba884b-f70a-4e10-9485-33329e92d2cb\",\n  \"status\": \"pending\"\n}"
     }
   },
+  "rate_limited": false,
   "download_summary": {
     "waited": [
       {
-        "artifact_id": "8df8dda8-46d5-4923-9085-31e6b528f424",
+        "artifact_id": "645efadc-96c6-480f-a2e7-9343e70ce1c9",
         "ok": true,
-        "output": "{\n  \"artifact_id\": \"8df8dda8-46d5-4923-9085-31e6b528f424\",\n  \"status\": \"completed\",\n  \"url\": \"https://lh3.googleusercontent.com/notebooklm/ABzcPv3im5eRLVvxzzgI_EsOl-1AP8tByTr_reUjEDE8N4mlBsq5-u0t1dRVwtDRRbPgQSlhpjV1dgZQnkXSlrKJbChldmuJveKr_pHyY87jlkZDOsKj6ljPO4YxSFXSHQK21ZxJG1sWxZw-YIP6T6dfjTr58dTQrPk=w2752-d-h1536-mp2\",\n  \"error\": null\n}"
+        "output": "{\n  \"artifact_id\": \"645efadc-96c6-480f-a2e7-9343e70ce1c9\",\n  \"status\": \"completed\",\n  \"url\": \"https://contribution.usercontent.google.com/download?c=Cgpub3RlYm9va2xtEkYSD2FydGlmYWN0c19tZWRpYRozCiQ5NzlmZWIyYS01MGRhLTQ0Y2QtODQ4Yi04YmM0NWE4ODRjYjYSCxIHEMTU5qL1EBgB&filename=Geografia_do_Cuidado_na_Rua.pdf&opi=96797242\",\n  \"error\": null\n}"
+      },
+      {
+        "artifact_id": "62ba884b-f70a-4e10-9485-33329e92d2cb",
+        "ok": true,
+        "output": "{\n  \"artifact_id\": \"62ba884b-f70a-4e10-9485-33329e92d2cb\",\n  \"status\": \"completed\",\n  \"url\": null,\n  \"error\": null\n}"
+      },
+      {
+        "artifact_id": "07439091-2b20-492f-ba70-57886d200557",
+        "ok": true,
+        "output": "{\n  \"artifact_id\": \"07439091-2b20-492f-ba70-57886d200557\",\n  \"status\": \"completed\",\n  \"url\": null,\n  \"error\": null\n}"
+      },
+      {
+        "artifact_id": "854eb5f1-73c5-4b92-bd6f-2bd96b3ba9be",
+        "ok": true,
+        "output": "{\n  \"artifact_id\": \"854eb5f1-73c5-4b92-bd6f-2bd96b3ba9be\",\n  \"status\": \"completed\",\n  \"url\": \"https://lh3.googleusercontent.com/notebooklm/ABzcPv197lf8XKYMUOaXx8E5iQtLKAqxNzMBt-2D1IxVzd2FGVPbVif3CAszXvy_VIgvFmFqJ6zqd322LdUEXey7V0LavOTkTW5tPz6YUdt-Mmct3HhcDvSWlK24YEbQDXNkjY1PyHEzMuyTbU-ePjM2dMMHiMzZp5o=m22-dv\",\n  \"error\": null\n}"
+      },
+      {
+        "artifact_id": "963d4f52-f6cc-4986-bb2d-fdf48052fe7a",
+        "ok": true,
+        "output": "{\n  \"artifact_id\": \"963d4f52-f6cc-4986-bb2d-fdf48052fe7a\",\n  \"status\": \"completed\",\n  \"url\": \"https://lh3.googleusercontent.com/notebooklm/ABzcPv0g7KP2nivsEgE3LtJS-lOzH6Wq2HHrzq0YL6BnheCrsV8LrJpMNlXU3gGgwa94AirBEHX2b2UC_HmLDJXFzU2FwdxMwDJyRyoNu_JnqjVaE4K7XQhN4xIRWDBPc0WqcHFDpxUZz8qwF7oYxnKrkZI80s6BRg=dv-mp2\",\n  \"error\": null\n}"
       }
     ],
     "downloads": {
       "audio": {
-        "ok": false,
-        "path": null,
-        "output": "{\n  \"error\": \"No completed audio artifacts found\",\n  \"suggestion\": \"Generate one with: notebooklm generate audio\"\n}"
+        "ok": true,
+        "path": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/abordagem-vinculo-escuta/podcast.m4a",
+        "output": "{\n  \"operation\": \"download_single\",\n  \"artifact\": {\n    \"id\": \"963d4f52-f6cc-4986-bb2d-fdf48052fe7a\",\n    \"title\": \"Como funciona a abordagem social na rua\",\n    \"selection_reason\": \"only artifact\"\n  },\n  \"output_path\": \"/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/abordagem-vinculo-escuta/podcast.m4a\",\n  \"status\": \"downloaded\"\n}"
       },
       "video": {
-        "ok": false,
-        "path": null,
-        "output": "{\n  \"error\": \"No completed video artifacts found\",\n  \"suggestion\": \"Generate one with: notebooklm generate video\"\n}"
+        "ok": true,
+        "path": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/abordagem-vinculo-escuta/video_mod07.mp4",
+        "output": "{\n  \"operation\": \"download_single\",\n  \"artifact\": {\n    \"id\": \"854eb5f1-73c5-4b92-bd6f-2bd96b3ba9be\",\n    \"title\": \"Abordagem Social na Rua\",\n    \"selection_reason\": \"only artifact\"\n  },\n  \"output_path\": \"/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/abordagem-vinculo-escuta/video_mod07.mp4\",\n  \"status\": \"downloaded\"\n}"
       },
       "slide-deck": {
-        "ok": false,
-        "path": null,
-        "output": "{\n  \"error\": \"No completed slide-deck artifacts found\",\n  \"suggestion\": \"Generate one with: notebooklm generate slide-deck\"\n}"
+        "ok": true,
+        "path": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/abordagem-vinculo-escuta/slides_mod07.pdf",
+        "output": "{\n  \"operation\": \"download_single\",\n  \"artifact\": {\n    \"id\": \"645efadc-96c6-480f-a2e7-9343e70ce1c9\",\n    \"title\": \"Geografia do Cuidado na Rua\",\n    \"selection_reason\": \"only artifact\"\n  },\n  \"output_path\": \"/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/abordagem-vinculo-escuta/slides_mod07.pdf\",\n  \"status\": \"downloaded\"\n}"
       },
       "infographic": {
         "ok": true,
@@ -101,25 +119,39 @@
         "output": "{\n  \"operation\": \"download_single\",\n  \"artifact\": {\n    \"id\": \"8df8dda8-46d5-4923-9085-31e6b528f424\",\n    \"title\": \"Guia de Abordagem Social Respeitosa\",\n    \"selection_reason\": \"only artifact\"\n  },\n  \"output_path\": \"/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/abordagem-vinculo-escuta/infografico_mod07.png\",\n  \"status\": \"downloaded\"\n}"
       },
       "mind-map": {
-        "ok": false,
-        "path": null,
-        "output": "{\n  \"error\": \"No completed mind-map artifacts found\",\n  \"suggestion\": \"Generate one with: notebooklm generate mind-map\"\n}"
+        "ok": true,
+        "path": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/abordagem-vinculo-escuta/mapa_mental_mod07.json",
+        "output": "{\n  \"operation\": \"download_single\",\n  \"artifact\": {\n    \"id\": \"d9b70eb0-6ff1-4fe5-ab90-41c92363a837\",\n    \"title\": \"Social Pedagogy Mindmap\",\n    \"selection_reason\": \"only artifact\"\n  },\n  \"output_path\": \"/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/abordagem-vinculo-escuta/mapa_mental_mod07.json\",\n  \"status\": \"downloaded\"\n}"
       },
       "flashcards": {
-        "ok": false,
-        "path": null,
-        "output": "{\n  \"error\": \"No completed flashcards artifacts found\",\n  \"suggestion\": \"Generate one with: notebooklm generate flashcards\"\n}"
+        "ok": true,
+        "path": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/abordagem-vinculo-escuta/flashcards_mod07.json",
+        "output": "{\n  \"operation\": \"download_single\",\n  \"artifact\": {\n    \"id\": \"07439091-2b20-492f-ba70-57886d200557\",\n    \"title\": \"População de Rua Flashcards\",\n    \"selection_reason\": \"only artifact\"\n  },\n  \"output_path\": \"/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/abordagem-vinculo-escuta/flashcards_mod07.json\",\n  \"status\": \"downloaded\"\n}"
       },
       "quiz": {
-        "ok": false,
-        "path": null,
-        "output": "{\n  \"error\": \"No completed quiz artifacts found\",\n  \"suggestion\": \"Generate one with: notebooklm generate quiz\"\n}"
+        "ok": true,
+        "path": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/abordagem-vinculo-escuta/quiz_mod07.json",
+        "output": "{\n  \"operation\": \"download_single\",\n  \"artifact\": {\n    \"id\": \"62ba884b-f70a-4e10-9485-33329e92d2cb\",\n    \"title\": \"Abordagem Social Quiz\",\n    \"selection_reason\": \"only artifact\"\n  },\n  \"output_path\": \"/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/abordagem-vinculo-escuta/quiz_mod07.json\",\n  \"status\": \"downloaded\"\n}"
       }
     },
     "logo_cleanup": {
       "skipped": false,
       "media_dir": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/abordagem-vinculo-escuta",
       "processed": [
+        {
+          "path": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/abordagem-vinculo-escuta/video_mod07.mp4",
+          "kind": "video",
+          "width": 1280,
+          "height": 720,
+          "codec": "h264",
+          "box": [
+            1139,
+            688,
+            135,
+            25
+          ],
+          "ok": true
+        },
         {
           "path": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/abordagem-vinculo-escuta/infografico_mod07.png",
           "kind": "image",
@@ -134,16 +166,71 @@
             1532
           ],
           "ok": true
+        },
+        {
+          "path": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/abordagem-vinculo-escuta/slides_mod07.pdf",
+          "kind": "pdf",
+          "pages": 15,
+          "dpi": 72,
+          "box": [
+            1254,
+            741,
+            1370,
+            761
+          ],
+          "ok": true
         }
       ]
     },
     "media_optimization": {
       "skipped": false,
       "media_dir": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/abordagem-vinculo-escuta",
-      "processed": []
+      "processed": [
+        {
+          "ok": true,
+          "kind": "video",
+          "src": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/abordagem-vinculo-escuta/video_mod07.mp4",
+          "dest": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/abordagem-vinculo-escuta/video_mod07.mp4",
+          "size_before": 17355085,
+          "size_after": 8589582,
+          "reduction_pct": 50.51,
+          "kept_original": false,
+          "duration": 503.833333,
+          "width": 1280,
+          "height": 720,
+          "bit_rate": 136387
+        },
+        {
+          "ok": true,
+          "kind": "audio",
+          "src": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/abordagem-vinculo-escuta/podcast.m4a",
+          "dest": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/abordagem-vinculo-escuta/podcast.m4a",
+          "size_before": 17823571,
+          "size_after": 9194953,
+          "reduction_pct": 48.41,
+          "kept_original": false,
+          "duration": 1461.858005,
+          "bit_rate": 50319
+        },
+        {
+          "ok": true,
+          "kind": "pdf",
+          "src": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/abordagem-vinculo-escuta/slides_mod07.pdf",
+          "dest": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/abordagem-vinculo-escuta/slides_mod07.pdf",
+          "size_before": 5390369,
+          "size_after": 3633398,
+          "reduction_pct": 32.59,
+          "kept_original": false,
+          "pages": 15,
+          "dpi": 72,
+          "quality": 82
+        }
+      ]
     },
     "media_manifest": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/scripts/fabrica_formacao/midias_manifest.json",
-    "copied_videos": []
+    "copied_videos": [
+      "/home/dan/Área de trabalho/OUTPUTS_VIDEOS_CENTRAL/caminhos_brasil/mod07_abordagem_vinculo_escuta/video_mod07.mp4"
+    ]
   },
   "next_steps": [
     "Baixar e auditar quando prontos: python3 scripts/fabrica_formacao/rodar_modulo_piloto.py --manifest scripts/fabrica_formacao/mod07_abordagem_vinculo_escuta/sources_manifest.json --download-only 27f57cbd-d9ab-41df-8fdb-622b8e56a803",

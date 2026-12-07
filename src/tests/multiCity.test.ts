@@ -3,9 +3,11 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
 	AVAILABLE_CITIES,
+	CADUNICO_REFERENCE_DATE,
 	findNearestCity,
 	getCityByIbge,
 	getCityBySlug,
+	TOTAL_CADUNICO_POP_RUA,
 	TOTAL_UFS_COVERED,
 	WAVE1_IBGE_CODES,
 } from "@/data/cities";
@@ -60,6 +62,30 @@ describe("Multi-City Wave 2 Catalog, Civic Data & Packages", () => {
 		expect(withPolitics.length).toBeGreaterThan(AVAILABLE_CITIES.length * 0.95);
 	});
 
+	it("preserva o censo FEAC 2024 de Campinas e integra CadÚnico Pop Rua verificado nos 229 municípios", () => {
+		const campinas = getCityByIbge("3509502");
+		expect(campinas?.population_pop_rua?.official).toBe(1557);
+		expect(campinas?.population_pop_rua?.ngo_estimate).toBe(3000);
+		expect(campinas?.population_pop_rua?.cadunico_count).toBe(3094);
+		expect(campinas?.population_pop_rua?.cadunico_reference).toBe("11/2026");
+
+		const saoPaulo = getCityByIbge("3550308");
+		expect(saoPaulo?.population_pop_rua?.official).toBe(106036);
+		expect(saoPaulo?.population_pop_rua?.verification_status).toBe("verified");
+		expect(saoPaulo?.population_pop_rua?.source_url).toContain(
+			"visdata.mds.gov.br",
+		);
+
+		const withCadunico = AVAILABLE_CITIES.filter(
+			(c) =>
+				c.population_pop_rua?.verification_status === "verified" &&
+				(c.population_pop_rua?.cadunico_count ?? 0) > 0,
+		);
+		expect(withCadunico.length).toBe(AVAILABLE_CITIES.length);
+		expect(CADUNICO_REFERENCE_DATE).toBe("11/2026");
+		expect(TOTAL_CADUNICO_POP_RUA).toBe(331236);
+	});
+
 	it("finds the nearest mapped city from coordinates", () => {
 		expect(findNearestCity(-28.26, -52.4).codigo_ibge).toBe("4314100");
 		expect(findNearestCity(-30.03, -51.22).codigo_ibge).toBe("4314902");
@@ -81,6 +107,16 @@ describe("Multi-City Wave 2 Catalog, Civic Data & Packages", () => {
 					Array.isArray(s.coords) && s.coords.length === 2,
 			);
 			expect(hasCoords).toBe(true);
+			expect(parsed.metadata?.population_pop_rua?.verification_status).toBe(
+				"verified",
+			);
+			expect(
+				parsed.metadata?.population_pop_rua?.cadunico_count,
+			).toBeGreaterThan(0);
+			if (ibge === "3509502") {
+				expect(parsed.metadata?.population_pop_rua?.official).toBe(1557);
+				expect(parsed.metadata?.population_pop_rua?.ngo_estimate).toBe(3000);
+			}
 		}
 	});
 

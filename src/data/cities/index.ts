@@ -52,6 +52,85 @@ export function classifyIbgePorte(pop22?: number | null): string {
 	return "Pequeno Porte I";
 }
 
+const CADUNICO_SOURCE_ORG =
+	"MDS / SAGICAD / DECAU — Cadastro Único (VIS Data 3)";
+const VISDATA_POP_RUA_Q =
+	"oNOclsLerpibuKep3bV%2Bg2hi05Kv2rmg2a19ZXF1ZWumaX6JaV2Jl2CbbmCNrMmqc3hoc6l0s6%2BjoLycmcuppsK2iJqdtKiftHTAw6SppSTt16KlzJuxmVy4mq3sqK7BV5LEgabTsai%2BPvT337dVnt5Zv8OYTcDPps2vnNHcwFSqt1V92p2uwaufxoH2BKucwOrJpHfEsba0";
+
+export function buildVisDataPopRuaUrl(ibge6: string): string {
+	const clean6 = ibge6.replace(/\D/g, "").slice(0, 6);
+	if (clean6.length === 6) {
+		return `https://visdata.mds.gov.br/vis/data3/v.php?q[]=${VISDATA_POP_RUA_Q}&ag=m&codigo=${clean6}`;
+	}
+	return `https://visdata.mds.gov.br/vis/data3/v.php?q[]=${VISDATA_POP_RUA_Q}&ag=m`;
+}
+
+function parseRefDateParts(ref?: string | null): {
+	year: number | null;
+	month: number | null;
+} {
+	if (!ref) return { year: null, month: null };
+	const match = /^(\d{1,2})\/(\d{4})$/.exec(ref.trim());
+	if (!match) return { year: null, month: null };
+	return { year: Number(match[2]), month: Number(match[1]) };
+}
+
+function buildHydratedPopRua(
+	entry: CompactCatalogEntry,
+	ibge6: string,
+): CityMetadata["population_pop_rua"] {
+	const { year: refYear, month: refMonth } = parseRefDateParts(
+		entry.pop_rua_ref,
+	);
+	const cadUrl = buildVisDataPopRuaUrl(ibge6);
+	const hasCadunico = entry.pop_rua != null;
+
+	if (entry.pop_rua_local != null) {
+		return {
+			official: entry.pop_rua_local,
+			reference_year: entry.pop_rua_local_ano ?? 2024,
+			source_org:
+				entry.pop_rua_local_fonte === "FEAC 2024"
+					? "Fundação FEAC — Censo Pop Rua Campinas 2024"
+					: entry.pop_rua_local_fonte || "Censo municipal verificado",
+			verification_status: "verified",
+			ngo_estimate: entry.pop_rua_ong ?? undefined,
+			...(hasCadunico
+				? {
+						cadunico_count: entry.pop_rua,
+						cadunico_families: entry.pop_rua_fam ?? null,
+						cadunico_reference: entry.pop_rua_ref ?? null,
+						cadunico_reference_year: refYear,
+						cadunico_reference_month: refMonth,
+						cadunico_source_org: CADUNICO_SOURCE_ORG,
+						cadunico_source_url: cadUrl,
+					}
+				: {}),
+		};
+	}
+
+	if (hasCadunico) {
+		return {
+			official: entry.pop_rua ?? null,
+			reference_year: refYear ?? 2026,
+			reference_month: refMonth ?? undefined,
+			reference_date: entry.pop_rua_ref ?? undefined,
+			source_org: CADUNICO_SOURCE_ORG,
+			source_url: cadUrl,
+			verification_status: "verified",
+			cadunico_count: entry.pop_rua,
+			cadunico_families: entry.pop_rua_fam ?? null,
+			cadunico_reference: entry.pop_rua_ref ?? null,
+			cadunico_reference_year: refYear,
+			cadunico_reference_month: refMonth,
+			cadunico_source_org: CADUNICO_SOURCE_ORG,
+			cadunico_source_url: cadUrl,
+		};
+	}
+
+	return undefined;
+}
+
 function buildDefaultOfficialSources(ibge7: string, ibge6: string) {
 	return [
 		{
@@ -64,6 +143,12 @@ function buildDefaultOfficialSources(ibge7: string, ibge6: string) {
 			id: "sagicad_mds",
 			source_org: "MDS / Sagicad — Censo SUAS 2024",
 			source_url: "https://github.com/Sagicad-MDS/censo-suas-2024",
+			verification_status: "verified" as const,
+		},
+		{
+			id: "cadunico_pop_rua",
+			source_org: CADUNICO_SOURCE_ORG,
+			source_url: buildVisDataPopRuaUrl(ibge6),
 			verification_status: "verified" as const,
 		},
 		{
@@ -179,6 +264,7 @@ function hydrateCatalogEntry(
 						}
 					: undefined,
 		counts,
+		population_pop_rua: buildHydratedPopRua(entry, ibge6),
 		summary_sha256: entry.sha,
 		generated_at: entry.gen,
 		official_sources: buildDefaultOfficialSources(entry.ibge, ibge6),
@@ -189,7 +275,18 @@ function hydrateCatalogEntry(
 		return {
 			...campMeta,
 			...base,
-			population_pop_rua: campMeta.population_pop_rua,
+			population_pop_rua: {
+				...campMeta.population_pop_rua,
+				...(base.population_pop_rua ?? {}),
+				official: campMeta.population_pop_rua?.official ?? 1557,
+				reference_year: campMeta.population_pop_rua?.reference_year ?? 2024,
+				source_org:
+					campMeta.population_pop_rua?.source_org ??
+					"Fundação FEAC — Censo Pop Rua Campinas 2024",
+				verification_status:
+					campMeta.population_pop_rua?.verification_status ?? "verified",
+				ngo_estimate: campMeta.population_pop_rua?.ngo_estimate ?? 3000,
+			},
 			shelter_beds: campMeta.shelter_beds,
 			official_sources: campMeta.official_sources,
 			cover_image_url: entry.cover ?? "/images/campinas-cover.jpg",
@@ -233,6 +330,15 @@ export const TOTAL_CENTROS_POP = AVAILABLE_CITIES.reduce(
 	(acc, city) => acc + (city.counts?.centro_pop ?? 0),
 	0,
 );
+
+export const TOTAL_CADUNICO_POP_RUA = AVAILABLE_CITIES.reduce(
+	(acc, city) => acc + (city.population_pop_rua?.cadunico_count ?? 0),
+	0,
+);
+
+export const CADUNICO_REFERENCE_DATE =
+	AVAILABLE_CITIES.find((c) => c.population_pop_rua?.cadunico_reference)
+		?.population_pop_rua?.cadunico_reference ?? "11/2026";
 
 export function getAvailableUfs(): string[] {
 	return Array.from(

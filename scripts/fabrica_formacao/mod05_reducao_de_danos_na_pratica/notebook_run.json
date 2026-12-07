@@ -4,74 +4,219 @@
   "notebook_id": "f6c83288-f94a-4bc1-8783-d5b9f595d837",
   "notebook_title": "Caminhos Brasil - Modulo 05 - Principios e Pratica da Reducao de Danos",
   "profile": "saidaepicurista",
-  "executed_at": "2026-12-06T17:55:47.823139+00:00",
+  "executed_at": "2026-12-07T17:33:12.206376+00:00",
   "sources_added": [
     {
       "title": "Portaria MS nº 1.028/2005 — Redução de Danos no SUS e Padrões OMS / UNODC / ISSUP",
       "type": "file",
-      "source_id": "b064a5bf-b673-4409-8acd-16791010fff9",
+      "filename": "portaria_ms_1028_reducao_danos_oms_unodc.md",
+      "skipped_already_ready": true,
       "ok": true,
-      "wait_ok": true,
-      "output": "{\n  \"source\": {\n    \"id\": \"b064a5bf-b673-4409-8acd-16791010fff9\",\n    \"title\": \"Portaria MS nº 1.028/2005 — Redução de Danos no SUS e Padrões OMS / UNODC / ISSUP\",\n    \"type\": \"unknown\",\n    \"url\": null\n  }\n}",
-      "wait_output": "{\n  \"source_id\": \"b064a5bf-b673-4409-8acd-16791010fff9\",\n  \"title\": \"Portaria MS nº 1.028/2005 — Redução de Danos no SUS e Padrões OMS / UNODC / ISSUP\",\n  \"status\": \"ready\",\n  \"status_code\": 2\n}"
+      "wait_ok": true
     },
     {
       "title": "Dados Oficiais Auditáveis — Campinas/SP (IBGE 3509502, CAPS AD e RAPS CNES/MS)",
       "type": "file",
-      "source_id": "a675cb20-6f83-45e9-b800-4acebc342d3a",
+      "filename": "dados_oficiais_campinas_3509502.md",
+      "skipped_already_ready": true,
       "ok": true,
-      "wait_ok": true,
-      "output": "{\n  \"source\": {\n    \"id\": \"a675cb20-6f83-45e9-b800-4acebc342d3a\",\n    \"title\": \"Dados Oficiais Auditáveis — Campinas/SP (IBGE 3509502, CAPS AD e RAPS CNES/MS)\",\n    \"type\": \"unknown\",\n    \"url\": null\n  }\n}",
-      "wait_output": "{\n  \"source_id\": \"a675cb20-6f83-45e9-b800-4acebc342d3a\",\n  \"title\": \"dados_oficiais_campinas_3509502.md\",\n  \"status\": \"ready\",\n  \"status_code\": 2\n}"
+      "wait_ok": true
     },
     {
       "title": "Roteiro Autoral Caminhos Brasil — Módulo 05 (Redução de Danos na Prática)",
       "type": "file",
-      "source_id": "a754d967-c7a3-4028-82cd-e3d53e4ba70a",
+      "filename": "roteiro_autoral_mod05.md",
+      "skipped_already_ready": true,
       "ok": true,
-      "wait_ok": true,
-      "output": "{\n  \"source\": {\n    \"id\": \"a754d967-c7a3-4028-82cd-e3d53e4ba70a\",\n    \"title\": \"Roteiro Autoral Caminhos Brasil — Módulo 05 (Redução de Danos na Prática)\",\n    \"type\": \"unknown\",\n    \"url\": null\n  }\n}",
-      "wait_output": "{\n  \"source_id\": \"a754d967-c7a3-4028-82cd-e3d53e4ba70a\",\n  \"title\": \"roteiro_autoral_mod05.md\",\n  \"status\": \"ready\",\n  \"status_code\": 2\n}"
+      "wait_ok": true
     }
   ],
   "artifacts": {
     "audio": {
-      "ok": false,
-      "artifact_id": null,
-      "output": "{\n  \"error\": true,\n  \"code\": \"RATE_LIMITED\",\n  \"message\": \"Error: Rate limited.\",\n  \"recovery_action\": \"none\",\n  \"commit_state\": \"rejected\",\n  \"operation\": \"artifacts.generate\"\n}"
+      "ok": true,
+      "skipped_already_exists": true,
+      "artifact_id": "84d00677-9dff-4e56-a153-2570ace4f98b"
     },
     "video": {
-      "ok": false,
-      "artifact_id": null,
-      "output": "{\n  \"error\": true,\n  \"code\": \"RATE_LIMITED\",\n  \"message\": \"Error: Rate limited.\",\n  \"recovery_action\": \"none\",\n  \"commit_state\": \"rejected\",\n  \"operation\": \"artifacts.generate\"\n}"
+      "ok": true,
+      "artifact_id": "033a60c4-1d69-4262-9923-58ba932ae133",
+      "output": "{\n  \"task_id\": \"033a60c4-1d69-4262-9923-58ba932ae133\",\n  \"status\": \"pending\"\n}"
     },
     "slide-deck": {
-      "ok": false,
-      "artifact_id": null,
-      "output": "{\n  \"error\": true,\n  \"code\": \"RATE_LIMITED\",\n  \"message\": \"Error: Rate limited.\",\n  \"recovery_action\": \"none\",\n  \"commit_state\": \"rejected\",\n  \"operation\": \"artifacts.generate\"\n}"
+      "ok": true,
+      "artifact_id": "1a4b2dde-ca51-4555-9f4e-5697c754ed04",
+      "output": "{\n  \"task_id\": \"1a4b2dde-ca51-4555-9f4e-5697c754ed04\",\n  \"status\": \"pending\"\n}"
     },
     "infographic": {
       "ok": true,
-      "artifact_id": "2316459a-1d4e-419f-a9fb-5037db63c99c",
-      "output": "{\n  \"task_id\": \"2316459a-1d4e-419f-a9fb-5037db63c99c\",\n  \"status\": \"pending\"\n}"
+      "skipped_already_exists": true,
+      "artifact_id": "2316459a-1d4e-419f-a9fb-5037db63c99c"
     },
     "mind-map": {
       "ok": true,
-      "artifact_id": null,
-      "output": "{\n  \"mind_map\": {\n    \"name\": \"Módulo 5: Princípios e Prática da Redução de Danos\",\n    \"children\": [\n      {\n        \"name\": \"Preservação da Vida vs Abstinência Obrigatória\",\n        \"children\": [\n          {\n            \"name\": \"Pragmatismo Sanitário: Reduzir danos sem exigir abstinência prévia\"\n          },\n          {\n            \"name\": \"Portaria MS nº 1.028/2005: Regulamentação das ações de redução de danos no SUS\"\n          },\n          {\n            \"name\": \"Abstinência como Possibilidade: Vínculo aberto para mudanças no ritmo da pessoa\"\n          }\n        ]\n      },\n      {\n        \"name\": \"Cuidados Práticos de Campo\",\n        \"children\": [\n          {\n            \"name\": \"Hidratação e Nutrição: Água limpa e alimentação regular\"\n          },\n          {\n            \"name\": \"Prevenção de Infecções: Evitar compartilhamento de cachimbos ou piteiras\"\n          },\n          {\n            \"name\": \"Proteção Labial: Prevenir queimaduras, rachaduras e sangramentos\"\n          }\n        ]\n      },\n      {\n        \"name\": \"Emergência na Abstinência Alcoólica Grave\",\n        \"children\": [\n          {\n            \"name\": \"Riscos da Interrupção Abrupta: Potencialmente fatal sem suporte médico\"\n          },\n          {\n            \"name\": \"Sinais de Alerta: Tremores intensos, confusão mental e sudorese profusa\"\n          },\n          {\n            \"name\": \"Delirium Tremens: Alucinações ou convulsões exigindo SAMU 192 ou UPA\"\n          }\n        ]\n      },\n      {\n        \"name\": \"Limites Éticos do Educador Social\",\n        \"children\": [\n          {\n            \"name\": \"Proibições de Atuação: Não prescrever, não diagnosticar e não apreender pertences\"\n          },\n          {\n            \"name\": \"Postura Profissional: Evitar julgamentos morais e falsas promessas de vagas\"\n          },\n          {\n            \"name\": \"Encaminhamento Clínico: Acompanhamento até UBS, Consultório na Rua ou CAPS AD\"\n          }\n        ]\n      }\n    ]\n  },\n  \"note_id\": \"8a628045-1c70-406e-b178-7ceb8b6a7069\",\n  \"kind\": \"interactive\"\n}"
+      "skipped_already_exists": true,
+      "artifact_id": "8a628045-1c70-406e-b178-7ceb8b6a7069"
     },
     "flashcards": {
       "ok": true,
-      "artifact_id": "45c3eba4-9a13-428d-975c-b3a47ce7dbf9",
-      "output": "{\n  \"task_id\": \"45c3eba4-9a13-428d-975c-b3a47ce7dbf9\",\n  \"status\": \"pending\"\n}"
+      "skipped_already_exists": true,
+      "artifact_id": "45c3eba4-9a13-428d-975c-b3a47ce7dbf9"
     },
     "quiz": {
       "ok": true,
-      "artifact_id": "f719c3e6-2a7a-4da3-a746-f51747ab8514",
-      "output": "{\n  \"task_id\": \"f719c3e6-2a7a-4da3-a746-f51747ab8514\",\n  \"status\": \"pending\"\n}"
+      "skipped_already_exists": true,
+      "artifact_id": "f719c3e6-2a7a-4da3-a746-f51747ab8514"
     }
   },
-  "download_summary": null,
+  "rate_limited": false,
+  "download_summary": {
+    "waited": [
+      {
+        "artifact_id": "1a4b2dde-ca51-4555-9f4e-5697c754ed04",
+        "ok": true,
+        "output": "{\n  \"artifact_id\": \"1a4b2dde-ca51-4555-9f4e-5697c754ed04\",\n  \"status\": \"completed\",\n  \"url\": \"https://contribution.usercontent.google.com/download?c=Cgpub3RlYm9va2xtEkYSD2FydGlmYWN0c19tZWRpYRozCiRhMGYxMDUxOC1lMjZhLTQ1MDUtYTNlMy0zMDViODFjYTk0NDMSCxIHEMTU5qL1EBgB&filename=Manual_Prático_de_Redução_de_Danos.pdf&opi=96797242\",\n  \"error\": null\n}"
+      },
+      {
+        "artifact_id": "033a60c4-1d69-4262-9923-58ba932ae133",
+        "ok": true,
+        "output": "{\n  \"artifact_id\": \"033a60c4-1d69-4262-9923-58ba932ae133\",\n  \"status\": \"completed\",\n  \"url\": \"https://lh3.googleusercontent.com/notebooklm/ABzcPv3f2xIEvqhU-UCP5_J-Mib3S0BZepSQ22930nFBY-rJaAm2VlvMvadnj79lNFi5S2QZI0ONPSG3s2PHV1OQemCg7e-GQbD_uP4m4H3zC8oexFq3kuYiA3kc7LvUJHQ7GKCGUSvNh-vc3h99UZCKomY80Pm6hn8=m22-dv\",\n  \"error\": null\n}"
+      }
+    ],
+    "downloads": {
+      "audio": {
+        "ok": true,
+        "path": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/reducao-de-danos-na-pratica/podcast.m4a",
+        "output": "{\n  \"operation\": \"download_single\",\n  \"artifact\": {\n    \"id\": \"84d00677-9dff-4e56-a153-2570ace4f98b\",\n    \"title\": \"Protetor labial salva vidas no SUS\",\n    \"selection_reason\": \"only artifact\"\n  },\n  \"output_path\": \"/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/reducao-de-danos-na-pratica/podcast.m4a\",\n  \"status\": \"downloaded\"\n}"
+      },
+      "video": {
+        "ok": true,
+        "path": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/reducao-de-danos-na-pratica/video_mod05.mp4",
+        "output": "{\n  \"operation\": \"download_single\",\n  \"artifact\": {\n    \"id\": \"033a60c4-1d69-4262-9923-58ba932ae133\",\n    \"title\": \"Redução de Danos no Campo\",\n    \"selection_reason\": \"only artifact\"\n  },\n  \"output_path\": \"/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/reducao-de-danos-na-pratica/video_mod05.mp4\",\n  \"status\": \"downloaded\"\n}"
+      },
+      "slide-deck": {
+        "ok": true,
+        "path": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/reducao-de-danos-na-pratica/slides_mod05.pdf",
+        "output": "{\n  \"operation\": \"download_single\",\n  \"artifact\": {\n    \"id\": \"1a4b2dde-ca51-4555-9f4e-5697c754ed04\",\n    \"title\": \"Manual Prático de Redução de Danos\",\n    \"selection_reason\": \"only artifact\"\n  },\n  \"output_path\": \"/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/reducao-de-danos-na-pratica/slides_mod05.pdf\",\n  \"status\": \"downloaded\"\n}"
+      },
+      "infographic": {
+        "ok": true,
+        "path": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/reducao-de-danos-na-pratica/infografico_mod05.png",
+        "output": "{\n  \"operation\": \"download_single\",\n  \"artifact\": {\n    \"id\": \"2316459a-1d4e-419f-a9fb-5037db63c99c\",\n    \"title\": \"Guia de Redução de Danos\",\n    \"selection_reason\": \"only artifact\"\n  },\n  \"output_path\": \"/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/reducao-de-danos-na-pratica/infografico_mod05.png\",\n  \"status\": \"downloaded\"\n}"
+      },
+      "mind-map": {
+        "ok": true,
+        "path": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/reducao-de-danos-na-pratica/mapa_mental_mod05.json",
+        "output": "{\n  \"operation\": \"download_single\",\n  \"artifact\": {\n    \"id\": \"8a628045-1c70-406e-b178-7ceb8b6a7069\",\n    \"title\": \"Harm Reduction Learning Map\",\n    \"selection_reason\": \"only artifact\"\n  },\n  \"output_path\": \"/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/reducao-de-danos-na-pratica/mapa_mental_mod05.json\",\n  \"status\": \"downloaded\"\n}"
+      },
+      "flashcards": {
+        "ok": true,
+        "path": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/reducao-de-danos-na-pratica/flashcards_mod05.json",
+        "output": "{\n  \"operation\": \"download_single\",\n  \"artifact\": {\n    \"id\": \"45c3eba4-9a13-428d-975c-b3a47ce7dbf9\",\n    \"title\": \"Redução Danos\",\n    \"selection_reason\": \"only artifact\"\n  },\n  \"output_path\": \"/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/reducao-de-danos-na-pratica/flashcards_mod05.json\",\n  \"status\": \"downloaded\"\n}"
+      },
+      "quiz": {
+        "ok": true,
+        "path": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/reducao-de-danos-na-pratica/quiz_mod05.json",
+        "output": "{\n  \"operation\": \"download_single\",\n  \"artifact\": {\n    \"id\": \"f719c3e6-2a7a-4da3-a746-f51747ab8514\",\n    \"title\": \"Redução Danos Questionário\",\n    \"selection_reason\": \"only artifact\"\n  },\n  \"output_path\": \"/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/reducao-de-danos-na-pratica/quiz_mod05.json\",\n  \"status\": \"downloaded\"\n}"
+      }
+    },
+    "logo_cleanup": {
+      "skipped": false,
+      "media_dir": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/reducao-de-danos-na-pratica",
+      "processed": [
+        {
+          "path": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/reducao-de-danos-na-pratica/video_mod05.mp4",
+          "kind": "video",
+          "width": 1280,
+          "height": 720,
+          "codec": "h264",
+          "box": [
+            1139,
+            688,
+            135,
+            25
+          ],
+          "ok": true
+        },
+        {
+          "path": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/reducao-de-danos-na-pratica/infografico_mod05.png",
+          "kind": "image",
+          "preset": "infographic",
+          "mode": "RGBA",
+          "width": 2752,
+          "height": 1536,
+          "box": [
+            2454,
+            1471,
+            2746,
+            1532
+          ],
+          "ok": true
+        },
+        {
+          "path": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/reducao-de-danos-na-pratica/slides_mod05.pdf",
+          "kind": "pdf",
+          "pages": 12,
+          "dpi": 72,
+          "box": [
+            1254,
+            741,
+            1370,
+            761
+          ],
+          "ok": true
+        }
+      ]
+    },
+    "media_optimization": {
+      "skipped": false,
+      "media_dir": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/reducao-de-danos-na-pratica",
+      "processed": [
+        {
+          "ok": true,
+          "kind": "video",
+          "src": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/reducao-de-danos-na-pratica/video_mod05.mp4",
+          "dest": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/reducao-de-danos-na-pratica/video_mod05.mp4",
+          "size_before": 13306663,
+          "size_after": 6660169,
+          "reduction_pct": 49.95,
+          "kept_original": false,
+          "duration": 391.666667,
+          "width": 1280,
+          "height": 720,
+          "bit_rate": 136037
+        },
+        {
+          "ok": true,
+          "kind": "audio",
+          "src": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/reducao-de-danos-na-pratica/podcast.m4a",
+          "dest": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/reducao-de-danos-na-pratica/podcast.m4a",
+          "size_before": 15306047,
+          "size_after": 7903025,
+          "reduction_pct": 48.37,
+          "kept_original": false,
+          "duration": 1255.178005,
+          "bit_rate": 50370
+        },
+        {
+          "ok": true,
+          "kind": "pdf",
+          "src": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/reducao-de-danos-na-pratica/slides_mod05.pdf",
+          "dest": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/public/formacao-midias/reducao-de-danos-na-pratica/slides_mod05.pdf",
+          "size_before": 3018219,
+          "size_after": 2091609,
+          "reduction_pct": 30.7,
+          "kept_original": false,
+          "pages": 12,
+          "dpi": 72,
+          "quality": 82
+        }
+      ]
+    },
+    "media_manifest": "/mnt/armazenamento/Projetos/CAMINHOS_BRASIL_POP_RUA/01_caminhos_cps_social/scripts/fabrica_formacao/midias_manifest.json",
+    "copied_videos": [
+      "/home/dan/Área de trabalho/OUTPUTS_VIDEOS_CENTRAL/caminhos_brasil/mod05_reducao_de_danos_na_pratica/video_mod05.mp4"
+    ]
+  },
   "next_steps": [
     "Baixar e auditar quando prontos: python3 scripts/fabrica_formacao/rodar_modulo_piloto.py --manifest scripts/fabrica_formacao/mod05_reducao_de_danos_na_pratica/sources_manifest.json --download-only f6c83288-f94a-4bc1-8783-d5b9f595d837",
     "Fazer revisão humana das peças antes de alterar statusMidia no formacaoCatalog.ts"

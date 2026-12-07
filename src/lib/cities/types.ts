@@ -151,6 +151,14 @@ export interface CompactCatalogEntry {
 	prefeito?: string | null;
 	partido?: string | null;
 	camara?: number | null;
+	pop_rua?: number | null;
+	pop_rua_fam?: number | null;
+	pop_rua_ref?: string | null;
+	pop_rua_fonte?: string | null;
+	pop_rua_local?: number | null;
+	pop_rua_local_ano?: number | null;
+	pop_rua_local_fonte?: string | null;
+	pop_rua_ong?: number | null;
 	status: "pilot_active" | "candidate" | "community_draft";
 	tier: 1 | 2 | 3;
 	wave: 1 | 2 | 3;
@@ -216,10 +224,19 @@ export interface CityMetadata {
 	population_pop_rua?: {
 		official: number | null;
 		reference_year: number;
+		reference_month?: number;
+		reference_date?: string;
 		source_org: string;
 		source_url?: string;
 		verification_status: VerificationStatus;
 		ngo_estimate?: number;
+		cadunico_count?: number | null;
+		cadunico_families?: number | null;
+		cadunico_reference?: string | null;
+		cadunico_reference_year?: number | null;
+		cadunico_reference_month?: number | null;
+		cadunico_source_org?: string | null;
+		cadunico_source_url?: string | null;
 	};
 	shelter_beds?: {
 		total: number;

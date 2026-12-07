@@ -385,7 +385,10 @@ export function buildMunicipalDiagnosis(
 			"Sem OSCs de trabalho/economia solidária filtradas pelo nome no IPEA",
 		);
 	}
-	if (!city.population_pop_rua?.official) {
+	if (
+		!city.population_pop_rua?.official &&
+		city.population_pop_rua?.cadunico_count == null
+	) {
 		gaps.push("Censo municipal Pop Rua ainda não integrado");
 	}
 
@@ -419,10 +422,18 @@ export function buildMunicipalDiagnosis(
 				(counts?.centro_pop ?? 0) > 0 || (counts?.cras ?? 0) > 0
 					? "active"
 					: "gap",
-			detail:
-				(counts?.centro_pop ?? 0) > 0 || (counts?.cras ?? 0) > 0
-					? `${counts?.centro_pop ?? 0} Centro(s) POP e ${counts?.cras ?? 0} CRAS para cadastramento.`
-					: "Sem Centro POP ou CRAS listado na base federal.",
+			detail: (() => {
+				const cadCount = city.population_pop_rua?.cadunico_count;
+				const cadRef = city.population_pop_rua?.cadunico_reference;
+				const baseTxt =
+					(counts?.centro_pop ?? 0) > 0 || (counts?.cras ?? 0) > 0
+						? `${counts?.centro_pop ?? 0} Centro(s) POP e ${counts?.cras ?? 0} CRAS para cadastramento.`
+						: "Sem Centro POP ou CRAS listado na base federal.";
+				if (cadCount != null) {
+					return `${cadCount.toLocaleString("pt-BR")} pessoa(s) em situação de rua inscritas no CadÚnico (${cadRef || "MDS"}). ${baseTxt}`;
+				}
+				return baseTxt;
+			})(),
 		},
 		{
 			id: "centro-pop",

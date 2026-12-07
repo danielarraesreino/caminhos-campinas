@@ -25,12 +25,12 @@ export async function generateMetadata({
 	const city = getCityBySlug(slug);
 	if (!city) {
 		return {
-			title: "Município não encontrado | Caminhos Brasil",
+			title: "Município não encontrado",
 		};
 	}
 
 	return {
-		title: `${city.nome}/${city.uf} — Guia de Rua, Rede Pública e Oferta Municipal | Caminhos Brasil`,
+		title: `${city.nome}/${city.uf} — Guia de Rua, Rede Pública e Oferta Municipal`,
 		description: buildCityShortDescription(city),
 	};
 }

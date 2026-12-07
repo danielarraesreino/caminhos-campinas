@@ -19,7 +19,14 @@
 		"reference_year": 2024,
 		"source_org": "Fundação FEAC — Censo Pop Rua Campinas 2024",
 		"verification_status": "verified",
-		"ngo_estimate": 3000
+		"ngo_estimate": 3000,
+		"cadunico_count": 3094,
+		"cadunico_families": 3080,
+		"cadunico_reference": "11/2026",
+		"cadunico_reference_year": 2026,
+		"cadunico_reference_month": 11,
+		"cadunico_source_org": "MDS / SAGICAD / DECAU — Cadastro Único (VIS Data 3)",
+		"cadunico_source_url": "https://visdata.mds.gov.br/vis/data3/v.php?q[]=oNOclsLerpibuKep3bV%2Bg2hi05Kv2rmg2a19ZXF1ZWumaX6JaV2Jl2CbbmCNrMmqc3hoc6l0s6%2BjoLycmcuppsK2iJqdtKiftHTAw6SppSTt16KlzJuxmVy4mq3sqK7BV5LEgabTsai%2BPvT337dVnt5Zv8OYTcDPps2vnNHcwFSqt1V92p2uwaufxoH2BKucwOrJpHfEsba0&ag=m&codigo=350950"
 	},
 	"shelter_beds": {
 		"total": 362,
@@ -49,6 +56,12 @@
 			"id": "sagicad_mds",
 			"source_org": "MDS / Sagicad — Censo SUAS 2024",
 			"source_url": "https://github.com/Sagicad-MDS/censo-suas-2024",
+			"verification_status": "verified"
+		},
+		{
+			"id": "cadunico_pop_rua",
+			"source_org": "MDS / SAGICAD / DECAU — Cadastro Único (VIS Data 3)",
+			"source_url": "https://visdata.mds.gov.br/vis/data3/v.php?q[]=oNOclsLerpibuKep3bV%2Bg2hi05Kv2rmg2a19ZXF1ZWumaX6JaV2Jl2CbbmCNrMmqc3hoc6l0s6%2BjoLycmcuppsK2iJqdtKiftHTAw6SppSTt16KlzJuxmVy4mq3sqK7BV5LEgabTsai%2BPvT337dVnt5Zv8OYTcDPps2vnNHcwFSqt1V92p2uwaufxoH2BKucwOrJpHfEsba0&ag=m&codigo=350950",
 			"verification_status": "verified"
 		}
 	]

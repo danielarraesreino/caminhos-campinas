@@ -26,7 +26,7 @@ import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 HERE = Path(__file__).resolve().parent
 PROJECT_ROOT = HERE.parent.parent
@@ -254,6 +254,102 @@ def build_execution_plan(
 	return plan
 
 
+def _parse_artifacts_list(raw_json_stdout: str) -> list[dict[str, Any]]:
+	"""Extrai a lista de artefatos de `notebooklm artifact list --json`."""
+	if not raw_json_stdout.strip():
+		return []
+	try:
+		parsed = json.loads(raw_json_stdout)
+	except json.JSONDecodeError:
+		return []
+	if isinstance(parsed, list):
+		return [item for item in parsed if isinstance(item, dict)]
+	if isinstance(parsed, dict) and isinstance(parsed.get("artifacts"), list):
+		return [item for item in parsed["artifacts"] if isinstance(item, dict)]
+	return []
+
+
+def extract_existing_artifacts(items: list[dict[str, Any]]) -> dict[str, str | None]:
+	"""Mapeia `type_id` normalizado (`mind_map` -> `mind-map`) para `artifact_id` de artefatos ativos ou concluídos."""
+	existing: dict[str, str | None] = {}
+	for item in items:
+		status = str(item.get("status", "")).lower()
+		if status in ("failed", "error"):
+			continue
+		kind = str(item.get("type_id", "")).strip().replace("_", "-")
+		if not kind:
+			continue
+		art_id = item.get("id") or item.get("artifact_id")
+		clean_id = art_id.strip() if isinstance(art_id, str) and art_id.strip() else None
+		if kind not in existing or status == "completed":
+			existing[kind] = clean_id
+	return existing
+
+
+def is_rate_limited_output(output: str) -> bool:
+	"""Detecta erro `RATE_LIMITED` no stdout ou stderr do `notebooklm`."""
+	if "RATE_LIMITED" in output:
+		return True
+	try:
+		parsed = json.loads(output)
+	except json.JSONDecodeError:
+		return False
+	return isinstance(parsed, dict) and str(parsed.get("code") or "") == "RATE_LIMITED"
+
+
+def generate_missing_artifacts(
+	specs: list[tuple[str, list[str]]],
+	notebook_id: str,
+	*,
+	existing_artifacts: dict[str, str | None] | None = None,
+	runner: Callable[[list[str]], subprocess.CompletedProcess[str]],
+) -> tuple[dict[str, Any], bool]:
+	"""Dispara `generate` apenas para artefatos ausentes/falhos e interrompe no primeiro `RATE_LIMITED`."""
+	existing = existing_artifacts or {}
+	existing_artifact_kinds = set(existing.keys())
+	artifacts: dict[str, Any] = {}
+	hit_rate_limit = False
+
+	for artifact_kind, gen_args in specs:
+		if artifact_kind in existing_artifact_kinds:
+			art_id = existing.get(artifact_kind)
+			artifacts[artifact_kind] = {
+				"ok": True,
+				"skipped_already_exists": True,
+				"artifact_id": art_id,
+			}
+			print(f"  [skip] [{artifact_kind}] já existe no caderno (id={art_id})")
+			continue
+
+		proc = runner([*gen_args, "-n", notebook_id])
+		combined_output = "\n".join(
+			part for part in (proc.stdout.strip(), proc.stderr.strip()) if part
+		)
+		if is_rate_limited_output(combined_output):
+			hit_rate_limit = True
+			artifacts[artifact_kind] = {
+				"ok": False,
+				"rate_limited": True,
+				"artifact_id": None,
+				"output": combined_output,
+			}
+			print(
+				f"  ⚠️ [{artifact_kind}] RATE_LIMITED — interrompendo novas gerações neste módulo."
+			)
+			break
+
+		artifacts[artifact_kind] = {
+			"ok": proc.returncode == 0,
+			"artifact_id": _extract_id(proc.stdout, "artifact")
+			if proc.returncode == 0
+			else None,
+			"output": proc.stdout.strip() or proc.stderr.strip(),
+		}
+		print(f"  [{artifact_kind}] ok={proc.returncode == 0}")
+
+	return artifacts, hit_rate_limit
+
+
 def download_artifacts(
 	nlm_bin: str,
 	profile: str,
@@ -270,16 +366,9 @@ def download_artifacts(
 	list_proc = _run_nlm(
 		nlm_bin, profile, ["artifact", "list", "-n", notebook_id, "--json"]
 	)
-	listed_items: list[dict[str, Any]] = []
-	if list_proc.returncode == 0 and list_proc.stdout.strip():
-		try:
-			parsed = json.loads(list_proc.stdout)
-			if isinstance(parsed, list):
-				listed_items = parsed
-			elif isinstance(parsed, dict) and isinstance(parsed.get("artifacts"), list):
-				listed_items = parsed["artifacts"]
-		except json.JSONDecodeError:
-			pass
+	listed_items = (
+		_parse_artifacts_list(list_proc.stdout) if list_proc.returncode == 0 else []
+	)
 
 	wait_results: list[dict[str, Any]] = []
 	for item in listed_items:
@@ -493,13 +582,20 @@ def main() -> int:
 
 	title = manifest.get("notebook_title", "Caminhos Brasil - Modulo 01")
 	existing_ready_names: set[str] = set()
+	existing_artifacts: dict[str, str | None] = {}
 	if args.notebook_id:
 		notebook_id = args.notebook_id.strip()
 		print(f"📓 Reutilizando caderno existente: {notebook_id} ({title})")
 		existing_proc = _run_nlm(
 			args.nlm_bin, args.profile, ["source", "list", "-n", notebook_id, "--json"]
 		)
-		if existing_proc.returncode == 0 and existing_proc.stdout.strip():
+		if existing_proc.returncode != 0:
+			print(
+				f"❌ Falha ao listar fontes do caderno {notebook_id}: {existing_proc.stderr or existing_proc.stdout}",
+				file=sys.stderr,
+			)
+			return 1
+		if existing_proc.stdout.strip():
 			try:
 				existing_data = json.loads(existing_proc.stdout)
 				for item in existing_data.get("sources", []):
@@ -507,6 +603,19 @@ def main() -> int:
 						existing_ready_names.add(str(item["title"]).strip())
 			except json.JSONDecodeError:
 				pass
+
+		art_list_proc = _run_nlm(
+			args.nlm_bin, args.profile, ["artifact", "list", "-n", notebook_id, "--json"]
+		)
+		if art_list_proc.returncode != 0:
+			print(
+				f"❌ Falha ao listar artefatos do caderno {notebook_id}: {art_list_proc.stderr or art_list_proc.stdout}",
+				file=sys.stderr,
+			)
+			return 1
+		existing_artifacts = extract_existing_artifacts(
+			_parse_artifacts_list(art_list_proc.stdout)
+		)
 	else:
 		create_proc = _run_nlm(args.nlm_bin, args.profile, ["create", title, "--json"])
 		if create_proc.returncode != 0:
@@ -520,13 +629,19 @@ def main() -> int:
 	for src in manifest.get("sources", []):
 		target = str(src.get("url", ""))
 		src_type = str(src.get("type", ""))
-		if src_type == "file" and target and Path(target).name in existing_ready_names:
-			print(f"  [source skip] Já indexado: {Path(target).name}")
+		src_title = str(src.get("title") or "").strip()
+		file_name = Path(target).name if target else ""
+		if (
+			(src_type == "file" and file_name and file_name in existing_ready_names)
+			or (src_title and src_title in existing_ready_names)
+			or (src_type == "url" and target and target in existing_ready_names)
+		):
+			print(f"  [source skip] Já indexado: {file_name or src_title or target}")
 			added_sources.append(
 				{
 					"title": src.get("title"),
 					"type": src_type,
-					"filename": Path(target).name,
+					"filename": file_name or None,
 					"skipped_already_ready": True,
 					"ok": True,
 					"wait_ok": True,
@@ -575,15 +690,12 @@ def main() -> int:
 			print(json.dumps(live_report, ensure_ascii=False, indent=2))
 			return 1
 
-	artifacts: dict[str, Any] = {}
-	for artifact_kind, gen_args in build_generation_specs(manifest):
-		proc = _run_nlm(args.nlm_bin, args.profile, [*gen_args, "-n", notebook_id])
-		artifacts[artifact_kind] = {
-			"ok": proc.returncode == 0,
-			"artifact_id": _extract_id(proc.stdout, "artifact") if proc.returncode == 0 else None,
-			"output": proc.stdout.strip() or proc.stderr.strip(),
-		}
-		print(f"  [{artifact_kind}] ok={proc.returncode == 0}")
+	artifacts, hit_rate_limit = generate_missing_artifacts(
+		build_generation_specs(manifest),
+		notebook_id,
+		existing_artifacts=existing_artifacts,
+		runner=lambda gen_cmd: _run_nlm(args.nlm_bin, args.profile, gen_cmd),
+	)
 
 	download_summary = None
 	if args.wait_download:
@@ -609,6 +721,7 @@ def main() -> int:
 		"executed_at": datetime.now(timezone.utc).isoformat(),
 		"sources_added": added_sources,
 		"artifacts": artifacts,
+		"rate_limited": hit_rate_limit,
 		"download_summary": download_summary,
 		"next_steps": [
 			f"Baixar e auditar quando prontos: python3 scripts/fabrica_formacao/rodar_modulo_piloto.py --manifest {manifest_path} --download-only {notebook_id}",

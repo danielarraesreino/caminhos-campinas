@@ -7,14 +7,17 @@ import {
 	MapPin,
 	Search,
 	ShieldCheck,
+	Users,
 } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import {
 	AVAILABLE_CITIES,
+	CADUNICO_REFERENCE_DATE,
 	classifyIbgePorte,
 	getAvailableUfs,
 	normalizeSearchText,
+	TOTAL_CADUNICO_POP_RUA,
 	TOTAL_CENTROS_POP,
 	TOTAL_MAPPED_SERVICES,
 	TOTAL_UFS_COVERED,
@@ -94,13 +97,14 @@ export default function MunicipiosPage() {
 							Municípios Mapeados & Oferta Local
 						</h1>
 						<p className="text-sm sm:text-base text-[#9BA3B0] max-w-3xl">
-							Consulte equipamentos reais, trabalho e renda, indicadores (IDHM,
-							Gini, PIB), gestão eleita (TSE 2024) e cartaz com QR Code pronto
-							para cada cidade.
+							Consulte equipamentos reais, pessoas em situação de rua no
+							CadÚnico ({CADUNICO_REFERENCE_DATE}), trabalho e renda,
+							indicadores (IDHM, Gini, PIB), gestão eleita (TSE 2024) e cartaz
+							com QR Code pronto para cada cidade.
 						</p>
 					</div>
 
-					<div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+					<div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
 						<div className="rounded-2xl bg-[#121722] border border-white/10 p-4">
 							<span className="text-[10px] font-mono uppercase tracking-wider text-[#9BA3B0]">
 								Municípios Ativos
@@ -115,6 +119,14 @@ export default function MunicipiosPage() {
 							</span>
 							<strong className="block text-2xl sm:text-3xl font-extrabold text-[#2BB673] mt-1">
 								{TOTAL_UFS_COVERED} UFs
+							</strong>
+						</div>
+						<div className="rounded-2xl bg-[#121722] border border-white/10 p-4">
+							<span className="text-[10px] font-mono uppercase tracking-wider text-[#9BA3B0]">
+								Pop. Rua CadÚnico ({CADUNICO_REFERENCE_DATE})
+							</span>
+							<strong className="block text-2xl sm:text-3xl font-extrabold text-[#E5A93B] mt-1">
+								{TOTAL_CADUNICO_POP_RUA.toLocaleString("pt-BR")}
 							</strong>
 						</div>
 						<div className="rounded-2xl bg-[#121722] border border-white/10 p-4">
@@ -258,6 +270,15 @@ export default function MunicipiosPage() {
 								classifyIbgePorte(city.population_general?.total);
 							const mayor = city.political_profile?.mayor;
 							const idhm = city.socioeconomic?.idhm;
+							const popRua = city.population_pop_rua;
+							const cadCount =
+								popRua?.cadunico_count ?? popRua?.official ?? null;
+							const cadRef =
+								popRua?.cadunico_reference || CADUNICO_REFERENCE_DATE;
+							const hasLocalDistinct =
+								popRua?.official != null &&
+								popRua?.cadunico_count != null &&
+								!popRua.source_org.includes("Cadastro Único");
 
 							return (
 								<article
@@ -318,6 +339,20 @@ export default function MunicipiosPage() {
 										</div>
 
 										<div className="flex flex-wrap items-center gap-2 text-[11px] text-[#9BA3B0]">
+											{cadCount != null && (
+												<span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#E5A93B]/10 border border-[#E5A93B]/30 text-[#F5F3EE] font-mono">
+													<Users className="w-3 h-3 text-[#E5A93B] shrink-0" />
+													<span>
+														Pop. Rua CadÚnico ({cadRef}):{" "}
+														<strong className="text-[#E5A93B]">
+															{cadCount.toLocaleString("pt-BR")}
+														</strong>
+														{hasLocalDistinct && popRua?.official != null
+															? ` · Censo local: ${popRua.official.toLocaleString("pt-BR")}`
+															: ""}
+													</span>
+												</span>
+											)}
 											{idhm != null && (
 												<span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#0B0E14] border border-white/8 font-mono">
 													IDHM {idhm.toFixed(3).replace(".", ",")}
@@ -370,10 +405,10 @@ export default function MunicipiosPage() {
 				<footer className="rounded-2xl bg-[#121722]/60 border border-white/10 p-4 text-xs text-[#9BA3B0] flex items-start gap-2.5">
 					<ShieldCheck className="w-4 h-4 text-[#2BB673] shrink-0 mt-0.5" />
 					<span>
-						Dados abertos auditáveis (IBGE Censo 2022, MDS Censo SUAS 2024,
-						CNES/SUS, IPEA Mapa das OSCs, Ipeadata e TSE Eleições 2024). A
-						presença do município na plataforma não implica convênio nem
-						patrocínio da prefeitura local.
+						Dados abertos auditáveis (IBGE Censo 2022, MDS Censo SUAS 2024, MDS
+						CadÚnico VIS Data 3, CNES/SUS, IPEA Mapa das OSCs, Ipeadata e TSE
+						Eleições 2024). A presença do município na plataforma não implica
+						convênio nem patrocínio da prefeitura local.
 					</span>
 				</footer>
 			</div>
