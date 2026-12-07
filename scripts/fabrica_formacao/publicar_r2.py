@@ -12,18 +12,64 @@ Uso típico:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import os
+import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 HERE = Path(__file__).resolve().parent
 PROJECT_ROOT = HERE.parent.parent
 DEFAULT_MEDIA_DIR = PROJECT_ROOT / "public" / "formacao-midias"
 DEFAULT_GAME_VIDEOS_DIR = PROJECT_ROOT / "public" / "videos" / "percalcos"
 RCLONE_BIN = Path.home() / "bin" / "rclone"
+DEFAULT_KEYCHAIN_SERVICE = "cloudflare-r2-caminhos"
 MAX_UNOPTIMIZED_MP4_BYTES = 20 * 1024 * 1024  # 20 MiB
+
+
+def _lookup_secret_tool(service: str, account: str) -> str | None:
+	"""Lê uma credencial do chaveiro GNOME (`secret-tool`) sem gravá-la em disco."""
+	if not shutil.which("secret-tool"):
+		return None
+	proc = subprocess.run(
+		["secret-tool", "lookup", "service", service, "account", account],
+		capture_output=True,
+		text=True,
+		check=False,
+	)
+	if proc.returncode != 0:
+		return None
+	value = proc.stdout.strip()
+	return value or None
+
+
+def build_rclone_env_from_keychain(
+	remote_name: str,
+	service: str = DEFAULT_KEYCHAIN_SERVICE,
+	lookup_fn: Callable[[str, str], str | None] = _lookup_secret_tool,
+) -> dict[str, str] | None:
+	"""Monta variáveis `RCLONE_CONFIG_<REMOTE>_*` em memória a partir do chaveiro."""
+	token = lookup_fn(service, "api")
+	access_key_id = lookup_fn(service, "access_key_id")
+	account_id = lookup_fn(service, "account_id")
+	if not (token and access_key_id and account_id):
+		return None
+
+	remote_upper = re.sub(r"[^A-Za-z0-9]", "_", remote_name).upper()
+	secret_key = hashlib.sha256(token.encode("utf-8")).hexdigest()
+	prefix = f"RCLONE_CONFIG_{remote_upper}_"
+	return {
+		f"{prefix}TYPE": "s3",
+		f"{prefix}PROVIDER": "Cloudflare",
+		f"{prefix}ACCESS_KEY_ID": access_key_id,
+		f"{prefix}SECRET_ACCESS_KEY": secret_key,
+		f"{prefix}ENDPOINT": f"https://{account_id}.r2.cloudflarestorage.com",
+		f"{prefix}ACL": "private",
+	}
 
 
 def list_configured_remotes(rclone_bin: Path = RCLONE_BIN) -> list[str]:
@@ -68,9 +114,19 @@ def inspect_setup(
 	remote_target: str,
 	*,
 	rclone_bin: Path = RCLONE_BIN,
+	keychain_service: str = DEFAULT_KEYCHAIN_SERVICE,
+	lookup_fn: Callable[[str, str], str | None] = _lookup_secret_tool,
 ) -> dict[str, Any]:
 	remote_name = remote_target.split(":", 1)[0]
 	remotes = list_configured_remotes(rclone_bin)
+	keychain_ready = (
+		build_rclone_env_from_keychain(
+			remote_name,
+			service=keychain_service,
+			lookup_fn=lookup_fn,
+		)
+		is not None
+	)
 	formacao_modules = (
 		sorted(p.name for p in media_dir.iterdir() if p.is_dir())
 		if media_dir.exists()
@@ -85,8 +141,9 @@ def inspect_setup(
 		"rclone_exists": rclone_bin.exists(),
 		"rclone_bin": str(rclone_bin),
 		"configured_remotes": remotes,
+		"keychain_ready": keychain_ready,
 		"target_remote": remote_target,
-		"remote_ready": remote_name in remotes,
+		"remote_ready": (remote_name in remotes) or keychain_ready,
 		"formacao_modules_ready": formacao_modules,
 		"game_videos_ready": game_videos,
 	}
@@ -194,16 +251,22 @@ def main() -> int:
 
 	remote_name = args.remote.split(":", 1)[0]
 	remotes = list_configured_remotes()
+	run_env = dict(os.environ)
 	if remote_name not in remotes:
-		print(
-			f"Remote rclone '{remote_name}' ainda não configurado. Remotes disponíveis: {remotes}.\n"
-			"Configure no terminal com `rclone config` (tipo s3 -> Cloudflare R2) e tente novamente.",
-			file=sys.stderr,
-		)
-		return 1
+		keychain_env = build_rclone_env_from_keychain(remote_name)
+		if keychain_env:
+			run_env.update(keychain_env)
+		else:
+			print(
+				f"Remote rclone '{remote_name}' ainda não configurado nem encontrado no chaveiro "
+				f"({DEFAULT_KEYCHAIN_SERVICE}). Remotes disponíveis: {remotes}.\n"
+				"Configure via `secret-tool` ou `rclone config` (tipo s3 -> Cloudflare R2) e tente novamente.",
+				file=sys.stderr,
+			)
+			return 1
 
 	for cmd in commands:
-		proc = subprocess.run(cmd, check=False)
+		proc = subprocess.run(cmd, env=run_env, check=False)
 		if proc.returncode != 0:
 			return proc.returncode
 	return 0

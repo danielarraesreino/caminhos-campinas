@@ -38,8 +38,8 @@ Fluxo oficial para gerar peças multimídia (podcast, vídeo, slides, infográfi
      --media-dir public/formacao-midias \
      --output scripts/fabrica_formacao/midias_manifest.json
    ```
-4. **Hospedagem oficial das mídias (Cloudflare R2 via `rclone`) e micro-vídeos do jogo:**
-   - Mídias pesadas dos módulos NÃO vão para o Git nem para a Vercel — sobem para o Cloudflare R2 via `python3 scripts/fabrica_formacao/publicar_r2.py --remote r2_caminhos:caminhos-brasil-midias`.
-   - `publicar_r2.py` já suporta `--check-setup` (conferência do remote e dos arquivos) e `--include-game-videos` (sincroniza também `public/videos/percalcos/*.mp4` dos percalços dinâmicos, permitindo substituir pelos renders cinematográficos de `scripts/fabrica_formacao/GUIA_GOOGLE_FLOW_MICROVIDEOS.md`).
-   - Pendência atual: liberar escopos R2 (`workers-r2.read`/`workers-r2.write`) no plugin Cloudflare ou configurar remote S3 `r2_caminhos` no `rclone`, criar o bucket `caminhos-brasil-midias` e apontar `NEXT_PUBLIC_R2_MEDIA_URL` (e opcionalmente `NEXT_PUBLIC_R2_GAME_VIDEO_URL`) na Vercel (`resolveFormacaoMediaUrl` e `resolveGameVideoUrl` já ativos).
+4. **Hospedagem oficial das mídias (Cloudflare R2 via `rclone` + chaveiro `secret-tool`) e micro-vídeos do jogo:**
+   - Mídias pesadas dos módulos NÃO vão para o Git nem para a Vercel — sobem para o bucket **`caminhos-brasil-midias`** (`https://pub-a5d999acb7d646f3884d6448b909fc67.r2.dev`, CORS ativo para `caminhos-cps.social` e `localhost:3000`) via `python3 scripts/fabrica_formacao/publicar_r2.py --include-game-videos --remote r2_caminhos:caminhos-brasil-midias`.
+   - `publicar_r2.py` lê automaticamente o token e o `access_key_id` do chaveiro GNOME (`secret-tool`, serviço `cloudflare-r2-caminhos` listado em `.chaves`) e deriva `SECRET_ACCESS_KEY` (`SHA-256`) em memória — **sem gravar segredos em `rclone.conf` nem no repositório**.
+   - **Sincronizado em 06/12/2026:** `M1–M7` (`35` arquivos, `174,5 MiB`) + `4` micro-vídeos HyperFrames (`614,1 KiB`), com `NEXT_PUBLIC_R2_MEDIA_URL` configurada na Vercel (`resolveFormacaoMediaUrl` e `resolveGameVideoUrl`). Após finalizar `M5–M8`, basta rodar novamente `publicar_r2.py --remote r2_caminhos:caminhos-brasil-midias`.
 5. Somente após revisão humana do coordenador, atualizar `midias` em `src/data/formacaoCatalog.ts` com `statusMidia: "disponivel"`.
